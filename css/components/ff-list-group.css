@@ -1,42 +1,74 @@
-/* --- List Groups --- */
-.ff-list-group {
+/* Final Fantasy CSS — List Group (With Zero-Shift Cursor Gutter) */
+
+@layer ff.components {
+  .ff-list-group {
     list-style: none;
     padding: 0;
-    margin: 0 0 15px 0;
-}
+    margin: 0 0 var(--ff-space-3) 0;
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    overflow: hidden;
+    background: var(--ff-surface);
+  }
 
-.ff-list-group-item {
-    padding: 10px 15px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-bottom: none;
-    background: rgba(0, 0, 0, 0.2);
+  .ff-list-group-item {
+    position: relative;
+    padding: 0.6rem 0.9rem 0.6rem calc(var(--ff-cursor-size) + 14px);
+    border-bottom: 1px solid var(--ff-border-subtle);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    transition: all 0.2s ease;
-}
-
-.ff-list-group-item:first-child {
-    border-top-left-radius: 4px;
-    border-top-right-radius: 4px;
-}
-
-.ff-list-group-item:last-child {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    border-bottom-left-radius: 4px;
-    border-bottom-right-radius: 4px;
-}
-
-.ff-list-group-item.active {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: var(--highlight-color, #fff);
-    font-weight: bold;
-}
-
-.ff-list-group-item:hover {
-    background: rgba(255, 255, 255, 0.15);
+    gap: var(--ff-space-2);
+    color: var(--ff-text);
     cursor: pointer;
-    transform: translateX(5px);
-    border-left: 3px solid var(--highlight-color, #fff);
-    padding-left: 12px;
+    transition: background var(--ff-transition-fast), color var(--ff-transition-fast);
+  }
+
+  .ff-list-group-item:last-child {
+    border-bottom: none;
+  }
+
+  .ff-list-group-item::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    width: var(--ff-cursor-size);
+    height: calc(var(--ff-cursor-size) * 0.78);
+    transform: translateY(-50%);
+    background-image: var(--ff-cursor-icon);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ff-transition-fast);
+  }
+
+  .ff-list-group-item:is(:hover, :focus-visible, .active, .ff-cursor-focused) {
+    background: var(--ff-surface-hover);
+    color: var(--ff-accent);
+  }
+
+  .ff-list-group-item.active {
+    background: var(--ff-accent-soft);
+    font-weight: 700;
+  }
+
+  .ff-list-group-item:is(:hover, :focus-visible, .active, .ff-cursor-focused)::before {
+    opacity: 1;
+    animation: ff-cursor-bob 0.75s ease-in-out infinite alternate;
+  }
+
+  .ff-list-group-item.ff-cursor-memory::before {
+    opacity: 0.45;
+    animation: none;
+  }
+
+  .ff-list-group-item.disabled,
+  .ff-list-group-item[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
 }

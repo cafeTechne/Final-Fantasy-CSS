@@ -1,0 +1,2684 @@
+/*! Final Fantasy CSS v2.0.0 | MIT License | https://github.com/cafeTechne/Final-Fantasy-CSS */
+/* Core bundle (no themes). Pair with dist/themes/ff*.min.css */
+
+@layer ff.tokens, ff.base, ff.components, ff.themes, ff.utilities;
+
+/* === css/tokens.css === */
+/* Final Fantasy CSS v2.0 — Semantic Design Tokens */
+
+@layer ff.tokens {
+  :root {
+    /* Breakpoints (reference) */
+    --ff-bp-sm: 576px;
+    --ff-bp-md: 768px;
+    --ff-bp-lg: 992px;
+    --ff-bp-xl: 1200px;
+
+    /* Spacing Scale */
+    --ff-space-1: 0.25rem;
+    --ff-space-2: 0.5rem;
+    --ff-space-3: 0.75rem;
+    --ff-space-4: 1rem;
+    --ff-space-5: 1.5rem;
+    --ff-space-6: 2rem;
+    --ff-touch-min: 44px;
+
+    /* Typography Scale (Mobile-First) */
+    --ff-font-display: "Barlow Condensed", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --ff-font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --ff-font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    --ff-font-size: 16px;
+    --ff-font-size-xs: 0.75rem;
+    --ff-font-size-sm: 0.875rem;
+    --ff-font-size-md: 1rem;
+    --ff-font-size-lg: 1.125rem;
+    --ff-font-size-xl: 1.35rem;
+    --ff-line-height: 1.5;
+    --ff-letter-spacing: 0.01em;
+
+    /* Default Surfaces (Classic Deep Blue RPG Window) */
+    --ff-canvas-bg: #0c0e18;
+    --ff-window-bg: linear-gradient(180deg, #102a78 0%, #071444 100%);
+    --ff-window-frame-bg: #101424;
+    --ff-window-padding: 1rem;
+    --ff-surface: rgba(0, 0, 0, 0.28);
+    --ff-surface-elevated: #0b194d;
+    --ff-surface-hover: rgba(255, 255, 255, 0.12);
+    --ff-surface-active: rgba(255, 255, 255, 0.2);
+    --ff-overlay-backdrop: rgba(4, 6, 16, 0.72);
+
+    /* Borders & Radii */
+    --ff-border-color: rgba(255, 255, 255, 0.28);
+    --ff-border-subtle: rgba(255, 255, 255, 0.14);
+    --ff-border-outer: #141824;
+    --ff-border-inner: #dce4f4;
+    --ff-border-width: 2px;
+    --ff-radius-xs: 2px;
+    --ff-radius-sm: 4px;
+    --ff-radius-md: 6px;
+    --ff-radius-window: 4px;
+    --ff-radius-pill: 999px;
+
+    /* Shadows */
+    --ff-window-shadow: 0 0 0 2px var(--ff-border-inner), 0 0 0 4px var(--ff-border-outer), 0 8px 24px rgba(0, 0, 0, 0.45);
+    --ff-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+    --ff-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --ff-shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.6);
+
+    /* Text & Semantics */
+    --ff-text: #f2f5ff;
+    --ff-text-muted: #b8c4dc;
+    --ff-text-heading: #82c4ff;
+    --ff-text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.85);
+    --ff-accent: #f5d75e;
+    --ff-accent-contrast: #0b0e18;
+    --ff-accent-soft: rgba(245, 215, 94, 0.18);
+    --ff-focus-ring: #f5d75e;
+
+    /* Semantic Status Colors */
+    --ff-info: #4cc9ff;
+    --ff-info-bg: rgba(76, 201, 255, 0.14);
+    --ff-success: #45e088;
+    --ff-success-bg: rgba(69, 224, 136, 0.14);
+    --ff-warning: #ffd152;
+    --ff-warning-bg: rgba(255, 209, 82, 0.16);
+    --ff-danger: #ff5757;
+    --ff-danger-bg: rgba(255, 87, 87, 0.16);
+
+    /* RPG Gauges */
+    --ff-gauge-track: rgba(0, 0, 0, 0.55);
+    --ff-gauge-border: rgba(255, 255, 255, 0.5);
+    --ff-hp-fill: linear-gradient(90deg, #3298ff 0%, #6ce0ff 100%);
+    --ff-hp-critical-fill: linear-gradient(90deg, #ff7b24 0%, #ffd84a 100%);
+    --ff-mp-fill: linear-gradient(90deg, #18b878 0%, #66f5b4 100%);
+    --ff-atb-fill: linear-gradient(90deg, #c49828 0%, #ffe680 100%);
+    --ff-limit-fill: linear-gradient(90deg, #ff5e9c 0%, #ffd24c 50%, #5ee7ff 100%);
+
+    /* Form Controls */
+    --ff-input-bg: rgba(0, 0, 0, 0.42);
+    --ff-input-border: rgba(255, 255, 255, 0.32);
+    --ff-input-text: var(--ff-text);
+    --ff-slider-track: rgba(255, 255, 255, 0.22);
+    --ff-slider-thumb: #ffffff;
+    --ff-slider-thumb-border: #1a2030;
+
+    /* Universal Inline SVG Cursors (Zero external requests, identical across OSes) */
+    --ff-cursor-glove: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M2 6h8l2-3h3v3h6c1.1 0 2 .9 2 2s-.9 2-2 2h-5v1h2c.8 0 1.5.7 1.5 1.5S18.8 14 18 14h-2v1h1c.8 0 1.5.7 1.5 1.5S17.8 18 17 18H9c-2 0-3.5-1.2-4.2-3H2V6z' fill='%23ffffff' stroke='%23000000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --ff-cursor-pixel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12' shape-rendering='crispEdges'%3E%3Cpath d='M1 3h5V1h3v2h6v3h-5v1h2v2h-2v2H4V9H1V3z' fill='%23ffffff' stroke='%23000000' stroke-width='1'/%3E%3C/svg%3E");
+    --ff-cursor-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 2l10 6-10 6 3-6-3-6z' fill='%2378c8ff' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E");
+    --ff-cursor-icon: var(--ff-cursor-glove);
+    --ff-cursor-size: 20px;
+
+    /* Motion */
+    --ff-transition-fast: 140ms ease;
+    --ff-transition-base: 220ms cubic-bezier(0.2, 0.9, 0.3, 1);
+
+    /* Z-Index Scale */
+    --ff-z-dropdown: 1020;
+    --ff-z-navbar: 1030;
+    --ff-z-backdrop: 1040;
+    --ff-z-popover: 1060;
+    --ff-z-tooltip: 1070;
+    --ff-z-toast: 1080;
+
+    /* Backwards-compatible legacy aliases */
+    --text-color: var(--ff-text);
+    --bg-color: var(--ff-canvas-bg);
+    --highlight-color: var(--ff-accent);
+    --content-bg-gradient: var(--ff-window-bg);
+    --touch-target-min: var(--ff-touch-min);
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --ff-font-size: 16px;
+      --ff-window-padding: 1.25rem;
+    }
+  }
+}
+
+/* === css/base.css === */
+/* Final Fantasy CSS v2.0 — Scoped Base & Window Chrome */
+
+@layer ff.base {
+  /* Scope typography & box model strictly to FF containers — never hijack host app body/html */
+  .ff-root,
+  [data-ff-theme],
+  [class*="theme-ff"],
+  .ff-window {
+    box-sizing: border-box;
+    font-family: var(--ff-font-body);
+    font-size: var(--ff-font-size);
+    line-height: var(--ff-line-height);
+    letter-spacing: var(--ff-letter-spacing);
+    color: var(--ff-text);
+    text-shadow: var(--ff-text-shadow);
+  }
+
+  .ff-root *,
+  .ff-root *::before,
+  .ff-root *::after,
+  [data-ff-theme] *,
+  [data-ff-theme] *::before,
+  [data-ff-theme] *::after,
+  [class*="theme-ff"] *,
+  [class*="theme-ff"] *::before,
+  [class*="theme-ff"] *::after,
+  .ff-window *,
+  .ff-window *::before,
+  .ff-window *::after {
+    box-sizing: border-box;
+  }
+
+  /* Scoped Headings */
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--ff-font-display);
+    color: var(--ff-text-heading);
+    line-height: 1.25;
+    margin-top: 0;
+    margin-bottom: 0.6em;
+  }
+
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) h1 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) h2 { font-size: clamp(1.3rem, 2.4vw, 1.75rem); }
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) h3 { font-size: clamp(1.125rem, 1.8vw, 1.35rem); }
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) h4 { font-size: 1.05rem; }
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) h5 { font-size: 0.95rem; }
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) h6 { font-size: 0.85rem; }
+
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) a {
+    color: var(--ff-accent);
+  }
+
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) :is(img, svg, video, canvas) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Accessible keyboard focus ring across all interactive FF elements */
+  :is(.ff-btn, .ff-nav-link, .ff-tab, .ff-accordion-header, .ff-dropdown-item, .ff-page-link, .ff-list-group-item, .ff-input, .ff-select, .ff-textarea, .ff-close-btn, .ff-chip-remove, .ff-range):focus-visible {
+    outline: 2px solid var(--ff-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Core RPG Window Chrome */
+  .ff-window {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    border-radius: var(--ff-radius-window);
+    background: var(--ff-window-frame-bg);
+    box-shadow: var(--ff-window-shadow);
+    padding: 0;
+    color: var(--ff-text);
+  }
+
+  .ff-window-content {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: var(--ff-window-bg);
+    border-radius: calc(var(--ff-radius-window) - 1px);
+    padding: var(--ff-window-padding);
+  }
+
+  .ff-window-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ff-space-2);
+    margin-bottom: var(--ff-space-4);
+    padding-bottom: var(--ff-space-2);
+    border-bottom: 1px solid var(--ff-border-subtle);
+  }
+
+  .ff-window-title {
+    margin: 0;
+    font-family: var(--ff-font-display);
+    color: var(--ff-text-heading);
+  }
+
+  /* Shared Cursor Gutter Support (Zero layout shift!) */
+  .ff-cursor-item {
+    position: relative;
+    padding-left: calc(var(--ff-cursor-size) + 14px);
+  }
+
+  .ff-cursor-item::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    width: var(--ff-cursor-size);
+    height: calc(var(--ff-cursor-size) * 0.8);
+    transform: translateY(-50%);
+    background-image: var(--ff-cursor-icon);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ff-transition-fast);
+  }
+
+  .ff-cursor-item:is(:hover, :focus-visible, .active, .ff-cursor-focused)::before {
+    opacity: 1;
+    animation: ff-cursor-bob 0.75s ease-in-out infinite alternate;
+  }
+
+  /* Authentic translucent memory/ghost cursor for open submenus */
+  .ff-cursor-item.ff-cursor-memory::before {
+    opacity: 0.45;
+    animation: none;
+  }
+
+  @keyframes ff-cursor-bob {
+    from { transform: translateY(-50%) translateX(0); }
+    to { transform: translateY(-50%) translateX(3px); }
+  }
+
+  @keyframes ff-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Global Reduced-Motion Support */
+  @media (prefers-reduced-motion: reduce) {
+    .ff-window,
+    .ff-window *,
+    .ff-window *::before,
+    .ff-window *::after,
+    [data-ff-theme] *,
+    [class*="theme-ff"] * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* === css/utilities.css === */
+/* Final Fantasy CSS v2.0 — Prefixed Layout & Utility Classes (Mobile-First)
+   All utilities are prefixed with `ff-` so they never collide with Bootstrap or Tailwind. */
+
+@layer ff.utilities {
+  /* Containers */
+  .ff-container {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: var(--ff-space-4);
+  }
+
+  .ff-container-sm { max-width: 640px; }
+  .ff-container-md { max-width: 840px; }
+  .ff-container-lg { max-width: 1120px; }
+  .ff-container-fluid { max-width: 100%; }
+
+  /* Modern CSS Grid */
+  .ff-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--ff-space-4);
+    width: 100%;
+  }
+
+  .ff-grid > * { min-width: 0; }
+
+  @media (min-width: 640px) {
+    .ff-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ff-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ff-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 960px) {
+    .ff-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ff-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  .ff-grid-auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: var(--ff-space-4);
+  }
+
+  /* Flexbox Helpers */
+  .ff-flex { display: flex; }
+  .ff-inline-flex { display: inline-flex; }
+  .ff-stack { display: flex; flex-direction: column; gap: var(--ff-space-3); }
+  .ff-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ff-space-3); }
+  .ff-between { display: flex; align-items: center; justify-content: space-between; gap: var(--ff-space-2); }
+  .ff-center { display: flex; align-items: center; justify-content: center; }
+  .ff-wrap { flex-wrap: wrap; }
+  .ff-justify-end { justify-content: flex-end; }
+  .ff-justify-center { justify-content: center; }
+  .ff-items-center { align-items: center; }
+  .ff-items-start { align-items: flex-start; }
+
+  /* Gap */
+  .ff-gap-1 { gap: var(--ff-space-1); }
+  .ff-gap-2 { gap: var(--ff-space-2); }
+  .ff-gap-3 { gap: var(--ff-space-3); }
+  .ff-gap-4 { gap: var(--ff-space-4); }
+  .ff-gap-5 { gap: var(--ff-space-5); }
+
+  /* Margin & Padding */
+  .ff-m-0 { margin: 0; }
+  .ff-mt-0 { margin-top: 0; }
+  .ff-mt-2 { margin-top: var(--ff-space-2); }
+  .ff-mt-3 { margin-top: var(--ff-space-3); }
+  .ff-mt-4 { margin-top: var(--ff-space-4); }
+  .ff-mt-5 { margin-top: var(--ff-space-5); }
+  .ff-mb-0 { margin-bottom: 0; }
+  .ff-mb-2 { margin-bottom: var(--ff-space-2); }
+  .ff-mb-3 { margin-bottom: var(--ff-space-3); }
+  .ff-mb-4 { margin-bottom: var(--ff-space-4); }
+  .ff-mb-5 { margin-bottom: var(--ff-space-5); }
+  .ff-p-0 { padding: 0; }
+  .ff-p-2 { padding: var(--ff-space-2); }
+  .ff-p-3 { padding: var(--ff-space-3); }
+  .ff-p-4 { padding: var(--ff-space-4); }
+
+  /* Sizing & Text */
+  .ff-w-full { width: 100%; }
+  .ff-text-left { text-align: left; }
+  .ff-text-center { text-align: center; }
+  .ff-text-right { text-align: right; }
+  .ff-text-muted { color: var(--ff-text-muted); }
+  .ff-text-accent { color: var(--ff-accent); }
+  .ff-text-danger { color: var(--ff-danger); }
+  .ff-text-warning { color: var(--ff-warning); }
+  .ff-text-success { color: var(--ff-success); }
+  .ff-text-mono { font-family: var(--ff-font-mono); font-variant-numeric: tabular-nums; }
+
+  /* Visibility & Screen Reader Only */
+  .ff-hidden { display: none !important; }
+
+  .ff-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* === css/components.css === */
+/* Final Fantasy CSS v2.0 — Component Manifest */
+
+/* Core & Actions */
+/* === css/components/ff-button.css === */
+/* Final Fantasy CSS — Buttons (Mobile-First, Token-Driven) */
+
+@layer ff.components {
+  .ff-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: var(--ff-touch-min);
+    padding: 0.65rem 1.15rem;
+    background: var(--ff-surface);
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    color: var(--ff-text);
+    font-family: var(--ff-font-display);
+    font-size: var(--ff-font-size-md);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    text-align: center;
+    text-shadow: var(--ff-text-shadow);
+    cursor: pointer;
+    position: relative;
+    transition: background var(--ff-transition-fast), border-color var(--ff-transition-fast), color var(--ff-transition-fast), transform var(--ff-transition-fast), box-shadow var(--ff-transition-fast);
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  @media (min-width: 576px) {
+    .ff-btn {
+      width: auto;
+      padding: 0.55rem 1.1rem;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .ff-btn {
+      min-height: 38px;
+      padding: 0.45rem 1rem;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ff-btn:not(:disabled):not(.disabled):hover {
+      background: var(--ff-surface-hover);
+      border-color: var(--ff-accent);
+      color: var(--ff-accent);
+    }
+  }
+
+  .ff-btn:not(:disabled):not(.disabled):active {
+    transform: translateY(1px);
+  }
+
+  /* Semantic Variants */
+  .ff-btn-primary {
+    background: var(--ff-accent);
+    border-color: var(--ff-accent);
+    color: var(--ff-accent-contrast);
+    text-shadow: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ff-btn-primary:not(:disabled):not(.disabled):hover {
+      filter: brightness(1.1);
+      background: var(--ff-accent);
+      color: var(--ff-accent-contrast);
+      border-color: var(--ff-accent);
+    }
+  }
+
+  .ff-btn-secondary {
+    background: var(--ff-surface-elevated);
+    border-color: var(--ff-border-color);
+    color: var(--ff-text);
+  }
+
+  .ff-btn-danger {
+    background: var(--ff-danger-bg);
+    border-color: var(--ff-danger);
+    color: var(--ff-danger);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ff-btn-danger:not(:disabled):not(.disabled):hover {
+      background: var(--ff-danger);
+      border-color: var(--ff-danger);
+      color: #ffffff;
+      text-shadow: none;
+    }
+  }
+
+  .ff-btn-ghost {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  /* Sizes */
+  .ff-btn-sm {
+    min-height: 32px;
+    padding: 0.3rem 0.7rem;
+    font-size: var(--ff-font-size-sm);
+  }
+
+  .ff-btn-lg {
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    font-size: var(--ff-font-size-lg);
+  }
+
+  .ff-btn-block {
+    display: flex;
+    width: 100%;
+  }
+
+  /* States */
+  .ff-btn:disabled,
+  .ff-btn.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+  }
+
+  .ff-btn.loading {
+    color: transparent !important;
+    text-shadow: none !important;
+    pointer-events: none;
+  }
+
+  .ff-btn.loading::after {
+    content: "";
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    top: 50%;
+    left: 50%;
+    margin-left: -0.5rem;
+    margin-top: -0.5rem;
+    border: 2px solid var(--ff-text);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: ff-spin 0.65s linear infinite;
+  }
+
+  .ff-btn-primary.loading::after {
+    border-color: var(--ff-accent-contrast);
+    border-top-color: transparent;
+  }
+}
+
+
+/* === css/components/ff-badge.css === */
+/* Final Fantasy CSS — Badges & Role Pills */
+
+@layer ff.components {
+  .ff-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--ff-radius-xs);
+    font-family: var(--ff-font-mono);
+    font-size: var(--ff-font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    background: var(--ff-surface-active);
+    border: 1px solid var(--ff-border-color);
+    color: var(--ff-text);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .ff-badge-accent {
+    background: var(--ff-accent-soft);
+    border-color: var(--ff-accent);
+    color: var(--ff-accent);
+  }
+
+  .ff-badge-info {
+    background: var(--ff-info-bg);
+    border-color: var(--ff-info);
+    color: var(--ff-info);
+  }
+
+  .ff-badge-success {
+    background: var(--ff-success-bg);
+    border-color: var(--ff-success);
+    color: var(--ff-success);
+  }
+
+  .ff-badge-warning {
+    background: var(--ff-warning-bg);
+    border-color: var(--ff-warning);
+    color: var(--ff-warning);
+  }
+
+  .ff-badge-danger {
+    background: var(--ff-danger-bg);
+    border-color: var(--ff-danger);
+    color: var(--ff-danger);
+  }
+
+  /* FF13 Paradigm Role Badges */
+  .ff-badge-com { background: rgba(220, 48, 48, 0.22); border-color: #f05050; color: #ff8a8a; }
+  .ff-badge-rav { background: rgba(42, 130, 240, 0.22); border-color: #4ea0ff; color: #8ac6ff; }
+  .ff-badge-sen { background: rgba(235, 185, 30, 0.22); border-color: #f0c238; color: #ffe078; }
+  .ff-badge-sab { background: rgba(155, 72, 235, 0.22); border-color: #b46eff; color: #d6adff; }
+  .ff-badge-syn { background: rgba(230, 72, 165, 0.22); border-color: #f472c0; color: #ffaae0; }
+  .ff-badge-med { background: rgba(42, 196, 108, 0.22); border-color: #46dc88; color: #86f2b4; }
+}
+
+
+/* === css/components/ff-progress.css === */
+/* Final Fantasy CSS — Progress, HP, MP & Stat Gauges */
+
+@layer ff.components {
+  .ff-progress {
+    width: 100%;
+    max-width: 100%;
+    height: 11px;
+    background: var(--ff-gauge-track);
+    border: 1px solid var(--ff-gauge-border);
+    border-radius: var(--ff-radius-xs);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ff-progress-bar {
+    height: 100%;
+    width: var(--ff-progress, 0%);
+    background: var(--ff-accent);
+    transition: width 260ms ease;
+  }
+
+  .ff-progress.hp .ff-progress-bar,
+  .ff-progress-hp .ff-progress-bar {
+    background: var(--ff-hp-fill);
+  }
+
+  .ff-progress.hp.is-critical .ff-progress-bar,
+  .ff-progress-hp.is-critical .ff-progress-bar {
+    background: var(--ff-hp-critical-fill);
+  }
+
+  .ff-progress.mp .ff-progress-bar,
+  .ff-progress-mp .ff-progress-bar {
+    background: var(--ff-mp-fill);
+  }
+
+  .ff-progress.atb .ff-progress-bar,
+  .ff-progress-atb .ff-progress-bar {
+    background: var(--ff-atb-fill);
+  }
+
+  .ff-progress.limit .ff-progress-bar,
+  .ff-progress-limit .ff-progress-bar {
+    background: var(--ff-limit-fill);
+    background-size: 200% 100%;
+  }
+
+  .ff-progress.is-ready .ff-progress-bar {
+    box-shadow: 0 0 8px var(--ff-accent);
+  }
+}
+
+
+
+/* Navigation */
+/* === css/components/ff-navbar.css === */
+/* Final Fantasy CSS — Responsive Navbar (Mobile Drawer -> Desktop Bar) */
+
+@layer ff.components {
+  .ff-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ff-space-3);
+    padding: 0.55rem 0.85rem;
+    background: var(--ff-surface);
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    position: relative;
+    z-index: var(--ff-z-navbar);
+    margin-bottom: var(--ff-space-4);
+  }
+
+  .ff-navbar-brand {
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    font-size: var(--ff-font-size-lg);
+    text-decoration: none;
+    color: var(--ff-text-heading);
+    white-space: nowrap;
+  }
+
+  .ff-navbar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--ff-touch-min);
+    min-height: var(--ff-touch-min);
+    padding: 0.35rem 0.6rem;
+    background: transparent;
+    border: 1px solid var(--ff-border-subtle);
+    border-radius: var(--ff-radius-xs);
+    color: var(--ff-text);
+    font-size: 1.25rem;
+    cursor: pointer;
+    position: relative;
+    z-index: calc(var(--ff-z-navbar) + 20);
+  }
+
+  /* Mobile Off-Canvas Drawer */
+  .ff-navbar-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(78vw, 300px);
+    background: var(--ff-window-bg);
+    border-left: 2px solid var(--ff-border-color);
+    box-shadow: var(--ff-shadow-lg);
+    display: flex;
+    flex-direction: column;
+    padding: 4.5rem 1.25rem 1.5rem;
+    gap: 0.35rem;
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform var(--ff-transition-base), visibility var(--ff-transition-base);
+    z-index: calc(var(--ff-z-navbar) + 15);
+    list-style: none;
+    margin: 0;
+  }
+
+  .ff-navbar.expanded .ff-navbar-nav {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .ff-navbar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--ff-overlay-backdrop);
+    z-index: var(--ff-z-backdrop);
+  }
+
+  .ff-nav-item {
+    list-style: none;
+  }
+
+  .ff-navbar .ff-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: var(--ff-touch-min);
+    padding: 0.55rem 0.9rem;
+    border-radius: var(--ff-radius-xs);
+    color: var(--ff-text);
+    text-decoration: none;
+    font-family: var(--ff-font-display);
+    font-weight: 600;
+    border-left: 3px solid transparent;
+    transition: background var(--ff-transition-fast), color var(--ff-transition-fast), border-color var(--ff-transition-fast);
+  }
+
+  .ff-navbar .ff-nav-link:hover {
+    background: var(--ff-surface-hover);
+    color: var(--ff-accent);
+  }
+
+  .ff-navbar .ff-nav-link.active,
+  .ff-navbar .ff-nav-link[aria-current="page"] {
+    background: var(--ff-accent-soft);
+    border-left-color: var(--ff-accent);
+    color: var(--ff-accent);
+  }
+
+  /* Desktop Horizontal Bar */
+  @media (min-width: 768px) {
+    .ff-navbar-toggle {
+      display: none;
+    }
+
+    .ff-navbar-nav {
+      position: static;
+      width: auto;
+      height: auto;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 0;
+      gap: 0.25rem;
+      transform: none;
+      visibility: visible;
+      z-index: auto;
+    }
+
+    .ff-navbar .ff-nav-link {
+      min-height: 36px;
+      padding: 0.4rem 0.85rem;
+      border-left: none;
+      border-bottom: 2px solid transparent;
+    }
+
+    .ff-navbar .ff-nav-link.active,
+    .ff-navbar .ff-nav-link[aria-current="page"] {
+      border-left: none;
+      border-bottom-color: var(--ff-accent);
+    }
+  }
+}
+
+
+/* === css/components/ff-breadcrumb.css === */
+/* Final Fantasy CSS — Breadcrumbs */
+
+@layer ff.components {
+  .ff-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--ff-space-3) 0;
+    font-size: var(--ff-font-size-sm);
+    color: var(--ff-text-muted);
+  }
+
+  .ff-breadcrumb-item a {
+    color: var(--ff-text-muted);
+    text-decoration: none;
+    transition: color var(--ff-transition-fast);
+  }
+
+  .ff-breadcrumb-item a:hover {
+    color: var(--ff-accent);
+  }
+
+  .ff-breadcrumb-item.active,
+  .ff-breadcrumb-item[aria-current="page"] {
+    color: var(--ff-text);
+    font-weight: 600;
+  }
+
+  .ff-breadcrumb-item + .ff-breadcrumb-item::before {
+    content: "›";
+    padding: 0 0.5rem;
+    opacity: 0.55;
+  }
+}
+
+
+/* === css/components/ff-pagination.css === */
+/* Final Fantasy CSS — Pagination */
+
+@layer ff.components {
+  .ff-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: var(--ff-space-3) 0;
+    gap: 0.35rem;
+  }
+
+  @media (min-width: 576px) {
+    .ff-pagination {
+      justify-content: flex-start;
+    }
+  }
+
+  .ff-page-item {
+    display: inline-flex;
+  }
+
+  .ff-page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0.35rem 0.65rem;
+    text-decoration: none;
+    color: var(--ff-text);
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-xs);
+    background: var(--ff-surface);
+    font-family: var(--ff-font-mono);
+    font-size: var(--ff-font-size-sm);
+    cursor: pointer;
+    transition: background var(--ff-transition-fast), border-color var(--ff-transition-fast), color var(--ff-transition-fast);
+  }
+
+  .ff-page-link:hover {
+    background: var(--ff-surface-hover);
+    border-color: var(--ff-accent);
+    color: var(--ff-accent);
+  }
+
+  .ff-page-item.active .ff-page-link,
+  .ff-page-link[aria-current="page"] {
+    background: var(--ff-accent);
+    border-color: var(--ff-accent);
+    color: var(--ff-accent-contrast);
+    text-shadow: none;
+    font-weight: 700;
+  }
+
+  .ff-page-item.disabled .ff-page-link {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+
+/* === css/components/ff-tabs.css === */
+/* Final Fantasy CSS — Tabs (Scrollable Mobile-First Tablist) */
+
+@layer ff.components {
+  .ff-tabs {
+    width: 100%;
+  }
+
+  .ff-tablist {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.35rem;
+    list-style: none;
+    padding: 0 0 0.25rem 0;
+    margin: 0 0 var(--ff-space-3) 0;
+    border-bottom: 1px solid var(--ff-border-subtle);
+    scrollbar-width: none;
+  }
+
+  .ff-tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ff-tab {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-bottom: 2px solid transparent;
+    border-radius: var(--ff-radius-xs) var(--ff-radius-xs) 0 0;
+    background: transparent;
+    white-space: nowrap;
+    font-family: var(--ff-font-display);
+    font-size: var(--ff-font-size-md);
+    font-weight: 600;
+    color: var(--ff-text-muted);
+    transition: background var(--ff-transition-fast), color var(--ff-transition-fast), border-color var(--ff-transition-fast);
+  }
+
+  .ff-tab:hover {
+    color: var(--ff-text);
+    background: var(--ff-surface-hover);
+  }
+
+  .ff-tab[aria-selected="true"],
+  .ff-tab.active {
+    background: var(--ff-accent-soft);
+    border-bottom-color: var(--ff-accent);
+    color: var(--ff-accent);
+  }
+
+  .ff-tabpanel {
+    display: none;
+    padding: var(--ff-space-2) 0;
+  }
+
+  .ff-tabpanel[hidden="false"],
+  .ff-tabpanel.active {
+    display: block;
+    animation: ff-fade-in 180ms ease;
+  }
+}
+
+
+
+/* Containers & Data Display */
+/* === css/components/ff-card.css === */
+/* Final Fantasy CSS — Cards */
+
+@layer ff.components {
+  .ff-card {
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    background: var(--ff-surface);
+    padding: var(--ff-space-3);
+    margin-bottom: var(--ff-space-4);
+    position: relative;
+    color: var(--ff-text);
+  }
+
+  .ff-card:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 576px) {
+    .ff-card {
+      padding: var(--ff-space-4);
+    }
+  }
+
+  .ff-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ff-space-2);
+    border-bottom: 1px solid var(--ff-border-subtle);
+    padding-bottom: var(--ff-space-2);
+    margin-bottom: var(--ff-space-3);
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    font-size: var(--ff-font-size-lg);
+    color: var(--ff-text-heading);
+  }
+
+  .ff-card-footer {
+    border-top: 1px solid var(--ff-border-subtle);
+    padding-top: var(--ff-space-2);
+    margin-top: var(--ff-space-3);
+    font-size: var(--ff-font-size-sm);
+    color: var(--ff-text-muted);
+  }
+}
+
+
+/* === css/components/ff-accordion.css === */
+/* Final Fantasy CSS — Accordion (Smooth Grid Expand, Accessible) */
+
+@layer ff.components {
+  .ff-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ff-space-2);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ff-accordion-item {
+    border: 1px solid var(--ff-border-color);
+    background: var(--ff-surface);
+    border-radius: var(--ff-radius-sm);
+    overflow: hidden;
+  }
+
+  .ff-accordion-header {
+    width: 100%;
+    min-height: var(--ff-touch-min);
+    padding: 0.75rem 1rem;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid transparent;
+    color: var(--ff-text);
+    text-align: left;
+    font-family: var(--ff-font-display);
+    font-size: var(--ff-font-size-md);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--ff-space-2);
+    transition: background var(--ff-transition-fast), color var(--ff-transition-fast);
+  }
+
+  .ff-accordion-header:hover {
+    background: var(--ff-surface-hover);
+    color: var(--ff-accent);
+  }
+
+  .ff-accordion-header::after {
+    content: "▾";
+    font-size: 0.9em;
+    flex-shrink: 0;
+    transition: transform var(--ff-transition-base);
+    opacity: 0.8;
+  }
+
+  .ff-accordion-item.active .ff-accordion-header {
+    border-bottom-color: var(--ff-border-subtle);
+    background: var(--ff-surface-active);
+    color: var(--ff-accent);
+  }
+
+  .ff-accordion-item.active .ff-accordion-header::after {
+    transform: rotate(180deg);
+  }
+
+  .ff-accordion-body {
+    display: none;
+    padding: 0.85rem 1rem;
+    color: var(--ff-text);
+    font-size: var(--ff-font-size-sm);
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  .ff-accordion-item.active .ff-accordion-body {
+    display: block;
+    animation: ff-fade-in 180ms ease;
+  }
+
+  @keyframes ff-fade-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+
+/* === css/components/ff-table.css === */
+/* Final Fantasy CSS — Responsive Tables (Mobile Card Stack -> Desktop Table) */
+
+@layer ff.components {
+  .ff-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: var(--ff-space-3);
+  }
+
+  .ff-table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--ff-space-3);
+    display: block;
+    color: var(--ff-text);
+  }
+
+  .ff-table thead {
+    display: none;
+  }
+
+  .ff-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .ff-table tr {
+    display: block;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    background: var(--ff-surface);
+    overflow: hidden;
+  }
+
+  .ff-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ff-space-2);
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--ff-border-subtle);
+    text-align: right;
+    min-height: 40px;
+  }
+
+  .ff-table td:last-child {
+    border-bottom: none;
+  }
+
+  .ff-table td::before {
+    content: attr(data-label);
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: var(--ff-font-size-xs);
+    text-align: left;
+    color: var(--ff-text-heading);
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 768px) {
+    .ff-table {
+      display: table;
+      background: var(--ff-surface);
+      border: 1px solid var(--ff-border-color);
+    }
+
+    .ff-table thead { display: table-header-group; }
+    .ff-table tbody { display: table-row-group; }
+
+    .ff-table tr {
+      display: table-row;
+      margin-bottom: 0;
+      border: none;
+      background: transparent;
+      border-radius: 0;
+    }
+
+    .ff-table th,
+    .ff-table td {
+      display: table-cell;
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      border: 1px solid var(--ff-border-subtle);
+      min-height: auto;
+    }
+
+    .ff-table td::before {
+      display: none;
+    }
+
+    .ff-table th {
+      background: var(--ff-surface-active);
+      color: var(--ff-text-heading);
+      font-family: var(--ff-font-display);
+      font-weight: 700;
+      font-size: var(--ff-font-size-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ff-table tbody tr:hover {
+      background: var(--ff-surface-hover);
+    }
+
+    .ff-table-striped tbody tr:nth-child(even) {
+      background: rgba(128, 128, 128, 0.06);
+    }
+  }
+}
+
+
+/* === css/components/ff-list-group.css === */
+/* Final Fantasy CSS — List Group (With Zero-Shift Cursor Gutter) */
+
+@layer ff.components {
+  .ff-list-group {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--ff-space-3) 0;
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    overflow: hidden;
+    background: var(--ff-surface);
+  }
+
+  .ff-list-group-item {
+    position: relative;
+    padding: 0.6rem 0.9rem 0.6rem calc(var(--ff-cursor-size) + 14px);
+    border-bottom: 1px solid var(--ff-border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--ff-space-2);
+    color: var(--ff-text);
+    cursor: pointer;
+    transition: background var(--ff-transition-fast), color var(--ff-transition-fast);
+  }
+
+  .ff-list-group-item:last-child {
+    border-bottom: none;
+  }
+
+  .ff-list-group-item::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    width: var(--ff-cursor-size);
+    height: calc(var(--ff-cursor-size) * 0.78);
+    transform: translateY(-50%);
+    background-image: var(--ff-cursor-icon);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ff-transition-fast);
+  }
+
+  .ff-list-group-item:is(:hover, :focus-visible, .active, .ff-cursor-focused) {
+    background: var(--ff-surface-hover);
+    color: var(--ff-accent);
+  }
+
+  .ff-list-group-item.active {
+    background: var(--ff-accent-soft);
+    font-weight: 700;
+  }
+
+  .ff-list-group-item:is(:hover, :focus-visible, .active, .ff-cursor-focused)::before {
+    opacity: 1;
+    animation: ff-cursor-bob 0.75s ease-in-out infinite alternate;
+  }
+
+  .ff-list-group-item.ff-cursor-memory::before {
+    opacity: 0.45;
+    animation: none;
+  }
+
+  .ff-list-group-item.disabled,
+  .ff-list-group-item[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+
+/* === css/components/ff-avatar.css === */
+/* Final Fantasy CSS — Avatars & Character Portraits */
+
+@layer ff.components {
+  .ff-avatar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+    background: var(--ff-surface-active);
+    color: var(--ff-text-heading);
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    overflow: hidden;
+    border: 2px solid var(--ff-border-color);
+  }
+
+  .ff-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ff-avatar.sm {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    font-size: 0.78rem;
+  }
+
+  .ff-avatar.lg {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
+    font-size: 1.5rem;
+  }
+
+  .ff-avatar.square {
+    border-radius: var(--ff-radius-xs);
+  }
+
+  .ff-avatar-status {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid var(--ff-window-frame-bg);
+  }
+
+  .ff-avatar-status.online { background-color: var(--ff-success); }
+  .ff-avatar-status.offline { background-color: var(--ff-text-muted); }
+  .ff-avatar-status.busy { background-color: var(--ff-danger); }
+}
+
+
+/* === css/components/ff-chips.css === */
+/* Final Fantasy CSS — Chips / Tags / Status Pills */
+
+@layer ff.components {
+  .ff-chips {
+    display: flex;
+    gap: var(--ff-space-2);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .ff-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--ff-radius-pill);
+    background: var(--ff-surface-active);
+    color: var(--ff-text);
+    border: 1px solid var(--ff-border-color);
+    font-size: var(--ff-font-size-sm);
+    line-height: 1.25;
+  }
+
+  .ff-chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--ff-surface);
+    border: 1px solid var(--ff-border-subtle);
+    color: var(--ff-text);
+    cursor: pointer;
+    font-size: 0.85em;
+    line-height: 1;
+    transition: background var(--ff-transition-fast), color var(--ff-transition-fast);
+  }
+
+  .ff-chip-remove:hover {
+    background: var(--ff-danger);
+    border-color: var(--ff-danger);
+    color: #ffffff;
+  }
+
+  .ff-chip--accent {
+    background: var(--ff-accent-soft);
+    border-color: var(--ff-accent);
+    color: var(--ff-accent);
+  }
+
+  .ff-chip--small {
+    padding: 0.2rem 0.5rem;
+    font-size: var(--ff-font-size-xs);
+  }
+
+  .ff-chip--outline {
+    background: transparent;
+  }
+}
+
+
+
+/* Feedback & Overlays */
+/* === css/components/ff-modal.css === */
+/* Final Fantasy CSS — Modals (Native <dialog>, Fully Token-Themed) */
+
+@layer ff.components {
+  dialog.ff-modal {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--ff-text);
+    width: min(94vw, 520px);
+    max-width: min(94vw, 520px);
+    max-height: 90vh;
+    margin: auto;
+    overflow: visible;
+  }
+
+  dialog.ff-modal::backdrop {
+    background: var(--ff-overlay-backdrop);
+    backdrop-filter: blur(2px);
+  }
+
+  dialog.ff-modal[open] {
+    animation: ff-modal-in 200ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+  }
+
+  dialog.ff-modal.closing {
+    animation: ff-modal-out 150ms ease-in forwards;
+  }
+
+  @keyframes ff-modal-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes ff-modal-out {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(8px) scale(0.96); }
+  }
+
+  .ff-modal-surface {
+    background: var(--ff-window-bg);
+    border-radius: var(--ff-radius-window);
+    box-shadow: var(--ff-window-shadow);
+    color: var(--ff-text);
+    padding: var(--ff-window-padding);
+    overflow-y: auto;
+    max-height: 88vh;
+  }
+
+  .ff-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--ff-space-3);
+    margin-bottom: var(--ff-space-3);
+    padding-bottom: var(--ff-space-2);
+    border-bottom: 1px solid var(--ff-border-subtle);
+  }
+
+  .ff-modal-header :is(h1, h2, h3, h4) {
+    margin: 0;
+  }
+
+  .ff-modal-body {
+    margin-bottom: var(--ff-space-4);
+  }
+
+  .ff-modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--ff-space-2);
+    padding-top: var(--ff-space-3);
+    border-top: 1px solid var(--ff-border-subtle);
+  }
+
+  .ff-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--ff-radius-xs);
+    color: var(--ff-text);
+    font-size: 1.35rem;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.78;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0.25rem;
+    transition: opacity var(--ff-transition-fast), background var(--ff-transition-fast);
+  }
+
+  .ff-close-btn:hover {
+    opacity: 1;
+    background: var(--ff-surface-hover);
+  }
+}
+
+
+/* === css/components/ff-alert.css === */
+/* Final Fantasy CSS — Alerts */
+
+@layer ff.components {
+  .ff-alert {
+    padding: 0.75rem 1rem;
+    margin-bottom: var(--ff-space-3);
+    border: 1px solid var(--ff-border-color);
+    border-left: 4px solid var(--ff-accent);
+    border-radius: var(--ff-radius-sm);
+    background: var(--ff-surface);
+    color: var(--ff-text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ff-space-3);
+  }
+
+  .ff-alert-info {
+    border-color: var(--ff-info);
+    border-left-color: var(--ff-info);
+    background: var(--ff-info-bg);
+  }
+
+  .ff-alert-success {
+    border-color: var(--ff-success);
+    border-left-color: var(--ff-success);
+    background: var(--ff-success-bg);
+  }
+
+  .ff-alert-warning {
+    border-color: var(--ff-warning);
+    border-left-color: var(--ff-warning);
+    background: var(--ff-warning-bg);
+  }
+
+  .ff-alert-danger,
+  .ff-alert-error {
+    border-color: var(--ff-danger);
+    border-left-color: var(--ff-danger);
+    background: var(--ff-danger-bg);
+  }
+}
+
+
+/* === css/components/ff-toast.css === */
+/* Final Fantasy CSS — Toasts */
+
+@layer ff.components {
+  .ff-toast-container {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: var(--ff-z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-width: calc(100vw - 2rem);
+    pointer-events: none;
+  }
+
+  .ff-toast {
+    width: min(350px, calc(100vw - 2rem));
+    background: var(--ff-window-bg);
+    color: var(--ff-text);
+    border: 1px solid var(--ff-border-color);
+    border-left: 4px solid var(--ff-accent);
+    box-shadow: var(--ff-shadow-md);
+    border-radius: var(--ff-radius-sm);
+    opacity: 0;
+    transform: translateX(18px);
+    transition: opacity 260ms ease, transform 260ms ease;
+    pointer-events: auto;
+    overflow: hidden;
+  }
+
+  .ff-toast.show {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .ff-toast.ff-toast-success { border-left-color: var(--ff-success); }
+  .ff-toast.ff-toast-warning { border-left-color: var(--ff-warning); }
+  .ff-toast.ff-toast-danger  { border-left-color: var(--ff-danger); }
+  .ff-toast.ff-toast-info    { border-left-color: var(--ff-info); }
+
+  .ff-toast-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    color: var(--ff-text-heading);
+    background: var(--ff-surface);
+    border-bottom: 1px solid var(--ff-border-subtle);
+  }
+
+  .ff-toast-body {
+    padding: 0.75rem;
+    font-size: var(--ff-font-size-sm);
+  }
+
+  .ff-toast-close {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: var(--ff-text);
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.75;
+    line-height: 1;
+    padding: 0.15rem 0.35rem;
+  }
+
+  .ff-toast-close:hover {
+    opacity: 1;
+  }
+}
+
+
+/* === css/components/ff-popover.css === */
+/* Final Fantasy CSS — Popovers */
+
+@layer ff.components {
+  .ff-popover-anchor {
+    position: relative;
+    display: inline-block;
+  }
+
+  .ff-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: var(--ff-z-popover);
+    width: max-content;
+    max-width: min(290px, calc(100vw - 2rem));
+    font-size: var(--ff-font-size-sm);
+    text-align: left;
+    background: var(--ff-surface-elevated);
+    color: var(--ff-text);
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    box-shadow: var(--ff-shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity var(--ff-transition-base), transform var(--ff-transition-base), visibility var(--ff-transition-base);
+    pointer-events: none;
+  }
+
+  .ff-popover.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .ff-popover-header {
+    padding: 0.5rem 0.75rem;
+    margin: 0;
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    color: var(--ff-text-heading);
+    background: var(--ff-surface);
+    border-bottom: 1px solid var(--ff-border-subtle);
+  }
+
+  .ff-popover-body {
+    padding: 0.65rem 0.75rem;
+    color: var(--ff-text);
+  }
+}
+
+
+/* === css/components/ff-tooltip.css === */
+/* Final Fantasy CSS — Tooltips (Hover + Keyboard Focus-Within) */
+
+@layer ff.components {
+  .ff-tooltip {
+    position: relative;
+    display: inline-block;
+  }
+
+  .ff-tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    z-index: var(--ff-z-tooltip);
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    padding: 0.35rem 0.65rem;
+    background: var(--ff-surface-elevated);
+    color: var(--ff-text);
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-xs);
+    box-shadow: var(--ff-shadow-sm);
+    font-size: var(--ff-font-size-xs);
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity var(--ff-transition-fast), transform var(--ff-transition-fast), visibility var(--ff-transition-fast);
+  }
+
+  .ff-tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--ff-border-color) transparent transparent transparent;
+  }
+
+  .ff-tooltip:is(:hover, :focus-within) .ff-tooltip-text {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+
+/* === css/components/ff-spinner.css === */
+/* Final Fantasy CSS — Spinners */
+
+@layer ff.components {
+  .ff-spinner {
+    display: inline-block;
+    width: 1.75rem;
+    height: 1.75rem;
+    vertical-align: middle;
+    border: 3px solid var(--ff-border-subtle);
+    border-top-color: var(--ff-accent);
+    border-radius: 50%;
+    animation: ff-spin 0.75s linear infinite;
+  }
+
+  .ff-spinner-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 2px;
+  }
+
+  .ff-spinner-grow {
+    display: inline-block;
+    width: 1.75rem;
+    height: 1.75rem;
+    vertical-align: middle;
+    background-color: var(--ff-accent);
+    border-radius: 50%;
+    opacity: 0;
+    animation: ff-spinner-grow 0.85s ease-in-out infinite;
+  }
+
+  .ff-spinner-grow-sm {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @keyframes ff-spinner-grow {
+    0% { transform: scale(0.2); opacity: 0; }
+    50% { opacity: 0.9; transform: scale(1); }
+    100% { transform: scale(1.1); opacity: 0; }
+  }
+}
+
+
+
+/* Forms */
+/* === css/components/ff-forms.css === */
+/* Final Fantasy CSS — Forms & Cross-Browser Range Sliders */
+
+@layer ff.components {
+  .ff-form-group {
+    margin-bottom: var(--ff-space-4);
+  }
+
+  .ff-form-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: var(--ff-font-display);
+    font-weight: 600;
+    color: var(--ff-text-heading);
+    font-size: var(--ff-font-size-sm);
+  }
+
+  .ff-input,
+  .ff-select,
+  .ff-textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: var(--ff-touch-min);
+    padding: 0.6rem 0.75rem;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--ff-input-text);
+    background: var(--ff-input-bg);
+    border: 1px solid var(--ff-input-border);
+    border-radius: var(--ff-radius-sm);
+    transition: border-color var(--ff-transition-fast), box-shadow var(--ff-transition-fast);
+  }
+
+  .ff-textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+
+  .ff-select option {
+    background: var(--ff-surface-elevated);
+    color: var(--ff-text);
+  }
+
+  .ff-input::placeholder,
+  .ff-textarea::placeholder {
+    color: var(--ff-text-muted);
+    opacity: 0.75;
+  }
+
+  .ff-input:focus,
+  .ff-select:focus,
+  .ff-textarea:focus {
+    border-color: var(--ff-accent);
+    outline: 2px solid var(--ff-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .ff-input:disabled,
+  .ff-select:disabled,
+  .ff-textarea:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Validation States */
+  .ff-input.is-invalid,
+  .ff-select.is-invalid,
+  .ff-textarea.is-invalid {
+    border-color: var(--ff-danger);
+  }
+
+  .ff-input.is-valid,
+  .ff-select.is-valid,
+  .ff-textarea.is-valid {
+    border-color: var(--ff-success);
+  }
+
+  .ff-form-text {
+    display: block;
+    font-size: var(--ff-font-size-xs);
+    color: var(--ff-text-muted);
+    margin-top: 0.3rem;
+  }
+
+  .ff-invalid-feedback {
+    color: var(--ff-danger);
+    font-size: var(--ff-font-size-xs);
+    margin-top: 0.3rem;
+  }
+
+  .ff-valid-feedback {
+    color: var(--ff-success);
+    font-size: var(--ff-font-size-xs);
+    margin-top: 0.3rem;
+  }
+
+  /* Checkboxes & Radios */
+  .ff-form-check {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.55rem;
+    min-height: 36px;
+  }
+
+  .ff-form-check-input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background: var(--ff-input-bg);
+    border: 2px solid var(--ff-input-border);
+    position: relative;
+    transition: background var(--ff-transition-fast), border-color var(--ff-transition-fast);
+  }
+
+  input[type="checkbox"].ff-form-check-input {
+    border-radius: var(--ff-radius-xs);
+  }
+
+  input[type="checkbox"].ff-form-check-input:checked {
+    background: var(--ff-accent);
+    border-color: var(--ff-accent);
+  }
+
+  input[type="checkbox"].ff-form-check-input:checked::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--ff-accent-contrast);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+  }
+
+  input[type="radio"].ff-form-check-input {
+    border-radius: 50%;
+  }
+
+  input[type="radio"].ff-form-check-input:checked {
+    border-color: var(--ff-accent);
+  }
+
+  input[type="radio"].ff-form-check-input:checked::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    background: var(--ff-accent);
+    border-radius: 50%;
+  }
+
+  .ff-form-check-label {
+    cursor: pointer;
+    user-select: none;
+    color: var(--ff-text);
+  }
+
+  /* Cross-Browser Range Sliders (Chromium, Safari, Firefox) */
+  input[type="range"].ff-range {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    background: transparent;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  input[type="range"].ff-range::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 7px;
+    background: var(--ff-slider-track);
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-xs);
+  }
+
+  input[type="range"].ff-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -5.5px;
+    background: var(--ff-slider-thumb);
+    border: 2px solid var(--ff-slider-thumb-border);
+    border-radius: var(--ff-radius-xs);
+    box-shadow: var(--ff-shadow-sm);
+    cursor: pointer;
+  }
+
+  input[type="range"].ff-range::-moz-range-track {
+    width: 100%;
+    height: 7px;
+    background: var(--ff-slider-track);
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-xs);
+  }
+
+  input[type="range"].ff-range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: var(--ff-slider-thumb);
+    border: 2px solid var(--ff-slider-thumb-border);
+    border-radius: var(--ff-radius-xs);
+    box-shadow: var(--ff-shadow-sm);
+    cursor: pointer;
+  }
+}
+
+
+/* === css/components/ff-input-group.css === */
+/* Final Fantasy CSS — Input Groups */
+
+@layer ff.components {
+  .ff-input-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: var(--ff-space-3);
+  }
+
+  .ff-input-group-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.75rem;
+    background: var(--ff-surface-active);
+    border: 1px solid var(--ff-input-border);
+    color: var(--ff-text-heading);
+    font-family: var(--ff-font-display);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .ff-input-group :is(.ff-input, .ff-select, .ff-textarea) {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  @media (min-width: 576px) {
+    .ff-input-group {
+      flex-direction: row;
+    }
+
+    .ff-input-group > :not(:first-child) {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      margin-left: -1px;
+    }
+
+    .ff-input-group > :not(:last-child) {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+}
+
+
+/* === css/components/ff-dropdown.css === */
+/* Final Fantasy CSS — Dropdowns (Desktop Anchored -> Mobile Bottom Sheet) */
+
+@layer ff.components {
+  .ff-dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  .ff-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: var(--ff-z-dropdown);
+    min-width: 190px;
+    padding: 0.35rem 0;
+    margin: 0;
+    list-style: none;
+    background: var(--ff-surface-elevated);
+    color: var(--ff-text);
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    box-shadow: var(--ff-shadow-md);
+    display: none;
+  }
+
+  .ff-dropdown.show .ff-dropdown-menu,
+  .ff-dropdown-menu.ff-dropdown-portal {
+    display: block;
+  }
+
+  .ff-dropdown-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 38px;
+    padding: 0.45rem 0.9rem 0.45rem calc(var(--ff-cursor-size) + 14px);
+    color: var(--ff-text);
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: var(--ff-font-size-sm);
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--ff-transition-fast), color var(--ff-transition-fast);
+  }
+
+  .ff-dropdown-item::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    width: calc(var(--ff-cursor-size) * 0.85);
+    height: calc(var(--ff-cursor-size) * 0.7);
+    transform: translateY(-50%);
+    background-image: var(--ff-cursor-icon);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ff-dropdown-item:is(:hover, :focus-visible, .active) {
+    background: var(--ff-surface-hover);
+    color: var(--ff-accent);
+  }
+
+  .ff-dropdown-item:is(:hover, :focus-visible, .active)::before {
+    opacity: 1;
+  }
+
+  .ff-dropdown-divider {
+    height: 1px;
+    margin: 0.35rem 0;
+    background: var(--ff-border-subtle);
+  }
+
+  .ff-dropdown-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--ff-overlay-backdrop);
+    z-index: var(--ff-z-backdrop);
+  }
+
+  @media (max-width: 576px) {
+    .ff-dropdown-menu.ff-dropdown-portal {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: auto;
+      width: 100%;
+      max-height: 65vh;
+      overflow-y: auto;
+      border-radius: var(--ff-radius-md) var(--ff-radius-md) 0 0;
+      padding: 0.5rem 0 1.25rem;
+      z-index: calc(var(--ff-z-backdrop) + 10);
+      animation: ff-sheet-up 200ms ease-out;
+    }
+
+    .ff-dropdown-item {
+      min-height: var(--ff-touch-min);
+      font-size: 1rem;
+    }
+
+    @keyframes ff-sheet-up {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+  }
+}
+
+
+
+/* Game-Specific RPG Components */
+/* === css/components/ff-battle-menu.css === */
+/* Final Fantasy CSS — Battle Command Menu & Controllable ATB Gauge */
+
+@layer ff.components {
+  .ff-battle-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ff-space-2);
+  }
+
+  .ff-atb-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--ff-font-mono);
+    font-size: var(--ff-font-size-xs);
+    color: var(--ff-text-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .ff-atb-gauge {
+    height: 10px;
+    background: var(--ff-gauge-track);
+    border: 1px solid var(--ff-gauge-border);
+    border-radius: var(--ff-radius-xs);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ff-atb-bar {
+    height: 100%;
+    width: var(--ff-atb, 100%);
+    background: var(--ff-atb-fill);
+    transition: width 180ms linear;
+  }
+
+  .ff-atb-gauge.is-ready {
+    border-color: var(--ff-accent);
+    box-shadow: 0 0 8px var(--ff-accent-soft);
+  }
+
+  .ff-atb-gauge.is-animating .ff-atb-bar {
+    animation: ff-atb-loop 3.6s linear infinite;
+  }
+
+  @keyframes ff-atb-loop {
+    0% { width: 0%; }
+    85% { width: 100%; }
+    100% { width: 100%; }
+  }
+}
+
+
+/* === css/components/ff-materia.css === */
+/* Final Fantasy CSS — FF7 Materia Slots (Linked Pairs + Mastery Stars) */
+
+@layer ff.components {
+  .ff-materia-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .ff-materia-slots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 999px;
+    background: #1a1d26;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
+    position: relative;
+  }
+
+  .ff-materia-slots.linked {
+    gap: 1.05rem;
+  }
+
+  .ff-materia-slots.linked::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 1.15rem;
+    height: 5px;
+    background: linear-gradient(180deg, #b8c0ce 0%, #5c6472 55%, #30343c 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.75);
+    z-index: 0;
+  }
+
+  .ff-materia-slot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #242834 0%, #090b10 100%);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    position: relative;
+    z-index: 1;
+    transition: transform var(--ff-transition-fast), box-shadow var(--ff-transition-fast);
+  }
+
+  .ff-materia-slot:hover {
+    transform: scale(1.12);
+  }
+
+  /* Authentic 5 FF7 Materia Orbs: Magic (Green), Support (Blue), Command (Yellow), Independent (Purple), Summon (Red) */
+  .ff-materia-slot.filled-green,
+  .ff-materia-slot.ff-materia-magic {
+    background: radial-gradient(circle at 32% 28%, #c6ffce 0%, #28cc50 48%, #044a18 100%);
+    border-color: #7eff9a;
+    box-shadow: 0 0 8px rgba(48, 224, 96, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .ff-materia-slot.filled-blue,
+  .ff-materia-slot.ff-materia-support {
+    background: radial-gradient(circle at 32% 28%, #cce8ff 0%, #2b82ff 48%, #072268 100%);
+    border-color: #82c4ff;
+    box-shadow: 0 0 8px rgba(64, 152, 255, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .ff-materia-slot.filled-yellow,
+  .ff-materia-slot.ff-materia-command {
+    background: radial-gradient(circle at 32% 28%, #fff8c2 0%, #f0c218 48%, #6e4e04 100%);
+    border-color: #ffe878;
+    box-shadow: 0 0 8px rgba(245, 206, 48, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .ff-materia-slot.filled-purple,
+  .ff-materia-slot.ff-materia-independent {
+    background: radial-gradient(circle at 32% 28%, #f4c8ff 0%, #a842e8 48%, #3c0a68 100%);
+    border-color: #df9eff;
+    box-shadow: 0 0 8px rgba(186, 86, 245, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .ff-materia-slot.filled-red,
+  .ff-materia-slot.ff-materia-summon {
+    background: radial-gradient(circle at 32% 28%, #ffc8c8 0%, #e83232 48%, #5e0808 100%);
+    border-color: #ff8a8a;
+    box-shadow: 0 0 8px rgba(242, 62, 62, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Mastery Star Pips */
+  .ff-materia-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ff-space-3);
+    padding: 0.45rem 0.65rem;
+    background: var(--ff-surface);
+    border: 1px solid var(--ff-border-subtle);
+    border-radius: var(--ff-radius-xs);
+    font-size: var(--ff-font-size-sm);
+  }
+
+  .ff-materia-stars {
+    display: inline-flex;
+    gap: 2px;
+    color: #ffd84a;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+  }
+
+  .ff-materia-stars .is-empty {
+    opacity: 0.28;
+  }
+}
+
+
+/* === css/components/ff-junction.css === */
+/* Final Fantasy CSS — FF8 Junction Panel (Stock Counts & Stat Deltas) */
+
+@layer ff.components {
+  .ff-junction-display {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-xs);
+    background: var(--ff-surface);
+    font-family: var(--ff-font-mono);
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+  }
+
+  .ff-junction-row {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto auto;
+    align-items: center;
+    gap: var(--ff-space-2);
+    padding: 0.45rem 0.75rem;
+    border-bottom: 1px solid var(--ff-border-subtle);
+    font-size: var(--ff-font-size-sm);
+  }
+
+  .ff-junction-row:last-child {
+    border-bottom: none;
+  }
+
+  .ff-junction-stat {
+    color: var(--ff-text-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .ff-junction-spell {
+    color: var(--ff-text);
+    font-weight: 600;
+  }
+
+  .ff-junction-stock {
+    color: var(--ff-text-muted);
+    font-size: var(--ff-font-size-xs);
+  }
+
+  .ff-junction-delta {
+    font-size: var(--ff-font-size-xs);
+    font-weight: 700;
+    color: var(--ff-success);
+  }
+
+  .ff-junction-delta.is-down {
+    color: var(--ff-danger);
+  }
+}
+
+
+/* === css/components/ff-dialogue.css === */
+/* Final Fantasy CSS — RPG Dialogue Box (Portrait, Nameplate & Continue Arrow) */
+
+@layer ff.components {
+  .ff-dialogue {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--ff-space-4);
+    align-items: start;
+    position: relative;
+  }
+
+  .ff-dialogue-portrait {
+    width: 68px;
+    height: 68px;
+    border-radius: var(--ff-radius-xs);
+    border: 2px solid var(--ff-border-color);
+    background: var(--ff-surface-active);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    font-size: 1.45rem;
+    color: var(--ff-text-heading);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .ff-dialogue-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ff-dialogue-body {
+    min-width: 0;
+  }
+
+  .ff-dialogue-speaker {
+    display: inline-block;
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    font-size: var(--ff-font-size-md);
+    color: var(--ff-accent);
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.04em;
+  }
+
+  .ff-dialogue-text {
+    margin: 0;
+    color: var(--ff-text);
+    line-height: 1.6;
+  }
+
+  .ff-dialogue-next {
+    position: absolute;
+    right: 0.35rem;
+    bottom: 0;
+    font-size: 0.85rem;
+    color: var(--ff-accent);
+    animation: ff-dialogue-bounce 0.85s ease-in-out infinite alternate;
+    user-select: none;
+  }
+
+  @keyframes ff-dialogue-bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(4px); }
+  }
+
+  @media (max-width: 480px) {
+    .ff-dialogue {
+      grid-template-columns: 1fr;
+      gap: var(--ff-space-2);
+    }
+
+    .ff-dialogue-portrait {
+      width: 52px;
+      height: 52px;
+      font-size: 1.1rem;
+    }
+  }
+}
+
+
+/* === css/components/ff-party.css === */
+/* Final Fantasy CSS — Party Status Roster Cards */
+
+@layer ff.components {
+  .ff-party-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ff-space-3);
+  }
+
+  .ff-party-member {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--ff-space-3);
+    align-items: center;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    background: var(--ff-surface);
+    transition: border-color var(--ff-transition-fast), background var(--ff-transition-fast);
+  }
+
+  .ff-party-member:hover {
+    border-color: var(--ff-accent);
+    background: var(--ff-surface-hover);
+  }
+
+  .ff-party-member.is-ko {
+    opacity: 0.7;
+    border-color: var(--ff-danger);
+  }
+
+  .ff-party-member.is-ko .ff-party-name,
+  .ff-party-member.is-ko .ff-party-hp {
+    color: var(--ff-danger);
+  }
+
+  .ff-party-member.is-critical .ff-party-hp {
+    color: var(--ff-warning);
+  }
+
+  .ff-party-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .ff-party-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ff-space-2);
+  }
+
+  .ff-party-name {
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    font-size: var(--ff-font-size-lg);
+    color: var(--ff-text);
+  }
+
+  .ff-party-vitals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.5rem 1rem;
+  }
+
+  .ff-vital-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--ff-font-mono);
+    font-size: var(--ff-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 3px;
+  }
+
+  .ff-vital-key {
+    color: var(--ff-text-heading);
+    font-weight: 700;
+  }
+
+  .ff-party-statuses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 2px;
+  }
+}
+
+
+/* === css/components/ff-limit.css === */
+/* Final Fantasy CSS — Limit Break / Trance / Chain Stagger Gauge */
+
+@layer ff.components {
+  .ff-limit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .ff-limit-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--ff-font-mono);
+    font-size: var(--ff-font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ff-text-heading);
+  }
+
+  .ff-limit-gauge {
+    height: 12px;
+    background: var(--ff-gauge-track);
+    border: 1px solid var(--ff-gauge-border);
+    border-radius: var(--ff-radius-xs);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ff-limit-bar {
+    height: 100%;
+    width: var(--ff-limit, 0%);
+    background: var(--ff-limit-fill);
+    background-size: 200% 100%;
+    transition: width 300ms ease;
+  }
+
+  .ff-limit.is-ready .ff-limit-header {
+    color: var(--ff-accent);
+    font-weight: 700;
+  }
+
+  .ff-limit.is-ready .ff-limit-gauge {
+    border-color: var(--ff-accent);
+    box-shadow: 0 0 12px var(--ff-accent-soft);
+  }
+
+  .ff-limit.is-ready .ff-limit-bar {
+    animation: ff-limit-shimmer 1.6s linear infinite;
+  }
+
+  @keyframes ff-limit-shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+}

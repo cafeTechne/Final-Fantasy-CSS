@@ -1,166 +1,558 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-ff-theme="ff7" class="theme-ff7">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Final Fantasy CSS Kitchen Sink</title>
-    <link rel="stylesheet" href="dist/final-fantasy.css">
-    <link rel="preload" href="FF6/fonts/final_fantasy_36_font.woff" as="font" type="font/woff" crossorigin>
-    <link rel="stylesheet" href="css/demo.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Fantasy CSS v2.0 — Interactive Showcase & Documentation</title>
+  <link rel="stylesheet" href="dist/fonts.css">
+  <link rel="stylesheet" href="dist/reset.min.css">
+  <link rel="stylesheet" href="dist/final-fantasy.min.css">
+  <link rel="stylesheet" href="demo/demo.css">
 </head>
 
-<body>
+<body class="demo-page theme-ff7" data-ff-theme="ff7">
+  <div class="demo-shell">
 
-    <div class="container">
-        <header id="header"></header>
+    <!-- Hero -->
+    <header class="demo-hero">
+      <h1 class="demo-hero-title">Final Fantasy CSS <span class="ff-badge ff-badge-accent">v2.0</span></h1>
+      <p class="demo-hero-sub">
+        An authentic, accessible, zero-dependency Final Fantasy UI component library covering
+        <strong>FF I, IV, VI, VII, VIII, IX, XIII, and XV</strong>.
+      </p>
+    </header>
 
-        <div id="app-root" class="theme-ff7 showcase-area">
-
-            <!-- Main Window -->
-            <div class="ff-window">
-                <div class="ff-window-content">
-
-                    <!-- Header / Nav -->
-                    <div class="ff-window-header">
-                        <h2 id="char-name" class="m-0">Cloud</h2>
-                        <span class="ff-badge">LV 99</span>
-                    </div>
-
-                    <nav class="ff-navbar" id="mainNav">
-                        <button class="ff-navbar-toggle" id="navToggle">☰</button>
-                        <ul class="ff-navbar-nav">
-                            <li class="ff-nav-item"><a href="#" class="ff-nav-link active">Status</a></li>
-                            <li class="ff-nav-item"><a href="#" class="ff-nav-link">Equip</a></li>
-                            <li class="ff-nav-item"><a href="#" class="ff-nav-link">Abilities</a></li>
-                            <li class="ff-nav-item"><a href="#" class="ff-nav-link">Config</a></li>
-                        </ul>
-                    </nav>
-
-                    <div class="grid-2">
-                        <!-- Stats Column -->
-                        <div>
-                            <div class="ff-card">
-                                <div class="ff-card-header">Vitals</div>
-                                <div class="mb-10">
-                                    <div class="d-flex-space mb-5">
-                                        <label>HP</label>
-                                        <span>9999/9999</span>
-                                    </div>
-                                    <div class="ff-progress hp">
-                                        <div class="ff-progress-bar w-100"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="d-flex-space mb-5">
-                                        <label>MP</label>
-                                        <span>999/999</span>
-                                    </div>
-                                    <div class="ff-progress mp">
-                                        <div class="ff-progress-bar w-100"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="ff-card">
-                                <div class="ff-card-header">Attributes</div>
-                                <div class="attrs-grid">
-                                    <span>STR: 255</span>
-                                    <span>DEF: 240</span>
-                                    <span>MAG: 210</span>
-                                    <span>SPR: 190</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Config Column -->
-                        <div>
-                            <div class="ff-card">
-                                <div class="ff-card-header">Settings</div>
-
-                                <div class="mb-15">
-                                    <label class="label-block">Battle Speed</label>
-                                    <input type="range" class="ff-range" min="0" max="100" value="50">
-                                </div>
-
-                                <div class="mb-15">
-                                    <label class="label-block">Message Speed</label>
-                                    <input type="range" class="ff-range" min="0" max="100" value="80">
-                                </div>
-
-                                <div class="mb-15">
-                                    <label class="label-block">Window Color</label>
-                                    <div class="d-flex gap-10">
-                                        <div class="window-swatch swatch-red"></div>
-                                        <div class="window-swatch swatch-green"></div>
-                                        <div class="window-swatch swatch-blue"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="ff-alert ff-alert-info">
-                                <span>ℹ️ Auto-Save Enabled</span>
-                                <button class="ff-close-btn">&times;</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Actions -->
-                    <div class="actions-right">
-                        <button class="ff-btn" data-action="show-modal" data-modal="save-modal">Save Game</button>
-                        <button class="ff-btn" data-action="load-game">Load Game</button>
-                    </div>
-
-                </div>
-            </div>
-
-
-            <div class="ff-window mt-20">
-                <div class="ff-window-content">
-                    <div class="grid-2">
-                        <section id="dropdown"></section>
-                        <section id="listPag"></section>
-                    </div>
-                </div>
-            </div>
-
-            <div class="ff-window mt-20">
-                <div class="ff-window-content">
-                    <div class="grid-2">
-                        <div>
-                            <section id="accordion"></section>
-                            <section id="avatarBtn"></section>
-                            <section id="spinner"></section>
-                        </div>
-                        <div>
-                            <section id="tableCtrl"></section>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Game Specific Components -->
-            <div class="ff-window mt-20">
-                <section id="gameComp"></section>
-            </div>
-
-            <!-- Form Components -->
-            <div class="ff-window mt-20">
-                <section id="forms"></section>
-            </div>
+    <!-- Sticky Theme Playground Toolbar -->
+    <section class="ff-window demo-toolbar" aria-label="Theme Switcher and Customizer">
+      <div class="ff-window-content">
+        <div class="demo-theme-bar" role="group" aria-label="Select Final Fantasy Theme">
+          <button type="button" class="ff-btn" data-demo-theme="ff1">FF I</button>
+          <button type="button" class="ff-btn" data-demo-theme="ff4">FF IV</button>
+          <button type="button" class="ff-btn" data-demo-theme="ff6">FF VI</button>
+          <button type="button" class="ff-btn is-active-theme" data-demo-theme="ff7">FF VII</button>
+          <button type="button" class="ff-btn" data-demo-theme="ff8">FF VIII</button>
+          <button type="button" class="ff-btn" data-demo-theme="ff9">FF IX</button>
+          <button type="button" class="ff-btn" data-demo-theme="ff13">FF XIII</button>
+          <button type="button" class="ff-btn" data-demo-theme="ff15">FF XV</button>
         </div>
 
-        <!-- Modal Demo -->
-        <dialog id="save-modal" class="ff-window ff-modal"></dialog>
-
-        <div class="ff-alert ff-alert-info">
-            <span>ℹ️ Auto-Save Enabled</span>
-            <button class="ff-close-btn">&times;</button>
+        <div class="demo-subbar">
+          <div>
+            <strong id="demo-active-theme-name">Final Fantasy VII (PS1 4-Corner Gradient)</strong>
+          </div>
+          <div class="ff-flex ff-wrap ff-gap-2 ff-items-center">
+            <div id="demo-variant-controls" class="ff-flex ff-gap-2"></div>
+            <button type="button" id="demo-sfx-toggle" class="ff-btn ff-btn-sm" aria-pressed="false">SFX: OFF</button>
+          </div>
         </div>
+
+        <!-- Live FF7 / FF4 4-Corner Window Color Editor -->
+        <div id="demo-corner-customizer" class="demo-subbar">
+          <div class="demo-color-pickers">
+            <span class="ff-text-muted">Window Colors:</span>
+            <label class="demo-color-chip">TL <input type="color" id="color-tl" value="#0058b8" aria-label="Top-left window color"></label>
+            <label class="demo-color-chip">TR <input type="color" id="color-tr" value="#002882" aria-label="Top-right window color"></label>
+            <label class="demo-color-chip">BL <input type="color" id="color-bl" value="#001860" aria-label="Bottom-left window color"></label>
+            <label class="demo-color-chip">BR <input type="color" id="color-br" value="#000628" aria-label="Bottom-right window color"></label>
+          </div>
+          <div class="ff-flex ff-wrap ff-gap-1">
+            <button type="button" class="ff-btn ff-btn-sm" data-window-preset="classic">Classic</button>
+            <button type="button" class="ff-btn ff-btn-sm" data-window-preset="shinra">Crimson</button>
+            <button type="button" class="ff-btn ff-btn-sm" data-window-preset="mako">Mako</button>
+            <button type="button" class="ff-btn ff-btn-sm" data-window-preset="twilight">Twilight</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+
+      <!-- 1. Main Status Window & Party Roster -->
+      <section class="demo-section" id="sec-party">
+        <div class="demo-section-label">01 / Window, Navbar &amp; Party Roster</div>
+        <div class="ff-window">
+          <div class="ff-window-content">
+            <div class="ff-window-header">
+              <h2 class="ff-window-title" id="demo-lead-name">Cloud</h2>
+              <div class="ff-flex ff-gap-2 ff-items-center">
+                <span class="ff-badge ff-badge-accent">GIL 999,999</span>
+                <span class="ff-badge">TIME 64:18</span>
+              </div>
+            </div>
+
+            <nav class="ff-navbar" aria-label="Main Game Menu">
+              <a href="#sec-party" class="ff-navbar-brand">Menu</a>
+              <button type="button" class="ff-navbar-toggle" data-action="toggle-nav" aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
+              <ul class="ff-navbar-nav">
+                <li class="ff-nav-item"><a href="#sec-party" class="ff-nav-link active" aria-current="page">Party</a></li>
+                <li class="ff-nav-item"><a href="#sec-rpg" class="ff-nav-link">RPG UI</a></li>
+                <li class="ff-nav-item"><a href="#sec-components" class="ff-nav-link">Components</a></li>
+                <li class="ff-nav-item"><a href="#sec-forms" class="ff-nav-link">Data &amp; Forms</a></li>
+                <li class="ff-nav-item"><a href="#sec-quickstart" class="ff-nav-link">Quick Start</a></li>
+              </ul>
+            </nav>
+
+            <div class="ff-grid ff-grid-2">
+              <div>
+                <div class="ff-party-list" id="demo-party-list"></div>
+              </div>
+              <div class="ff-stack">
+                <div class="ff-card">
+                  <div class="ff-card-header">
+                    <span>Dialogue Box</span>
+                    <span class="ff-badge ff-badge-info">Click to advance</span>
+                  </div>
+                  <div class="ff-dialogue" id="demo-dialogue-box" role="button" tabindex="0" aria-label="Advance dialogue">
+                    <div class="ff-dialogue-portrait" id="demo-dialogue-portrait">CL</div>
+                    <div class="ff-dialogue-body">
+                      <div class="ff-dialogue-speaker" id="demo-dialogue-speaker">Cloud</div>
+                      <p class="ff-dialogue-text" id="demo-dialogue-text">
+                        Customize all four corners of this PS1 window gradient in the toolbar above.
+                      </p>
+                    </div>
+                    <span class="ff-dialogue-next" aria-hidden="true">&#9660;</span>
+                  </div>
+                </div>
+
+                <div class="ff-card">
+                  <div class="ff-card-header">
+                    <span id="demo-limit-label">Limit Break</span>
+                    <span class="ff-badge ff-badge-accent" id="demo-limit-val">READY!</span>
+                  </div>
+                  <div class="ff-limit is-ready" id="demo-limit-wrap">
+                    <div class="ff-limit-gauge">
+                      <div class="ff-limit-bar" id="demo-limit-bar" style="--ff-limit: 100%;"></div>
+                    </div>
+                    <label class="ff-form-text">
+                      Adjust Gauge:
+                      <input type="range" class="ff-range" id="demo-limit-slider" min="0" max="100" value="100">
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ff-row ff-justify-end ff-mt-4">
+              <button type="button" class="ff-btn" data-action="show-toast" data-title="Memory Card" data-message="Game state synced to Slot 1." data-variant="success">Quick Save Toast</button>
+              <button type="button" class="ff-btn ff-btn-primary" data-action="show-modal" data-modal="save-modal">Open Save Modal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Game-Specific RPG Components -->
+      <section class="demo-section" id="sec-rpg">
+        <div class="demo-section-label">02 / Signature RPG Components</div>
+        <div class="ff-window">
+          <div class="ff-window-content">
+            <div class="ff-grid ff-grid-3">
+              <!-- Battle Menu -->
+              <div class="ff-card">
+                <div class="ff-card-header">Battle Menu (ATB)</div>
+                <div class="ff-battle-menu">
+                  <div class="ff-atb-header">
+                    <span>ATB Gauge</span>
+                    <span id="demo-atb-val">100%</span>
+                  </div>
+                  <div class="ff-atb-gauge is-ready" id="demo-atb-gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                    <div class="ff-atb-bar" style="--ff-atb: 100%;"></div>
+                  </div>
+                  <input type="range" class="ff-range ff-mb-2" id="demo-atb-slider" min="0" max="100" value="100" aria-label="Control ATB gauge">
+                  <ul class="ff-list-group" role="listbox" aria-label="Battle Commands">
+                    <li class="ff-list-group-item active" role="option" aria-selected="true" tabindex="0">Attack</li>
+                    <li class="ff-list-group-item" role="option" aria-selected="false" tabindex="0">Magic <span class="ff-badge">MP</span></li>
+                    <li class="ff-list-group-item" role="option" aria-selected="false" tabindex="0">Summon</li>
+                    <li class="ff-list-group-item" role="option" aria-selected="false" tabindex="0">Item</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- FF7 Materia -->
+              <div class="ff-card">
+                <div class="ff-card-header">Materia Slots (FF VII)</div>
+                <div class="ff-stack">
+                  <div class="ff-materia-container">
+                    <div class="ff-materia-slots linked" aria-label="Linked Materia pair">
+                      <div class="ff-materia-slot ff-materia-magic" title="Fire (Magic)"></div>
+                      <div class="ff-materia-slot ff-materia-support" title="All (Support)"></div>
+                    </div>
+                    <div class="ff-materia-slots linked">
+                      <div class="ff-materia-slot ff-materia-command" title="Mime (Command)"></div>
+                      <div class="ff-materia-slot ff-materia-independent" title="HP Plus (Independent)"></div>
+                    </div>
+                    <div class="ff-materia-slots">
+                      <div class="ff-materia-slot ff-materia-summon" title="Bahamut ZERO (Summon)"></div>
+                      <div class="ff-materia-slot" title="Empty Slot"></div>
+                    </div>
+                  </div>
+
+                  <div class="ff-materia-detail">
+                    <span>Bahamut ZERO</span>
+                    <span class="ff-materia-stars" aria-label="4 of 5 stars mastered">
+                      <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="is-empty">&#9733;</span>
+                    </span>
+                  </div>
+                  <div class="ff-materia-detail">
+                    <span>Fire + All</span>
+                    <span class="ff-materia-stars" aria-label="Mastered">
+                      <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FF8 Junction & FF13 Paradigms -->
+              <div class="ff-card">
+                <div class="ff-card-header">Junction &amp; Paradigm Roles</div>
+                <div class="ff-junction-display ff-mb-3">
+                  <div class="ff-junction-row">
+                    <span class="ff-junction-stat">HP</span>
+                    <span class="ff-junction-spell">Full-Life</span>
+                    <span class="ff-junction-stock">x100</span>
+                    <span class="ff-junction-delta">+4800</span>
+                  </div>
+                  <div class="ff-junction-row">
+                    <span class="ff-junction-stat">STR</span>
+                    <span class="ff-junction-spell">Ultima</span>
+                    <span class="ff-junction-stock">x100</span>
+                    <span class="ff-junction-delta">+100</span>
+                  </div>
+                  <div class="ff-junction-row">
+                    <span class="ff-junction-stat">MAG</span>
+                    <span class="ff-junction-spell">Meteor</span>
+                    <span class="ff-junction-stock">x84</span>
+                    <span class="ff-junction-delta">+62</span>
+                  </div>
+                  <div class="ff-junction-row">
+                    <span class="ff-junction-stat">SPD</span>
+                    <span class="ff-junction-spell">Triple</span>
+                    <span class="ff-junction-stock">x60</span>
+                    <span class="ff-junction-delta is-down">-4</span>
+                  </div>
+                </div>
+                <div class="ff-flex ff-wrap ff-gap-1">
+                  <span class="ff-badge ff-badge-com">COM</span>
+                  <span class="ff-badge ff-badge-rav">RAV</span>
+                  <span class="ff-badge ff-badge-sen">SEN</span>
+                  <span class="ff-badge ff-badge-sab">SAB</span>
+                  <span class="ff-badge ff-badge-syn">SYN</span>
+                  <span class="ff-badge ff-badge-med">MED</span>
+                </div>
+              </div>
+            </div>
+
+            <details class="demo-code">
+              <summary>
+                <span>View HTML — RPG Components</span>
+                <button type="button" class="ff-btn ff-btn-sm demo-copy-btn" data-copy-target="code-rpg">Copy</button>
+              </summary>
+              <pre><code id="code-rpg">&lt;div class="ff-window"&gt;
+  &lt;div class="ff-window-content"&gt;
+    &lt;div class="ff-dialogue"&gt;
+      &lt;div class="ff-dialogue-portrait"&gt;CL&lt;/div&gt;
+      &lt;div class="ff-dialogue-body"&gt;
+        &lt;div class="ff-dialogue-speaker"&gt;Cloud&lt;/div&gt;
+        &lt;p class="ff-dialogue-text"&gt;Let's mosey.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;span class="ff-dialogue-next"&gt;▼&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Core UI Components -->
+      <section class="demo-section" id="sec-components">
+        <div class="demo-section-label">03 / Buttons, Navigation, Overlays &amp; Feedback</div>
+        <div class="ff-window">
+          <div class="ff-window-content">
+            <div class="ff-grid ff-grid-2">
+              <!-- Left column -->
+              <div class="ff-stack">
+                <div class="ff-card">
+                  <div class="ff-card-header">Buttons &amp; Spinners</div>
+                  <div class="ff-row ff-mb-3">
+                    <button type="button" class="ff-btn ff-btn-primary">Primary</button>
+                    <button type="button" class="ff-btn ff-btn-secondary">Secondary</button>
+                    <button type="button" class="ff-btn ff-btn-danger">Danger</button>
+                    <button type="button" class="ff-btn ff-btn-ghost">Ghost</button>
+                    <button type="button" class="ff-btn loading" aria-label="Loading">Saving</button>
+                    <button type="button" class="ff-btn" disabled>Disabled</button>
+                  </div>
+                  <div class="ff-row">
+                    <span class="ff-spinner" role="status" aria-label="Loading"></span>
+                    <span class="ff-spinner ff-spinner-sm" role="status" aria-label="Loading"></span>
+                    <span class="ff-spinner-grow" role="status" aria-label="Loading"></span>
+                    <div class="ff-avatar">CL<span class="ff-avatar-status online"></span></div>
+                    <div class="ff-avatar sm">TI<span class="ff-avatar-status busy"></span></div>
+                  </div>
+                </div>
+
+                <div class="ff-card">
+                  <div class="ff-card-header">Tabs (Keyboard Accessible)</div>
+                  <div class="ff-tabs">
+                    <div class="ff-tablist" role="tablist" aria-label="Equipment Tabs">
+                      <button type="button" class="ff-tab active" role="tab" aria-selected="true" aria-controls="panel-weapons" id="tab-weapons">Weapons</button>
+                      <button type="button" class="ff-tab" role="tab" aria-selected="false" aria-controls="panel-armor" id="tab-armor" tabindex="-1">Armor</button>
+                      <button type="button" class="ff-tab" role="tab" aria-selected="false" aria-controls="panel-relics" id="tab-relics" tabindex="-1">Accessories</button>
+                    </div>
+                    <div class="ff-tabpanel active" role="tabpanel" id="panel-weapons" aria-labelledby="tab-weapons">
+                      <strong>Ultima Weapon</strong> — ATK 100 · Linked Materia x4 · Power scales with HP.
+                    </div>
+                    <div class="ff-tabpanel" role="tabpanel" id="panel-armor" aria-labelledby="tab-armor" hidden>
+                      <strong>Mystile</strong> — DEF 65 · MDEF 72 · High evasion with 6 Materia slots.
+                    </div>
+                    <div class="ff-tabpanel" role="tabpanel" id="panel-relics" aria-labelledby="tab-relics" hidden>
+                      <strong>Ribbon</strong> — Protects wearer against all negative status ailments.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ff-card">
+                  <div class="ff-card-header">Accordion</div>
+                  <div class="ff-accordion">
+                    <div class="ff-accordion-item active">
+                      <button type="button" class="ff-accordion-header" aria-expanded="true">Quest Log: Sector 7 Plate</button>
+                      <div class="ff-accordion-body">Rendezvous at Seventh Heaven before the next reactor mission.</div>
+                    </div>
+                    <div class="ff-accordion-item">
+                      <button type="button" class="ff-accordion-header" aria-expanded="false">Bestiary: Ruby Weapon</button>
+                      <div class="ff-accordion-body">Enter battle with two fallen allies to force Ruby Weapon to bury its tentacles.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right column -->
+              <div class="ff-stack">
+                <div class="ff-card">
+                  <div class="ff-card-header">Dropdown, Popover &amp; Tooltip</div>
+                  <div class="ff-row ff-mb-3">
+                    <div class="ff-dropdown" id="demo-dropdown">
+                      <button type="button" class="ff-btn ff-dropdown-toggle" data-action="toggle-dropdown" data-target="demo-dropdown" aria-expanded="false" aria-haspopup="menu">
+                        Item Bag &#9662;
+                      </button>
+                      <ul class="ff-dropdown-menu" role="menu">
+                        <li><button type="button" class="ff-dropdown-item" role="menuitem">Elixir (x4)</button></li>
+                        <li><button type="button" class="ff-dropdown-item" role="menuitem">Phoenix Down (x12)</button></li>
+                        <li class="ff-dropdown-divider" role="separator"></li>
+                        <li><button type="button" class="ff-dropdown-item" role="menuitem">Tent (x3)</button></li>
+                      </ul>
+                    </div>
+
+                    <div class="ff-popover-anchor">
+                      <button type="button" class="ff-btn" data-action="toggle-popover" data-popover="demo-popover" aria-expanded="false">
+                        Inspect Popover
+                      </button>
+                      <div class="ff-popover" id="demo-popover" role="dialog" aria-label="Item Details">
+                        <div class="ff-popover-header">Phoenix Down</div>
+                        <div class="ff-popover-body">Revives a knocked-out party member with 25% HP.</div>
+                      </div>
+                    </div>
+
+                    <span class="ff-tooltip">
+                      <button type="button" class="ff-btn ff-btn-ghost">Hover / Focus Tip</button>
+                      <span class="ff-tooltip-text" role="tooltip">Keyboard focus also triggers tooltips!</span>
+                    </span>
+                  </div>
+
+                  <nav aria-label="Breadcrumb">
+                    <ol class="ff-breadcrumb">
+                      <li class="ff-breadcrumb-item"><a href="#sec-party">World Map</a></li>
+                      <li class="ff-breadcrumb-item"><a href="#sec-rpg">Midgar</a></li>
+                      <li class="ff-breadcrumb-item active" aria-current="page">Sector 7</li>
+                    </ol>
+                  </nav>
+
+                  <div class="ff-chips ff-mb-3">
+                    <span class="ff-chip ff-chip--accent">Haste <button type="button" class="ff-chip-remove" aria-label="Remove Haste">&times;</button></span>
+                    <span class="ff-chip">Regen <button type="button" class="ff-chip-remove" aria-label="Remove Regen">&times;</button></span>
+                    <span class="ff-chip ff-chip--outline">Barrier <button type="button" class="ff-chip-remove" aria-label="Remove Barrier">&times;</button></span>
+                  </div>
+
+                  <ul class="ff-pagination" aria-label="Inventory pages">
+                    <li class="ff-page-item disabled"><a class="ff-page-link" href="#sec-components" tabindex="-1">&laquo;</a></li>
+                    <li class="ff-page-item active"><a class="ff-page-link" href="#sec-components" aria-current="page">1</a></li>
+                    <li class="ff-page-item"><a class="ff-page-link" href="#sec-components">2</a></li>
+                    <li class="ff-page-item"><a class="ff-page-link" href="#sec-components">3</a></li>
+                    <li class="ff-page-item"><a class="ff-page-link" href="#sec-components">&raquo;</a></li>
+                  </ul>
+                </div>
+
+                <div class="ff-card">
+                  <div class="ff-card-header">Semantic Alerts</div>
+                  <div class="ff-alert ff-alert-info">
+                    <span>Auto-Save enabled on Memory Card Slot 1.</span>
+                    <button type="button" class="ff-close-btn" aria-label="Dismiss">&times;</button>
+                  </div>
+                  <div class="ff-alert ff-alert-warning">
+                    <span>Party HP below 25% — healing recommended.</span>
+                    <button type="button" class="ff-close-btn" aria-label="Dismiss">&times;</button>
+                  </div>
+                  <div class="ff-alert ff-alert-danger ff-mb-0">
+                    <span>Boss Encounter ahead — save before proceeding!</span>
+                    <button type="button" class="ff-close-btn" aria-label="Dismiss">&times;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Responsive Table & Forms -->
+      <section class="demo-section" id="sec-forms">
+        <div class="demo-section-label">04 / Responsive Data Table &amp; Accessible Forms</div>
+        <div class="ff-window">
+          <div class="ff-window-content">
+            <div class="ff-grid ff-grid-2">
+              <div>
+                <h3>Inventory Table</h3>
+                <table class="ff-table ff-table-striped">
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Type</th>
+                      <th>Qty</th>
+                      <th>Effect</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Item">Hi-Potion</td>
+                      <td data-label="Type">Recovery</td>
+                      <td data-label="Qty">24</td>
+                      <td data-label="Effect">Restore 500 HP</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Item">Ether</td>
+                      <td data-label="Type">Magic</td>
+                      <td data-label="Qty">11</td>
+                      <td data-label="Effect">Restore 100 MP</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Item">Megalixir</td>
+                      <td data-label="Type">Rare</td>
+                      <td data-label="Qty">2</td>
+                      <td data-label="Effect">Full Party HP/MP</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <form onsubmit="event.preventDefault(); window.FinalFantasyCSS.showToast('Configuration applied!', { title: 'Config', variant: 'success' });">
+                <h3>Config Form</h3>
+                <div class="ff-form-group">
+                  <label class="ff-form-label" for="input-hero">Character Name</label>
+                  <div class="ff-input-group">
+                    <span class="ff-input-group-text">HERO</span>
+                    <input type="text" id="input-hero" class="ff-input is-valid" value="Cloud Strife">
+                  </div>
+                  <div class="ff-valid-feedback">Valid save profile name.</div>
+                </div>
+
+                <div class="ff-form-group">
+                  <label class="ff-form-label" for="select-atb">ATB Mode</label>
+                  <select id="select-atb" class="ff-select">
+                    <option value="active">Active</option>
+                    <option value="recommended">Recommended</option>
+                    <option value="wait">Wait</option>
+                  </select>
+                </div>
+
+                <div class="ff-form-group">
+                  <label class="ff-form-label" for="range-speed">Battle Speed</label>
+                  <input type="range" id="range-speed" class="ff-range" min="1" max="10" value="7">
+                </div>
+
+                <div class="ff-row ff-mb-3">
+                  <label class="ff-form-check">
+                    <input type="checkbox" class="ff-form-check-input" checked>
+                    <span class="ff-form-check-label">Memory Cursor</span>
+                  </label>
+                  <label class="ff-form-check">
+                    <input type="radio" name="audio-mode" class="ff-form-check-input" checked>
+                    <span class="ff-form-check-label">Stereo</span>
+                  </label>
+                  <label class="ff-form-check">
+                    <input type="radio" name="audio-mode" class="ff-form-check-input">
+                    <span class="ff-form-check-label">Mono</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="ff-btn ff-btn-primary">Apply Config</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Quick Start Snippet -->
+      <section class="demo-section" id="sec-quickstart">
+        <div class="demo-section-label">05 / Quick Start &amp; Modular Imports</div>
+        <div class="ff-window">
+          <div class="ff-window-content">
+            <h3>Use Only What You Need</h3>
+            <p class="ff-text-muted">
+              Drop in the full bundle or pair <code>dist/core.min.css</code> with a single 2–3 KB theme stylesheet.
+              All styles live inside CSS <code>@layer</code> blocks and scope cleanly to <code>[data-ff-theme]</code>
+              so they never break Bootstrap, Tailwind, or your host app.
+            </p>
+            <details class="demo-code" open>
+              <summary>
+                <span>HTML Quick Start (Single Theme — FF VII)</span>
+                <button type="button" class="ff-btn ff-btn-sm demo-copy-btn" data-copy-target="code-quickstart">Copy</button>
+              </summary>
+              <pre><code id="code-quickstart">&lt;!-- Optional SIL OFL fonts --&gt;
+&lt;link rel="stylesheet" href="dist/fonts.css"&gt;
+
+&lt;!-- Core + Single Theme (modular!) --&gt;
+&lt;link rel="stylesheet" href="dist/core.min.css"&gt;
+&lt;link rel="stylesheet" href="dist/themes/ff7.min.css"&gt;
+
+&lt;div data-ff-theme="ff7" class="ff-window"&gt;
+  &lt;div class="ff-window-content"&gt;
+    &lt;h2&gt;Cloud&lt;/h2&gt;
+    &lt;button class="ff-btn ff-btn-primary"&gt;New Game&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script src="dist/ff.min.js"&gt;&lt;/script&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="demo-footer">
+      Final Fantasy CSS v2.0 &middot; MIT License &middot; Fan-made open-source project (not affiliated with Square Enix).
+    </footer>
+  </div>
+
+  <!-- Native <dialog> Save Modal -->
+  <dialog id="save-modal" class="ff-modal" aria-labelledby="save-modal-title">
+    <div class="ff-modal-surface">
+      <div class="ff-modal-header">
+        <h3 id="save-modal-title">Save Game?</h3>
+        <button type="button" class="ff-close-btn" data-action="hide-modal" data-modal="save-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="ff-modal-body">
+        <p class="ff-m-0">Overwrite <strong>Save Slot 1</strong>? Current playtime: <code>64:18:04</code>.</p>
+      </div>
+      <div class="ff-modal-footer">
+        <button type="button" class="ff-btn" data-action="hide-modal" data-modal="save-modal">Cancel</button>
+        <button type="button" class="ff-btn ff-btn-primary" data-action="hide-modal" data-modal="save-modal" onclick="window.FinalFantasyCSS.showToast('Saved to Slot 1!', { title: 'Save Complete', variant: 'success' })">Confirm Save</button>
+      </div>
     </div>
+  </dialog>
 
-    <script src="partials/load.js"></script>
-    <script src="js/ff.js"></script>
+  <script src="dist/ff.min.js"></script>
+  <script src="dist/ff-sfx.min.js"></script>
+  <script src="demo/demo.js"></script>
 </body>
 
 </html>

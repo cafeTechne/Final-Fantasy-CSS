@@ -1,22 +1,55 @@
-/* --- Junction Display (FF8) --- */
-.ff-junction-display {
-    margin-top: 10px;
-    font-family: sans-serif;
-    /* Tech font usually */
-}
+/* Final Fantasy CSS — FF8 Junction Panel (Stock Counts & Stat Deltas) */
 
-.ff-junction-row {
+@layer ff.components {
+  .ff-junction-display {
     display: flex;
-    justify-content: space-between;
-    padding: 5px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
+    flex-direction: column;
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-xs);
+    background: var(--ff-surface);
+    font-family: var(--ff-font-mono);
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+  }
 
-.ff-junction-stat {
-    color: #aaa;
-}
+  .ff-junction-row {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto auto;
+    align-items: center;
+    gap: var(--ff-space-2);
+    padding: 0.45rem 0.75rem;
+    border-bottom: 1px solid var(--ff-border-subtle);
+    font-size: var(--ff-font-size-sm);
+  }
 
-.ff-junction-spell {
-    color: #fff;
-    text-shadow: 0 0 2px #fff;
+  .ff-junction-row:last-child {
+    border-bottom: none;
+  }
+
+  .ff-junction-stat {
+    color: var(--ff-text-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .ff-junction-spell {
+    color: var(--ff-text);
+    font-weight: 600;
+  }
+
+  .ff-junction-stock {
+    color: var(--ff-text-muted);
+    font-size: var(--ff-font-size-xs);
+  }
+
+  .ff-junction-delta {
+    font-size: var(--ff-font-size-xs);
+    font-weight: 700;
+    color: var(--ff-success);
+  }
+
+  .ff-junction-delta.is-down {
+    color: var(--ff-danger);
+  }
 }

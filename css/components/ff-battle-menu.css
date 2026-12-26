@@ -1,31 +1,51 @@
-/* --- Battle Menu (ATB) --- */
-.ff-battle-menu {
-    margin-top: 10px;
-}
+/* Final Fantasy CSS — Battle Command Menu & Controllable ATB Gauge */
 
-.ff-atb-gauge {
+@layer ff.components {
+  .ff-battle-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ff-space-2);
+  }
+
+  .ff-atb-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--ff-font-mono);
+    font-size: var(--ff-font-size-xs);
+    color: var(--ff-text-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .ff-atb-gauge {
     height: 10px;
-    background: #333;
-    border: 1px solid #777;
-    margin-bottom: 10px;
-    border-radius: 2px;
+    background: var(--ff-gauge-track);
+    border: 1px solid var(--ff-gauge-border);
+    border-radius: var(--ff-radius-xs);
     overflow: hidden;
-}
+    position: relative;
+  }
 
-.ff-atb-bar {
+  .ff-atb-bar {
     height: 100%;
-    background: linear-gradient(to right, #888, #fff);
-    width: 0%;
-    transition: width 0.5s linear;
-    animation: atb-fill 3s infinite linear;
-}
+    width: var(--ff-atb, 100%);
+    background: var(--ff-atb-fill);
+    transition: width 180ms linear;
+  }
 
-@keyframes atb-fill {
-    0% {
-        width: 0%;
-    }
+  .ff-atb-gauge.is-ready {
+    border-color: var(--ff-accent);
+    box-shadow: 0 0 8px var(--ff-accent-soft);
+  }
 
-    100% {
-        width: 100%;
-    }
+  .ff-atb-gauge.is-animating .ff-atb-bar {
+    animation: ff-atb-loop 3.6s linear infinite;
+  }
+
+  @keyframes ff-atb-loop {
+    0% { width: 0%; }
+    85% { width: 100%; }
+    100% { width: 100%; }
+  }
 }

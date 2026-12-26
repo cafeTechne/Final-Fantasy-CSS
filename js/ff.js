@@ -1,655 +1,786 @@
 /**
- * Final Fantasy CSS - Interactive Components
- * JavaScript behaviors for dropdowns, modals, tooltips, etc.
+ * Final Fantasy CSS v2.0 — Interactive Component Runtime
+ * Zero-dependency, XSS-safe, keyboard-accessible progressive enhancement.
  */
 
-// Party member data for each game
-const partyMembers = {
-    'theme-ff1': { char: 'Warrior of Light', p2: 'Fighter', p3: 'Monk' },
-    'theme-ff4': { char: 'Cecil', p2: 'Kain', p3: 'Rosa' },
-    'theme-ff6': { char: 'Terra', p2: 'Locke', p3: 'Edgar' },
-    'theme-ff7': { char: 'Cloud', p2: 'Tifa', p3: 'Barret' },
-    'theme-ff8': { char: 'Squall', p2: 'Rinoa', p3: 'Zell' },
-    'theme-ff9': { char: 'Zidane', p2: 'Vivi', p3: 'Garnet' },
-    'theme-ff13': { char: 'Lightning', p2: 'Snow', p3: 'Hope' },
-    'theme-ff15': { char: 'Noctis', p2: 'Prompto', p3: 'Gladiolus' }
-};
+const FinalFantasyCSS = (function () {
+  'use strict';
 
-// Theme Switcher
-function setTheme(themeName, charName) {
-    const root = document.getElementById('app-root');
-    if (!root) return;
+  const version = '2.0.0';
+  const THEMES = ['ff1', 'ff4', 'ff6', 'ff7', 'ff8', 'ff9', 'ff13', 'ff15'];
 
-    // Remove all theme classes
-    root.className = 'showcase-area ' + themeName;
+  const dropdownPortalMap = new WeakMap();
+  const dropdownMenuMap = new WeakMap();
+  let initialized = false;
+  let lastTriggerBeforeModal = null;
 
-    // Also apply theme class to body so overlays/modals pick it up
-    if (document && document.body) {
-        const toRemove = Array.from(document.body.classList).filter(c => c.startsWith('theme-ff'));
-        toRemove.forEach(c => document.body.classList.remove(c));
-        document.body.classList.add(themeName);
+  function hasDom() {
+    return typeof document !== 'undefined' && typeof window !== 'undefined';
+  }
+
+  function normalizeTheme(theme) {
+    if (!theme || typeof theme !== 'string') return null;
+    const cleaned = theme.trim().toLowerCase().replace(/^theme-/, '');
+    return THEMES.includes(cleaned) ? cleaned : null;
+  }
+
+  function prefersReducedMotion() {
+    if (!hasDom() || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function isMobileViewport() {
+    if (!hasDom() || !window.matchMedia) return false;
+    return window.matchMedia('(max-width: 576px)').matches;
+  }
+
+  function emit(name, detail) {
+    if (!hasDom()) return;
+    document.dispatchEvent(new CustomEvent(name, { detail }));
+  }
+
+  /* -------------------------------------------------------------------------
+   * Theming & Window Color Customization
+   * ---------------------------------------------------------------------- */
+
+  function setTheme(themeInput, options = {}) {
+    if (!hasDom()) return null;
+    const theme = normalizeTheme(themeInput);
+    if (!theme) return null;
+
+    const target =
+      typeof options.target === 'string'
+        ? document.querySelector(options.target)
+        : options.target || document.documentElement;
+
+    if (!target) return null;
+
+    // Remove previous theme classes
+    Array.from(target.classList)
+      .filter((c) => /^theme-ff\d+(?:-\w+)?$/.test(c))
+      .forEach((c) => target.classList.remove(c));
+
+    target.classList.add(`theme-${theme}`);
+    target.setAttribute('data-ff-theme', theme);
+
+    // Optional theme variant (e.g., FF1 'blue' or FF9 'blue')
+    if (options.variant) {
+      target.classList.add(`theme-${theme}-${options.variant}`);
+      target.setAttribute('data-ff-variant', options.variant);
+    } else {
+      target.removeAttribute('data-ff-variant');
     }
 
-    // Get party data for this theme
-    const party = partyMembers[themeName];
-
-    if (party) {
-        // Update all character name elements
-        const charElements = document.querySelectorAll('[id^="char-name"]');
-        charElements.forEach(el => {
-            el.innerText = party.char;
-        });
-
-        // Update party members
-        const p2 = document.getElementById('party-member-2');
-        const p3 = document.getElementById('party-member-3');
-        if (p2) p2.innerText = party.p2;
-        if (p3) p3.innerText = party.p3;
-    } else if (charName) {
-        // Fallback to just updating character name
-        const charElements = document.querySelectorAll('[id^="char-name"]');
-        charElements.forEach(el => {
-            el.innerText = charName;
-        });
+    // Mirror onto document.body so fixed overlays/toasts/dialogs inherit theme tokens
+    if (options.syncBody !== false && document.body && target !== document.body) {
+      Array.from(document.body.classList)
+        .filter((c) => /^theme-ff\d+(?:-\w+)?$/.test(c))
+        .forEach((c) => document.body.classList.remove(c));
+      document.body.classList.add(`theme-${theme}`);
+      document.body.setAttribute('data-ff-theme', theme);
+      if (options.variant) {
+        document.body.classList.add(`theme-${theme}-${options.variant}`);
+        document.body.setAttribute('data-ff-variant', options.variant);
+      } else {
+        document.body.removeAttribute('data-ff-variant');
+      }
     }
 
-    // Show/hide game-specific components
-    const materiaSection = document.getElementById('materia-section');
-    const junctionSection = document.getElementById('junction-section');
-
-    if (materiaSection) {
-        materiaSection.style.display = (themeName === 'theme-ff7') ? 'block' : 'none';
-    }
-
-    if (junctionSection) {
-        junctionSection.style.display = (themeName === 'theme-ff8') ? 'block' : 'none';
-    }
-}
-
-// Modal Functions
-// Modal Functions (Native <dialog>)
-function showModal(modalId) {
-    modalId = modalId || 'save-modal';
-    const modal = document.getElementById(modalId);
-    if (modal && modal.showModal) {
-        modal.showModal();
-        modal.classList.add('show'); // Keep for any legacy CSS hooks if needed
-    }
-}
-
-function hideModal(modalId) {
-    modalId = modalId || 'save-modal';
-    const modal = document.getElementById(modalId);
-    if (modal && modal.close) {
-        // Add closing class for animation
-        modal.classList.add('closing');
-
-        // Wait for animation to finish before closing
-        modal.addEventListener('animationend', function () {
-            modal.classList.remove('closing');
-            modal.classList.remove('show');
-            modal.close();
-        }, { once: true });
-    }
-}
-
-// Close dialog when clicking backdrop
-document.addEventListener('click', function (event) {
-    if (event.target.tagName === 'DIALOG') {
-        const rect = event.target.getBoundingClientRect();
-        const isInDialog = (rect.top <= event.clientY && event.clientY <= rect.top + rect.height &&
-            rect.left <= event.clientX && event.clientX <= rect.left + rect.width);
-
-        if (!isInDialog) {
-            hideModal(event.target.id);
+    if (options.persist) {
+      try {
+        window.localStorage.setItem('ff-css-theme', theme);
+        if (options.variant) {
+          window.localStorage.setItem('ff-css-variant', options.variant);
+        } else {
+          window.localStorage.removeItem('ff-css-variant');
         }
+      } catch {
+        // Ignore storage restrictions
+      }
     }
-});
 
-// Close dropdown when clicking a portal/backdrop outside
-document.addEventListener('pointerdown', function (event) {
-    const isDropdown = event.target.closest('.ff-dropdown, .ff-dropdown-menu, .ff-dropdown-backdrop');
-    if (!isDropdown && document.querySelector('.ff-dropdown.show')) {
-        closeAllDropdowns();
+    emit('ff:theme:change', { theme, variant: options.variant || null, target });
+    return theme;
+  }
+
+  function getTheme(target) {
+    if (!hasDom()) return null;
+    const el = target || document.documentElement;
+    const attr = el.getAttribute('data-ff-theme');
+    if (attr) return normalizeTheme(attr);
+    const cls = Array.from(el.classList).find((c) => /^theme-ff\d+$/.test(c));
+    return cls ? normalizeTheme(cls) : null;
+  }
+
+  /**
+   * Customize FF7 4-corner gradient or FF4 top/bottom gradient live.
+   */
+  function setWindowColors(colors = {}, target) {
+    if (!hasDom()) return;
+    const el = target || document.documentElement;
+    if (colors.tl) {
+      el.style.setProperty('--ff7-tl', colors.tl);
+      el.style.setProperty('--ff4-bg-top', colors.tl);
     }
-});
+    if (colors.tr) el.style.setProperty('--ff7-tr', colors.tr);
+    if (colors.bl) el.style.setProperty('--ff7-bl', colors.bl);
+    if (colors.br) {
+      el.style.setProperty('--ff7-br', colors.br);
+      el.style.setProperty('--ff4-bg-bot', colors.br);
+    }
+    emit('ff:window-colors:change', { colors, target: el });
+  }
 
-// Dropdown Functions (desktop anchored, mobile portaled bottom sheet)
-const dropdownPortalMap = new WeakMap();
-const dropdownMenuMap = new WeakMap();
+  /* -------------------------------------------------------------------------
+   * Native <dialog> Modals (Reduced-Motion Safe)
+   * ---------------------------------------------------------------------- */
 
-function isMobileViewport() {
-    return window.matchMedia && window.matchMedia('(max-width: 576px)').matches;
-}
+  function showModal(modalOrId, triggerEl) {
+    if (!hasDom()) return false;
+    const modal = typeof modalOrId === 'string' ? document.getElementById(modalOrId) : modalOrId;
+    if (!modal || typeof modal.showModal !== 'function') return false;
 
-function portalDropdownMenu(dropdown) {
+    if (!modal.open) {
+      lastTriggerBeforeModal = triggerEl || document.activeElement;
+      modal.classList.remove('closing');
+      modal.showModal();
+      modal.classList.add('show');
+      emit('ff:modal:show', { modal });
+    }
+    return true;
+  }
+
+  function hideModal(modalOrId) {
+    if (!hasDom()) return false;
+    const modal = typeof modalOrId === 'string' ? document.getElementById(modalOrId) : modalOrId;
+    if (!modal || typeof modal.close !== 'function') return false;
+    if (!modal.open) return false;
+
+    const finalize = () => {
+      modal.classList.remove('closing', 'show');
+      if (modal.open) modal.close();
+      emit('ff:modal:hide', { modal });
+      if (lastTriggerBeforeModal && typeof lastTriggerBeforeModal.focus === 'function') {
+        lastTriggerBeforeModal.focus();
+      }
+      lastTriggerBeforeModal = null;
+    };
+
+    if (prefersReducedMotion()) {
+      finalize();
+      return true;
+    }
+
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      finalize();
+    };
+
+    modal.classList.add('closing');
+    modal.addEventListener('animationend', done, { once: true });
+    // Safety fallback in case animation is disabled or interrupted
+    window.setTimeout(done, 220);
+    return true;
+  }
+
+  /* -------------------------------------------------------------------------
+   * Dropdowns (Desktop Anchored + Mobile Portaled Bottom Sheet)
+   * ---------------------------------------------------------------------- */
+
+  function getDropdownMenu(dropdown) {
     if (!dropdown) return null;
+    return dropdown.querySelector('.ff-dropdown-menu') || dropdownMenuMap.get(dropdown) || null;
+  }
+
+  function portalDropdownMenu(dropdown) {
     const menu = dropdown.querySelector('.ff-dropdown-menu');
     if (!menu) return null;
     if (dropdownPortalMap.has(menu)) return menu;
-    const parent = menu.parentNode;
-    const next = menu.nextSibling;
-    dropdownPortalMap.set(menu, { parent, next });
+
+    dropdownPortalMap.set(menu, { parent: menu.parentNode, next: menu.nextSibling });
     dropdownMenuMap.set(dropdown, menu);
     menu.classList.add('ff-dropdown-portal');
-    menu.style.zIndex = '10020';
-    menu.style.display = 'block';
     document.body.appendChild(menu);
     return menu;
-}
+  }
 
-function restoreDropdownMenu(menu, fallbackParent) {
+  function restoreDropdownMenu(menu, fallbackParent) {
     if (!menu) return;
     menu.classList.remove('ff-dropdown-portal');
-    resetDropdownMenuStyles(menu);
     const meta = dropdownPortalMap.get(menu);
     if (meta && meta.parent) {
-        meta.parent.insertBefore(menu, meta.next || null);
-    } else if (fallbackParent) {
-        fallbackParent.appendChild(menu);
+      meta.parent.insertBefore(menu, meta.next || null);
+    } else if (fallbackParent && !fallbackParent.contains(menu)) {
+      fallbackParent.appendChild(menu);
     }
     if (fallbackParent) dropdownMenuMap.delete(fallbackParent);
     dropdownPortalMap.delete(menu);
-}
+  }
 
-function getDropdownMenu(dropdown) {
-    if (!dropdown) return null;
-    return dropdown.querySelector('.ff-dropdown-menu') || dropdownMenuMap.get(dropdown) || null;
-}
-
-function toggleDropdown(dropdownId) {
-    dropdownId = dropdownId || 'demo-dropdown';
-    const dropdown = document.getElementById(dropdownId);
-    if (!dropdown) return;
-    const menu = getDropdownMenu(dropdown);
-    const mobile = isMobileViewport();
-    const willShow = !dropdown.classList.contains('show');
-
-    if (willShow) {
-        // Only one open at a time
-        closeAllDropdowns();
-
-        if (menu) {
-            if (mobile) {
-                portalDropdownMenu(dropdown);
-            } else {
-                restoreDropdownMenu(menu, dropdown);
-            }
-        }
-        dropdown.classList.add('show');
-        ensureDropdownBackdrop();
-        document.dispatchEvent(new CustomEvent('ff:dropdown:show', { detail: { dropdown: dropdown } }));
-    } else {
-        dropdown.classList.remove('show');
-        if (menu) restoreDropdownMenu(menu, dropdown);
-        removeDropdownBackdrops();
-        document.dispatchEvent(new CustomEvent('ff:dropdown:hide', { detail: { dropdown: dropdown } }));
-    }
-}
-
-/* Minimal JS API wrappers and event emission for consistency */
-function openDropdownById(id) {
-    const el = document.getElementById(id);
-    if (el) {
-        const menu = getDropdownMenu(el);
-        if (menu) {
-            if (isMobileViewport()) {
-                portalDropdownMenu(el);
-            } else {
-                restoreDropdownMenu(menu, el);
-            }
-        }
-        el.classList.add('show');
-        ensureDropdownBackdrop();
-        document.dispatchEvent(new CustomEvent('ff:dropdown:show', { detail: { dropdown: el } }));
-    }
-}
-function closeDropdownById(id) {
-    const el = document.getElementById(id);
-    if (el) {
-        el.classList.remove('show');
-        const menu = getDropdownMenu(el);
-        if (menu) restoreDropdownMenu(menu, el);
-        removeDropdownBackdrops();
-        document.dispatchEvent(new CustomEvent('ff:dropdown:hide', { detail: { dropdown: el } }));
-    }
-}
-
-function openPopover(popoverEl, triggerEl) {
-    if (!popoverEl) return;
-    popoverEl.classList.add('show');
-    document.dispatchEvent(new CustomEvent('ff:popover:show', { detail: { popover: popoverEl, trigger: triggerEl || null } }));
-}
-function closePopover(popoverEl) {
-    if (!popoverEl) return;
-    popoverEl.classList.remove('show');
-    document.dispatchEvent(new CustomEvent('ff:popover:hide', { detail: { popover: popoverEl } }));
-}
-
-function showToastAPI(message, opts) { opts = opts || {}; const t = opts.timeout || 4000; showToast(message, t); }
-
-function resetDropdownMenuStyles(menu) {
-    menu.style.position = '';
-    menu.style.bottom = '';
-    menu.style.left = '';
-    menu.style.right = '';
-    menu.style.top = '';
-    menu.style.margin = '';
-    menu.style.width = '';
-    menu.style.maxWidth = '';
-    menu.style.zIndex = '';
-    menu.style.display = '';
-}
-
-// Dropdown backdrop helpers (for mobile bottom sheet)
-function ensureDropdownBackdrop() {
-    // Only show backdrop on mobile-ish viewports to avoid covering desktop dropdowns
-    if (window.matchMedia && !window.matchMedia('(max-width: 576px)').matches) return;
+  function ensureDropdownBackdrop() {
+    if (!isMobileViewport()) return null;
     let backdrop = document.querySelector('.ff-dropdown-backdrop');
     if (!backdrop) {
-        backdrop = document.createElement('div');
-        backdrop.className = 'ff-dropdown-backdrop';
-        backdrop.addEventListener('click', function () {
-            closeAllDropdowns();
-        });
-        document.body.appendChild(backdrop);
+      backdrop = document.createElement('div');
+      backdrop.className = 'ff-dropdown-backdrop';
+      backdrop.addEventListener('click', closeAllDropdowns);
+      document.body.appendChild(backdrop);
     }
     return backdrop;
-}
+  }
 
-function removeDropdownBackdrops() {
-    document.querySelectorAll('.ff-dropdown-backdrop').forEach(el => {
-        try { el.remove(); } catch (e) { /* ignore */ }
-    });
-}
+  function removeDropdownBackdrops() {
+    document.querySelectorAll('.ff-dropdown-backdrop').forEach((el) => el.remove());
+  }
 
-function closeAllDropdowns() {
-    document.querySelectorAll('.ff-dropdown.show').forEach(dropdown => {
-        dropdown.classList.remove('show');
-        const menu = getDropdownMenu(dropdown);
-        if (menu) {
-            resetDropdownMenuStyles(menu);
-            restoreDropdownMenu(menu, dropdown);
-        }
+  function syncDropdownAria(dropdown, expanded) {
+    const trigger = dropdown.querySelector('[data-action="toggle-dropdown"], .ff-dropdown-toggle');
+    if (trigger) trigger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  }
+
+  function openDropdown(dropdownOrId) {
+    if (!hasDom()) return false;
+    const dropdown = typeof dropdownOrId === 'string' ? document.getElementById(dropdownOrId) : dropdownOrId;
+    if (!dropdown) return false;
+
+    closeAllDropdowns();
+    const menu = getDropdownMenu(dropdown);
+    if (menu) {
+      if (isMobileViewport()) {
+        portalDropdownMenu(dropdown);
+      } else {
+        restoreDropdownMenu(menu, dropdown);
+      }
+    }
+
+    dropdown.classList.add('show');
+    syncDropdownAria(dropdown, true);
+    ensureDropdownBackdrop();
+    emit('ff:dropdown:show', { dropdown, menu });
+    return true;
+  }
+
+  function closeDropdown(dropdownOrId) {
+    if (!hasDom()) return false;
+    const dropdown = typeof dropdownOrId === 'string' ? document.getElementById(dropdownOrId) : dropdownOrId;
+    if (!dropdown) return false;
+
+    dropdown.classList.remove('show');
+    syncDropdownAria(dropdown, false);
+    const menu = getDropdownMenu(dropdown);
+    if (menu) restoreDropdownMenu(menu, dropdown);
+    removeDropdownBackdrops();
+    emit('ff:dropdown:hide', { dropdown });
+    return true;
+  }
+
+  function toggleDropdown(dropdownOrId) {
+    if (!hasDom()) return false;
+    const dropdown = typeof dropdownOrId === 'string' ? document.getElementById(dropdownOrId) : dropdownOrId;
+    if (!dropdown) return false;
+    return dropdown.classList.contains('show') ? closeDropdown(dropdown) : openDropdown(dropdown);
+  }
+
+  function closeAllDropdowns() {
+    if (!hasDom()) return;
+    document.querySelectorAll('.ff-dropdown.show').forEach((dropdown) => {
+      closeDropdown(dropdown);
     });
     removeDropdownBackdrops();
-}
+  }
 
-// Navbar helpers
-function ensureNavbarBackdrop() {
+  /* -------------------------------------------------------------------------
+   * Popovers (Viewport-Clamped Positioning)
+   * ---------------------------------------------------------------------- */
+
+  function openPopover(popoverEl, triggerEl) {
+    if (!hasDom() || !popoverEl) return false;
+    closeAllPopovers(popoverEl);
+
+    const parent = popoverEl.offsetParent || popoverEl.parentElement;
+    if (triggerEl && parent) {
+      const parentRect = parent.getBoundingClientRect();
+      const btnRect = triggerEl.getBoundingClientRect();
+      let left = Math.round(btnRect.left - parentRect.left);
+      let top = Math.round(btnRect.bottom - parentRect.top) + 8;
+
+      popoverEl.style.left = `${left}px`;
+      popoverEl.style.top = `${top}px`;
+      popoverEl.classList.add('show');
+
+      const popRect = popoverEl.getBoundingClientRect();
+      const margin = 8;
+      if (popRect.right > window.innerWidth - margin) {
+        left -= Math.round(popRect.right - (window.innerWidth - margin));
+      }
+      if (popRect.left < margin) {
+        left += Math.round(margin - popRect.left);
+      }
+      if (popRect.bottom > window.innerHeight - margin) {
+        const above = Math.round(btnRect.top - parentRect.top) - popRect.height - 8;
+        if (above >= 0) top = above;
+      }
+
+      popoverEl.style.left = `${left}px`;
+      popoverEl.style.top = `${top}px`;
+    } else {
+      popoverEl.classList.add('show');
+    }
+
+    if (triggerEl) triggerEl.setAttribute('aria-expanded', 'true');
+    emit('ff:popover:show', { popover: popoverEl, trigger: triggerEl || null });
+    return true;
+  }
+
+  function closePopover(popoverEl, triggerEl) {
+    if (!hasDom() || !popoverEl) return false;
+    popoverEl.classList.remove('show');
+    if (triggerEl) triggerEl.setAttribute('aria-expanded', 'false');
+    emit('ff:popover:hide', { popover: popoverEl });
+    return true;
+  }
+
+  function togglePopover(popoverEl, triggerEl) {
+    if (!popoverEl) return false;
+    return popoverEl.classList.contains('show')
+      ? closePopover(popoverEl, triggerEl)
+      : openPopover(popoverEl, triggerEl);
+  }
+
+  function closeAllPopovers(exceptEl) {
+    if (!hasDom()) return;
+    document.querySelectorAll('.ff-popover.show').forEach((pop) => {
+      if (pop !== exceptEl) {
+        const trigger = document.querySelector(`[data-popover="${pop.id}"]`);
+        closePopover(pop, trigger);
+      }
+    });
+  }
+
+  /* -------------------------------------------------------------------------
+   * Responsive Navbar Drawer
+   * ---------------------------------------------------------------------- */
+
+  function ensureNavbarBackdrop() {
     let backdrop = document.querySelector('.ff-navbar-backdrop');
     if (!backdrop) {
-        backdrop = document.createElement('div');
-        backdrop.className = 'ff-navbar-backdrop';
-        backdrop.addEventListener('click', closeAllNavbars);
-        document.body.appendChild(backdrop);
+      backdrop = document.createElement('div');
+      backdrop.className = 'ff-navbar-backdrop';
+      backdrop.addEventListener('click', closeAllNavbars);
+      document.body.appendChild(backdrop);
     }
     return backdrop;
-}
+  }
 
-function removeNavbarBackdrop() {
-    document.querySelectorAll('.ff-navbar-backdrop').forEach(el => {
-        try { el.remove(); } catch (e) { /* ignore */ }
-    });
-}
+  function removeNavbarBackdrop() {
+    document.querySelectorAll('.ff-navbar-backdrop').forEach((el) => el.remove());
+  }
 
-function closeAllNavbars() {
-    document.querySelectorAll('.ff-navbar.expanded').forEach(navbar => {
-        navbar.classList.remove('expanded');
-        const toggle = navbar.querySelector('[aria-expanded="true"]');
-        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  function closeAllNavbars() {
+    if (!hasDom()) return;
+    document.querySelectorAll('.ff-navbar.expanded').forEach((navbar) => {
+      navbar.classList.remove('expanded');
+      const toggle = navbar.querySelector('.ff-navbar-toggle, [data-action="toggle-nav"]');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
     });
     removeNavbarBackdrop();
-}
+  }
 
-function toggleNavbar(navbar, toggleEl) {
-    if (!navbar) return;
-    const shouldExpand = !navbar.classList.contains('expanded');
-    if (shouldExpand) {
-        navbar.classList.add('expanded');
-        if (toggleEl && toggleEl.hasAttribute && toggleEl.hasAttribute('aria-expanded')) {
-            toggleEl.setAttribute('aria-expanded', 'true');
-        }
-        ensureNavbarBackdrop();
+  function toggleNavbar(navbar, toggleEl) {
+    if (!hasDom() || !navbar) return false;
+    const expand = !navbar.classList.contains('expanded');
+    if (expand) {
+      closeAllNavbars();
+      navbar.classList.add('expanded');
+      if (toggleEl) toggleEl.setAttribute('aria-expanded', 'true');
+      ensureNavbarBackdrop();
     } else {
-        navbar.classList.remove('expanded');
-        if (toggleEl && toggleEl.hasAttribute && toggleEl.hasAttribute('aria-expanded')) {
-            toggleEl.setAttribute('aria-expanded', 'false');
-        }
-        removeNavbarBackdrop();
+      navbar.classList.remove('expanded');
+      if (toggleEl) toggleEl.setAttribute('aria-expanded', 'false');
+      removeNavbarBackdrop();
     }
-}
+    return expand;
+  }
 
+  /* -------------------------------------------------------------------------
+   * Toasts (XSS-Safe DOM Construction + ARIA Live Region)
+   * ---------------------------------------------------------------------- */
 
-// Single delegated click handler for dropdowns, modals, and close buttons
-document.addEventListener('click', function (event) {
-    // FIRST: Handle click-outside-to-close for popovers, dropdowns, and navbars
-    // This must run before any handlers that might return early
-
-    // Close all popovers when clicking outside (but not when clicking inside a popover or on a button that toggles one)
-    if (!event.target.closest('.ff-popover') && !event.target.closest('.ff-btn')) {
-        document.querySelectorAll('.ff-popover.show').forEach(pop => pop.classList.remove('show'));
+  function ensureToastContainer() {
+    let container = document.querySelector('.ff-toast-container');
+    if (!container) {
+      container = document.createElement('div');
+      container.className = 'ff-toast-container';
+      container.setAttribute('role', 'region');
+      container.setAttribute('aria-live', 'polite');
+      container.setAttribute('aria-label', 'Notifications');
+      document.body.appendChild(container);
     }
+    return container;
+  }
 
-    // Close dropdowns when clicking outside any .ff-dropdown
-    if (!event.target.closest('.ff-dropdown')) {
-        closeAllDropdowns();
-    }
+  function showToast(message, options = {}) {
+    if (!hasDom()) return null;
+    const opts = typeof options === 'number' ? { timeout: options } : options;
+    const title = opts.title || 'Notice';
+    const timeout = typeof opts.timeout === 'number' ? opts.timeout : 4000;
+    const variant = opts.variant || 'info';
 
-    // Close expanded navbars when clicking outside any .ff-navbar
-    if (!event.target.closest('.ff-navbar')) {
-        closeAllNavbars();
-    }
-
-    // Handle elements that use data-action attributes (delegated)
-    const actionEl = event.target.closest('[data-action]');
-    if (actionEl) {
-        const action = actionEl.dataset.action;
-        switch (action) {
-            case 'set-theme':
-                if (actionEl.dataset.theme) setTheme(actionEl.dataset.theme);
-                break;
-            case 'show-modal':
-                showModal(actionEl.dataset.modal || undefined);
-                break;
-            case 'hide-modal':
-                hideModal(actionEl.dataset.modal || undefined);
-                break;
-            case 'toggle-dropdown':
-                toggleDropdown(actionEl.dataset.target || undefined);
-                break;
-            case 'toggle-nav':
-                // Toggle the responsive navbar expansion state
-                const navbar = actionEl.closest('.ff-navbar');
-                toggleNavbar(navbar, actionEl);
-                break;
-            case 'load-game':
-                console.log('Load game (demo)');
-                break;
-            case 'show-toast':
-                showToast('Saved settings to memory.');
-                break;
-            default:
-                // unknown action
-                break;
-        }
-
-        // If we handled an explicit action, stop further processing
-        return;
-    }
-
-    // Toggle popovers when clicking buttons with ff-btn class near a popover
-    const btnEl = event.target.closest('.ff-btn');
-    if (btnEl) {
-        const parent = btnEl.parentElement;
-        if (parent) {
-            const popover = parent.querySelector('.ff-popover');
-            if (popover) {
-                // Compute and apply position so popover appears near the clicked button
-                // and stays within the viewport (collision detection/clamping).
-                const isShown = popover.classList.contains('show');
-                if (!isShown) {
-                    const parentRect = parent.getBoundingClientRect();
-                    const btnRect = btnEl.getBoundingClientRect();
-
-                    // Initial left/top relative to parent
-                    let left = Math.max(8, Math.round(btnRect.left - parentRect.left));
-                    let top = Math.round(btnRect.bottom - parentRect.top) + 6;
-
-                    // Make popover visible for measurement. Use the theme's .show to override display.
-                    popover.classList.add('show');
-                    popover.style.visibility = 'hidden';
-                    popover.style.position = 'absolute';
-                    popover.style.left = left + 'px';
-                    popover.style.top = top + 'px';
-                    popover.style.margin = '0';
-
-                    // Measure after making visible
-                    const popRect = popover.getBoundingClientRect();
-                    const margin = 8; // keep a small gap from edges
-
-                    // Horizontal clamp: if popover extends beyond viewport, shift left
-                    if (popRect.right > window.innerWidth - margin) {
-                        const overflow = popRect.right - (window.innerWidth - margin);
-                        left = Math.max(margin, left - Math.round(overflow));
-                    }
-                    if (popRect.left < margin) {
-                        left = margin;
-                    }
-
-                    // Vertical clamp: if popover bottom is offscreen, try placing above the button
-                    if (popRect.bottom > window.innerHeight - margin) {
-                        // place above button if space
-                        const aboveTop = Math.round(btnRect.top - parentRect.top) - popRect.height - 6;
-                        if (aboveTop >= margin) {
-                            top = aboveTop;
-                        } else {
-                            // otherwise clamp to bottom edge inside viewport
-                            top = Math.max(margin - parentRect.top, parentRect.height - popRect.height - margin);
-                        }
-                    }
-
-                    // Apply adjusted coords and reveal
-                    popover.style.left = left + 'px';
-                    popover.style.top = top + 'px';
-                    popover.style.visibility = '';
-                } else {
-                    // Hide and clear inline positioning
-                    popover.classList.remove('show');
-                    popover.style.position = '';
-                    popover.style.left = '';
-                    popover.style.top = '';
-                    popover.style.margin = '';
-                    popover.style.visibility = '';
-                }
-
-                event.stopPropagation();
-                return;
-            }
-        }
-    }
-
-    // If the click originated on a dropdown toggle, let the toggle handler run and don't proceed
-    if (event.target.closest('.ff-dropdown-toggle')) {
-        return;
-    }
-
-
-    // Close modal when clicking the backdrop
-    if (event.target.classList && event.target.classList.contains('ff-modal-backdrop')) {
-        event.target.classList.remove('show');
-        return;
-    }
-
-    // Alert / close buttons
-    if (event.target.classList && event.target.classList.contains('ff-close-btn')) {
-        const alert = event.target.closest('.ff-alert');
-        if (alert) alert.style.display = 'none';
-    }
-});
-
-// Close navbars on Escape key
-document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-        if (document.querySelector('.ff-navbar.expanded')) {
-            closeAllNavbars();
-        }
-        if (document.querySelector('.ff-dropdown.show')) {
-            closeAllDropdowns();
-        }
-    }
-});
-
-
-// Cursor focus management: ensure only one finger cursor shows at a time.
-(function () {
-    let current = null;
-    const selector = '.ff-nav-link, .ff-list-group-item, .ff-dropdown-item, .ff-page-link, .ff-btn';
-
-    function addFocus(el) {
-        if (!el) return;
-        if (current && current !== el) current.classList.remove('ff-cursor-focused');
-        el.classList.add('ff-cursor-focused');
-        current = el;
-    }
-
-    function removeFocus(el, related) {
-        if (!el) return;
-        // If moving to another matched element, let pointerover handler set it.
-        try {
-            const to = related && related.closest ? related.closest(selector) : null;
-            if (!to) {
-                el.classList.remove('ff-cursor-focused');
-                if (current === el) current = null;
-            }
-        } catch (e) {
-            el.classList.remove('ff-cursor-focused');
-            if (current === el) current = null;
-        }
-    }
-
-    document.addEventListener('pointerover', function (e) {
-        const el = e.target.closest(selector);
-        if (el) addFocus(el);
-    });
-
-    document.addEventListener('pointerout', function (e) {
-        const el = e.target.closest(selector);
-        removeFocus(el, e.relatedTarget);
-    });
-})();
-
-// Accordion toggle behavior
-(function () {
-    // Accordion: toggle .active on the item when header clicked
-    document.addEventListener('click', function (e) {
-        const hdr = e.target.closest('.ff-accordion-header');
-        if (hdr) {
-            const item = hdr.closest('.ff-accordion-item');
-            if (item) {
-                item.classList.toggle('active');
-                return;
-            }
-        }
-    });
-})();
-
-// Toast helper
-function ensureToastContainer() {
-    let c = document.querySelector('.ff-toast-container');
-    if (!c) {
-        c = document.createElement('div');
-        c.className = 'ff-toast-container';
-        document.body.appendChild(c);
-    }
-    return c;
-}
-
-function showToast(message, timeout = 4000) {
     const container = ensureToastContainer();
     const toast = document.createElement('div');
-    toast.className = 'ff-toast';
-    toast.innerHTML = `<div class="ff-toast-header">Notice <button class="ff-toast-close">&times;</button></div><div class="ff-toast-body">${message}</div>`;
+    toast.className = `ff-toast ff-toast-${variant}`;
+    toast.setAttribute('role', 'status');
+
+    const header = document.createElement('div');
+    header.className = 'ff-toast-header';
+
+    const titleEl = document.createElement('span');
+    titleEl.textContent = String(title);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'ff-toast-close';
+    closeBtn.setAttribute('aria-label', 'Dismiss notification');
+    closeBtn.textContent = '\u00d7';
+
+    header.append(titleEl, closeBtn);
+
+    const body = document.createElement('div');
+    body.className = 'ff-toast-body';
+    body.textContent = String(message ?? '');
+
+    toast.append(header, body);
     container.appendChild(toast);
-    // Force reflow then show
-    requestAnimationFrame(() => toast.classList.add('show'));
 
-    // Close button handler
-    toast.querySelector('.ff-toast-close').addEventListener('click', function () {
-        toast.classList.remove('show');
-        setTimeout(() => toast.remove(), 350);
+    const removeToast = () => {
+      toast.classList.remove('show');
+      window.setTimeout(() => toast.remove(), prefersReducedMotion() ? 0 : 280);
+    };
+
+    closeBtn.addEventListener('click', removeToast);
+
+    if (typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(() => toast.classList.add('show'));
+    } else {
+      toast.classList.add('show');
+    }
+
+    if (timeout > 0) {
+      window.setTimeout(removeToast, timeout);
+    }
+
+    emit('ff:toast:show', { toast, message: String(message ?? ''), title, variant });
+    return toast;
+  }
+
+  /* -------------------------------------------------------------------------
+   * Tabs (ARIA + Arrow/Home/End Keyboard Navigation)
+   * ---------------------------------------------------------------------- */
+
+  function activateTab(tab, focusTab = true) {
+    if (!hasDom() || !tab) return false;
+    const tablist = tab.closest('[role="tablist"]');
+    if (!tablist) return false;
+
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    tabs.forEach((t) => {
+      t.setAttribute('aria-selected', 'false');
+      t.setAttribute('tabindex', '-1');
+      t.classList.remove('active');
+      const panelId = t.getAttribute('aria-controls');
+      if (panelId) {
+        const panel = document.getElementById(panelId);
+        if (panel) {
+          panel.hidden = true;
+          panel.classList.remove('active');
+        }
+      }
     });
 
-    // Auto remove
-    setTimeout(() => {
-        toast.classList.remove('show');
-        setTimeout(() => {
-            try { toast.remove(); } catch (e) { }
-        }, 350);
-    }, timeout);
+    tab.setAttribute('aria-selected', 'true');
+    tab.setAttribute('tabindex', '0');
+    tab.classList.add('active');
+
+    const panelId = tab.getAttribute('aria-controls');
+    if (panelId) {
+      const panel = document.getElementById(panelId);
+      if (panel) {
+        panel.hidden = false;
+        panel.classList.add('active');
+      }
+    }
+
+    if (focusTab && typeof tab.focus === 'function') tab.focus();
+    emit('ff:tabs:change', { tab });
+    return true;
+  }
+
+  /* -------------------------------------------------------------------------
+   * Controllable ATB Gauge Helper
+   * ---------------------------------------------------------------------- */
+
+  function setATB(target, percent) {
+    if (!hasDom()) return;
+    const el = typeof target === 'string' ? document.querySelector(target) : target;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(100, Number(percent) || 0));
+    el.style.setProperty('--ff-atb', `${clamped}%`);
+    el.classList.toggle('is-ready', clamped >= 100);
+    el.setAttribute('aria-valuenow', String(Math.round(clamped)));
+  }
+
+  /* -------------------------------------------------------------------------
+   * Global Delegated Event Bindings (Auto-Initialized Once)
+   * ---------------------------------------------------------------------- */
+
+  function handleDocumentClick(event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    // 1. Click outside overlays closes them cleanly
+    if (!target.closest('.ff-popover') && !target.closest('[data-action="toggle-popover"]')) {
+      closeAllPopovers();
+    }
+    if (!target.closest('.ff-dropdown') && !target.closest('.ff-dropdown-menu')) {
+      closeAllDropdowns();
+    }
+    if (!target.closest('.ff-navbar')) {
+      closeAllNavbars();
+    }
+
+    // 2. Clicking native <dialog> backdrop
+    if (target.tagName === 'DIALOG' && target.classList.contains('ff-modal')) {
+      const rect = target.getBoundingClientRect();
+      const inside =
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+      if (!inside) {
+        hideModal(target);
+        return;
+      }
+    }
+
+    // 3. Explicit data-action handlers
+    const actionEl = target.closest('[data-action]');
+    if (actionEl) {
+      const action = actionEl.dataset.action;
+      switch (action) {
+        case 'set-theme':
+          if (actionEl.dataset.theme) {
+            setTheme(actionEl.dataset.theme, {
+              variant: actionEl.dataset.variant || undefined,
+              persist: actionEl.dataset.persist === 'true'
+            });
+          }
+          return;
+        case 'show-modal':
+          showModal(actionEl.dataset.modal, actionEl);
+          return;
+        case 'hide-modal':
+          hideModal(actionEl.dataset.modal || actionEl.closest('dialog'));
+          return;
+        case 'toggle-dropdown':
+          toggleDropdown(actionEl.dataset.target || actionEl.closest('.ff-dropdown'));
+          return;
+        case 'toggle-popover': {
+          const popId = actionEl.dataset.popover;
+          const pop = popId
+            ? document.getElementById(popId)
+            : actionEl.parentElement?.querySelector('.ff-popover');
+          if (pop) togglePopover(pop, actionEl);
+          return;
+        }
+        case 'toggle-nav':
+          toggleNavbar(actionEl.closest('.ff-navbar'), actionEl);
+          return;
+        case 'show-toast':
+          showToast(actionEl.dataset.message || 'Action completed.', {
+            title: actionEl.dataset.title || 'Notice',
+            variant: actionEl.dataset.variant || 'info'
+          });
+          return;
+        default:
+          break;
+      }
+    }
+
+    // 4. Accordion toggle with ARIA sync
+    const accHeader = target.closest('.ff-accordion-header');
+    if (accHeader) {
+      const item = accHeader.closest('.ff-accordion-item');
+      if (item) {
+        const isActive = item.classList.toggle('active');
+        accHeader.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+        emit('ff:accordion:toggle', { item, expanded: isActive });
+      }
+      return;
+    }
+
+    // 5. Tabs click
+    const tab = target.closest('[role="tab"]');
+    if (tab) {
+      activateTab(tab, true);
+      return;
+    }
+
+    // 6. Interactive list-group / battle menu selection
+    const listItem = target.closest('.ff-list-group-item');
+    if (listItem && !listItem.classList.contains('disabled')) {
+      const list = listItem.closest('.ff-list-group');
+      if (list && list.dataset.selectable !== 'false') {
+        list.querySelectorAll('.ff-list-group-item').forEach((li) => {
+          li.classList.remove('active');
+          li.setAttribute('aria-selected', 'false');
+        });
+        listItem.classList.add('active');
+        listItem.setAttribute('aria-selected', 'true');
+        emit('ff:menu:select', { item: listItem, list });
+      }
+    }
+
+    // 7. Removable chips
+    const chipRemove = target.closest('.ff-chip-remove');
+    if (chipRemove) {
+      const chip = chipRemove.closest('.ff-chip');
+      if (chip) {
+        chip.remove();
+        emit('ff:chip:remove', { chip });
+      }
+      return;
+    }
+
+    // 8. Dismissible alerts
+    const closeBtn = target.closest('.ff-close-btn');
+    if (closeBtn && !closeBtn.closest('dialog')) {
+      const alert = closeBtn.closest('.ff-alert');
+      if (alert) alert.remove();
+    }
+  }
+
+  function handleDocumentKeydown(event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    // Escape closes dropdowns, popovers, and mobile nav drawers
+    if (event.key === 'Escape') {
+      closeAllNavbars();
+      closeAllDropdowns();
+      closeAllPopovers();
+      return;
+    }
+
+    // Tabs keyboard navigation
+    const tab = target.closest('[role="tab"]');
+    if (tab) {
+      const tablist = tab.closest('[role="tablist"]');
+      if (!tablist) return;
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const idx = tabs.indexOf(tab);
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        activateTab(tabs[(idx + 1) % tabs.length], true);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        activateTab(tabs[0], true);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        activateTab(tabs[tabs.length - 1], true);
+      }
+      return;
+    }
+
+    // Roving ArrowUp/ArrowDown navigation for RPG menus & dropdowns
+    const menuContainer = target.closest('.ff-list-group, .ff-dropdown-menu');
+    if (menuContainer && (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Home' || event.key === 'End')) {
+      const itemSelector = menuContainer.classList.contains('ff-dropdown-menu')
+        ? '.ff-dropdown-item:not(:disabled)'
+        : '.ff-list-group-item:not(.disabled)';
+      const items = Array.from(menuContainer.querySelectorAll(itemSelector));
+      if (!items.length) return;
+      const idx = items.indexOf(target.closest(itemSelector));
+      if (idx === -1) return;
+
+      event.preventDefault();
+      let nextIdx = idx;
+      if (event.key === 'ArrowDown') nextIdx = (idx + 1) % items.length;
+      if (event.key === 'ArrowUp') nextIdx = (idx - 1 + items.length) % items.length;
+      if (event.key === 'Home') nextIdx = 0;
+      if (event.key === 'End') nextIdx = items.length - 1;
+
+      const nextItem = items[nextIdx];
+      if (nextItem) {
+        if (menuContainer.classList.contains('ff-list-group')) {
+          items.forEach((el) => el.classList.remove('active'));
+          nextItem.classList.add('active');
+        }
+        nextItem.focus();
+      }
+    }
+  }
+
+  function init() {
+    if (!hasDom() || initialized) return;
+    initialized = true;
+
+    document.addEventListener('click', handleDocumentClick);
+    document.addEventListener('keydown', handleDocumentKeydown);
+
+    // Ensure native dialog Escape key cleans up .show class
+    document.addEventListener(
+      'cancel',
+      (event) => {
+        if (event.target instanceof HTMLDialogElement && event.target.classList.contains('ff-modal')) {
+          event.preventDefault();
+          hideModal(event.target);
+        }
+      },
+      true
+    );
+  }
+
+  if (hasDom()) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init, { once: true });
+    } else {
+      init();
+    }
+  }
+
+  return {
+    version,
+    THEMES,
+    setTheme,
+    getTheme,
+    setWindowColors,
+    showModal,
+    hideModal,
+    openDropdown,
+    closeDropdown,
+    toggleDropdown,
+    closeAllDropdowns,
+    openPopover,
+    closePopover,
+    togglePopover,
+    toggleNavbar,
+    closeAllNavbars,
+    showToast,
+    activateTab,
+    setATB,
+    init
+  };
+})();
+
+/* __FF_EXPORTS__ */
+if (typeof window !== 'undefined') {
+  window.FinalFantasyCSS = FinalFantasyCSS;
 }
-
-// Tabs: click + keyboard navigation, ARIA sync
-(function () {
-    function activateTab(tab) {
-        if (!tab) return;
-        const tablist = tab.closest('[role="tablist"]');
-        if (!tablist) return;
-
-        // Deactivate all tabs in this tablist
-        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-        tabs.forEach(t => {
-            t.setAttribute('aria-selected', 'false');
-            t.classList.remove('active');
-            const pid = t.getAttribute('aria-controls');
-            if (pid) {
-                const panel = document.getElementById(pid);
-                if (panel) { panel.hidden = true; panel.classList.remove('active'); }
-            }
-        });
-
-        // Activate the chosen tab
-        tab.setAttribute('aria-selected', 'true');
-        tab.classList.add('active');
-        const pid = tab.getAttribute('aria-controls');
-        if (pid) {
-            const panel = document.getElementById(pid);
-            if (panel) { panel.hidden = false; panel.classList.add('active'); }
-        }
-        tab.focus();
-        document.dispatchEvent(new CustomEvent('ff:tabs:change', { detail: { tab: tab } }));
-    }
-
-    document.addEventListener('click', function (e) {
-        const tab = e.target.closest('[role="tab"]');
-        if (tab) { activateTab(tab); }
-    });
-
-    document.addEventListener('keydown', function (e) {
-        const key = e.key;
-        const tab = e.target.closest('[role="tab"]');
-        if (!tab) return;
-        const tablist = tab.closest('[role="tablist"]');
-        if (!tablist) return;
-        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-        const idx = tabs.indexOf(tab);
-        if (key === 'ArrowRight') {
-            e.preventDefault();
-            const next = tabs[(idx + 1) % tabs.length]; activateTab(next);
-        } else if (key === 'ArrowLeft') {
-            e.preventDefault();
-            const prev = tabs[(idx - 1 + tabs.length) % tabs.length]; activateTab(prev);
-        } else if (key === 'Home') {
-            e.preventDefault(); activateTab(tabs[0]);
-        } else if (key === 'End') {
-            e.preventDefault(); activateTab(tabs[tabs.length - 1]);
-        }
-    });
-})();
-
-// Chips: removable chips demo behavior
-(function () {
-    document.addEventListener('click', function (e) {
-        const btn = e.target.closest('.ff-chip-remove');
-        if (!btn) return;
-        const chip = btn.closest('.ff-chip');
-        if (chip) {
-            chip.remove();
-            document.dispatchEvent(new CustomEvent('ff:chip:remove', { detail: { chip: chip } }));
-        }
-    });
-})();
-
-// Initialize on page load
-document.addEventListener('DOMContentLoaded', function () {
-
-    const nav = document.getElementById("mainNav");
-    const toggle = document.getElementById("navToggle");
-
-    if (nav && toggle) {
-        toggle.addEventListener("click", () => {
-            toggleNavbar(nav, toggle);
-        });
-    }
-    console.log('Final Fantasy CSS initialized');
-});
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = FinalFantasyCSS;
+}

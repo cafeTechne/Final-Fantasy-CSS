@@ -1,0 +1,72 @@
+/* Final Fantasy IV Theme — Authentic 16-Bit SNES Beveled Blue
+   Supports customizable window RGB tint via --ff4-bg-top / --ff4-bg-bot. */
+
+@layer ff.themes {
+  .theme-ff4,
+  [data-ff-theme="ff4"] {
+    --ff4-bg-top: #0b24a8;
+    --ff4-bg-bot: #030948;
+
+    --ff-font-display: "Silkscreen", "VT323", "Georgia", monospace;
+    --ff-font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --ff-font-mono: "VT323", "Silkscreen", monospace;
+    --ff-font-size: 16px;
+    --ff-line-height: 1.55;
+
+    --ff-canvas-bg: #04071a;
+    --ff-window-bg: linear-gradient(180deg, var(--ff4-bg-top) 0%, var(--ff4-bg-bot) 100%);
+    --ff-window-frame-bg: #d4d8e4;
+    --ff-surface: rgba(0, 6, 48, 0.45);
+    --ff-surface-elevated: #081878;
+    --ff-surface-hover: rgba(255, 255, 255, 0.16);
+    --ff-surface-active: rgba(255, 255, 255, 0.26);
+
+    --ff-border-color: #d8dce8;
+    --ff-border-subtle: rgba(216, 220, 232, 0.35);
+    --ff-border-outer: #181c28;
+    --ff-border-inner: #ffffff;
+    --ff-radius-xs: 2px;
+    --ff-radius-sm: 4px;
+    --ff-radius-md: 6px;
+    --ff-radius-window: 6px;
+
+    /* Iconic 16-bit SNES double silver bevel frame */
+    --ff-window-shadow:
+      inset 0 0 0 2px #788098,
+      0 0 0 2px #f0f4ff,
+      0 0 0 4px #525a70,
+      0 0 0 5px #000000,
+      0 8px 20px rgba(0, 0, 0, 0.55);
+
+    --ff-text: #ffffff;
+    --ff-text-muted: #c8d4f4;
+    --ff-text-heading: #fff49c;
+    --ff-text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.9);
+    --ff-accent: #ffe866;
+    --ff-accent-contrast: #060e40;
+    --ff-accent-soft: rgba(255, 232, 102, 0.2);
+    --ff-focus-ring: #ffe866;
+
+    --ff-hp-fill: linear-gradient(90deg, #30d060, #98ff98);
+    --ff-mp-fill: linear-gradient(90deg, #3898ff, #98e0ff);
+    --ff-atb-fill: linear-gradient(90deg, #e0a820, #fff078);
+    --ff-limit-fill: linear-gradient(90deg, #ff7070, #ffe866, #70d8ff);
+
+    --ff-input-bg: rgba(2, 6, 40, 0.65);
+    --ff-input-border: #b8c2dc;
+    --ff-slider-track: #030948;
+    --ff-slider-thumb: #ffffff;
+    --ff-slider-thumb-border: #3a4460;
+
+    --ff-cursor-icon: var(--ff-cursor-glove);
+    --ff-cursor-size: 20px;
+  }
+
+  :is(.theme-ff4, [data-ff-theme="ff4"]) .ff-window {
+    padding: 3px;
+  }
+
+  :is(.theme-ff4, [data-ff-theme="ff4"]) .ff-window-content {
+    border: 1px solid rgba(255, 255, 255, 0.55);
+  }
+}

@@ -1,0 +1,109 @@
+/* Final Fantasy VI Theme — Authentic SNES Metallic Chamfer & Config Window Patterns
+   Supports optional Config window pattern classes:
+   `.ff-pattern-marble`, `.ff-pattern-wood`, `.ff-pattern-slate` */
+
+@layer ff.themes {
+  .theme-ff6,
+  [data-ff-theme="ff6"] {
+    --ff6-frame-stops: #686c84, #8c90a0, #d4d4dc, #e4e2e6, #c8c4c0, #787478, #bcb8b4;
+
+    --ff-font-display: "Silkscreen", "Georgia", serif;
+    --ff-font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --ff-font-mono: "VT323", "Silkscreen", monospace;
+    --ff-font-size: 16px;
+    --ff-line-height: 1.55;
+
+    --ff-canvas-bg: #070716;
+    --ff-window-bg: linear-gradient(
+      180deg,
+      #6a6ab2 0%,
+      #5252aa 14%,
+      #3d4592 32%,
+      #2d3088 52%,
+      #1a1b74 72%,
+      #090a54 88%,
+      #040334 100%
+    );
+    --ff-window-frame-bg: #888a9a;
+    --ff-surface: rgba(8, 10, 56, 0.42);
+    --ff-surface-elevated: #1c1f74;
+    --ff-surface-hover: rgba(237, 215, 88, 0.16);
+    --ff-surface-active: rgba(237, 215, 88, 0.26);
+
+    --ff-border-color: #c6c4cc;
+    --ff-border-subtle: rgba(206, 206, 224, 0.3);
+    --ff-border-outer: #000000;
+    --ff-border-inner: #dedce0;
+    --ff-radius-xs: 2px;
+    --ff-radius-sm: 4px;
+    --ff-radius-md: 5px;
+    --ff-radius-window: 5px;
+
+    --ff-window-shadow:
+      0 0 0 1px #000000,
+      0 10px 26px rgba(0, 0, 0, 0.55);
+
+    --ff-text: #f2f4f8;
+    --ff-text-muted: #c6cae0;
+    --ff-text-heading: #8ce4ff;
+    --ff-text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.92);
+    --ff-accent: #edd758;
+    --ff-accent-contrast: #0a0a24;
+    --ff-accent-soft: rgba(237, 215, 88, 0.2);
+    --ff-focus-ring: #edd758;
+
+    --ff-hp-fill: linear-gradient(90deg, #32c864, #8cf8a0);
+    --ff-mp-fill: linear-gradient(90deg, #34a8ff, #8ce8ff);
+    --ff-atb-fill: linear-gradient(90deg, #d8aa38, #fff088);
+    --ff-limit-fill: linear-gradient(90deg, #ff76b8, #edd758, #74e4ff);
+
+    --ff-input-bg: rgba(4, 4, 42, 0.62);
+    --ff-input-border: #a8acc4;
+    --ff-slider-track: #262648;
+    --ff-slider-thumb: #edd758;
+    --ff-slider-thumb-border: #ffffff;
+
+    --ff-cursor-icon: var(--ff-cursor-glove);
+    --ff-cursor-size: 20px;
+  }
+
+  /* Authentic metallic bevel border on FF6 windows */
+  :is(.theme-ff6, [data-ff-theme="ff6"]) .ff-window {
+    padding: 6px;
+    background:
+      radial-gradient(farthest-side at bottom right, var(--ff6-frame-stops)) top left / 6px 6px no-repeat,
+      radial-gradient(farthest-side at top right, var(--ff6-frame-stops)) bottom left / 6px 6px no-repeat,
+      radial-gradient(farthest-side at bottom left, var(--ff6-frame-stops)) top right / 6px 6px no-repeat,
+      radial-gradient(farthest-side at top left, var(--ff6-frame-stops)) bottom right / 6px 6px no-repeat,
+      linear-gradient(to top, var(--ff6-frame-stops)) top / calc(100% - 12px) 6px no-repeat,
+      linear-gradient(to bottom, var(--ff6-frame-stops)) bottom / calc(100% - 12px) 6px no-repeat,
+      linear-gradient(to right, var(--ff6-frame-stops)) right / 6px calc(100% - 12px) no-repeat,
+      linear-gradient(to left, var(--ff6-frame-stops)) left / 6px calc(100% - 12px) no-repeat;
+  }
+
+  :is(.theme-ff6, [data-ff-theme="ff6"]) .ff-window-content {
+    border: 1px solid #3c3e58;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  }
+
+  /* Optional FF6 Config Window Pattern Presets */
+  :is(.theme-ff6, [data-ff-theme="ff6"]).ff-pattern-marble,
+  :is(.theme-ff6, [data-ff-theme="ff6"]) .ff-pattern-marble {
+    --ff-window-bg:
+      radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.14), transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(160, 175, 210, 0.14), transparent 50%),
+      linear-gradient(135deg, #4b5264 0%, #2d3242 55%, #1d202c 100%);
+  }
+
+  :is(.theme-ff6, [data-ff-theme="ff6"]).ff-pattern-wood,
+  :is(.theme-ff6, [data-ff-theme="ff6"]) .ff-pattern-wood {
+    --ff-window-bg:
+      repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 7px),
+      linear-gradient(180deg, #6b4428 0%, #482a16 60%, #2d180b 100%);
+  }
+
+  :is(.theme-ff6, [data-ff-theme="ff6"]).ff-pattern-slate,
+  :is(.theme-ff6, [data-ff-theme="ff6"]) .ff-pattern-slate {
+    --ff-window-bg: linear-gradient(180deg, #3c4252 0%, #222632 65%, #14161e 100%);
+  }
+}

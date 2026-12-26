@@ -1,30 +1,29 @@
-/* 
+/*
   Final Fantasy CSS Library v2.0
-  A mobile-first collection of retro game inspired UI components.
-  
-  Breaking changes from v1.x:
-  - Base font size reduced from 24px to 16px (mobile)
-  - Buttons are full-width on mobile by default
-  - New responsive grid system
-  - Touch-friendly sizing (44px minimum)
+  An authentic, accessible, zero-dependency Final Fantasy UI component library.
+
+  Cascade order is explicitly managed via CSS @layer so host applications can
+  override any rule cleanly without !important battles.
 */
 
-/* Foundation - Mobile First */
-@import url("fonts.css");
-@import url("_breakpoints.css");
-@import url("core.css");
-@import url("_utilities.css");
-@import url("_grid.css");
+@layer ff.tokens, ff.base, ff.components, ff.themes, ff.utilities;
 
-/* Components */
+/* 1. Foundation */
+@import url("tokens.css");
+@import url("base.css");
+
+/* 2. Components */
 @import url("components.css");
 
-/* Themes (user can import selectively) */
-@import url("ff1.css");
-@import url("ff4.css");
-@import url("ff6.css");
-@import url("ff7.css");
-@import url("ff8.css");
-@import url("ff9.css");
-@import url("ff13.css");
-@import url("ff15.css");
+/* 3. Themes (also available individually in dist/themes/) */
+@import url("themes/ff1.css");
+@import url("themes/ff4.css");
+@import url("themes/ff6.css");
+@import url("themes/ff7.css");
+@import url("themes/ff8.css");
+@import url("themes/ff9.css");
+@import url("themes/ff13.css");
+@import url("themes/ff15.css");
+
+/* 4. Prefixed Utilities */
+@import url("utilities.css");

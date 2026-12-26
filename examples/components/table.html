@@ -1,26 +1,53 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ff-theme="ff8">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Table Example</title>
-  <link rel="stylesheet" href="../../css/final-fantasy.css">
-  <style>body{background:#111;color:#fff;font-family:sans-serif;padding:12px}</style>
+  <title>Responsive Table Example — Final Fantasy CSS v2.0</title>
+  <link rel="stylesheet" href="../../dist/fonts.css">
+  <link rel="stylesheet" href="../../dist/reset.min.css">
+  <link rel="stylesheet" href="../../dist/core.min.css">
+  <link rel="stylesheet" href="../../dist/themes/ff8.min.css">
 </head>
-<body>
-  <div class="ff-table-responsive">
-    <table class="ff-table" style="width:100%;border-collapse:collapse">
-      <thead>
-        <tr><th style="text-align:left;padding:8px">Item</th><th style="text-align:left;padding:8px">Value</th></tr>
-      </thead>
-      <tbody>
-        <tr><td style="padding:8px">Potion</td><td style="padding:8px">Heals 50 HP</td></tr>
-        <tr><td style="padding:8px">Ether</td><td style="padding:8px">Restores MP</td></tr>
-      </tbody>
-    </table>
+<body data-ff-theme="ff8" style="padding: 1.5rem;">
+  <div class="ff-container">
+    <div class="ff-window">
+      <div class="ff-window-content">
+        <h2 class="ff-window-title ff-mb-3">SeeD Inventory</h2>
+        <div class="ff-table-wrapper">
+          <table class="ff-table ff-table-striped">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Category</th>
+                <th>Stock</th>
+                <th>Effect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Item">Hi-Potion</td>
+                <td data-label="Category">Recovery</td>
+                <td data-label="Stock">42</td>
+                <td data-label="Effect">Restores 500 HP</td>
+              </tr>
+              <tr>
+                <td data-label="Item">Remedy</td>
+                <td data-label="Category">Cure</td>
+                <td data-label="Stock">18</td>
+                <td data-label="Effect">Cures status ailments</td>
+              </tr>
+              <tr>
+                <td data-label="Item">Hero</td>
+                <td data-label="Category">Rare</td>
+                <td data-label="Stock">3</td>
+                <td data-label="Effect">Grants temporary invincibility</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
-
-  <p style="margin-top:20px">This is a placeholder table example; final styles will be provided in <code>css/components/ff-table.css</code>.</p>
-
 </body>
 </html>

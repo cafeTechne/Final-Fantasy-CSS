@@ -1,51 +1,60 @@
-/* --- Chips / Tags / Pills --- */
-.ff-chips {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-}
+/* Final Fantasy CSS — Chips / Tags / Status Pills */
 
-.ff-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.06);
-  color: inherit;
-  border: 1px solid rgba(255,255,255,0.06);
-  font-size: 0.9em;
-}
+@layer ff.components {
+  .ff-chips {
+    display: flex;
+    gap: var(--ff-space-2);
+    flex-wrap: wrap;
+    align-items: center;
+  }
 
-.ff-chip .ff-chip-label {
-  display: inline-block;
-}
+  .ff-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--ff-radius-pill);
+    background: var(--ff-surface-active);
+    color: var(--ff-text);
+    border: 1px solid var(--ff-border-color);
+    font-size: var(--ff-font-size-sm);
+    line-height: 1.25;
+  }
 
-.ff-chip .ff-chip-remove {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.03);
-  cursor: pointer;
-  font-size: 0.85em;
-  line-height: 1;
-}
+  .ff-chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--ff-surface);
+    border: 1px solid var(--ff-border-subtle);
+    color: var(--ff-text);
+    cursor: pointer;
+    font-size: 0.85em;
+    line-height: 1;
+    transition: background var(--ff-transition-fast), color var(--ff-transition-fast);
+  }
 
-.ff-chip--accent {
-  background: linear-gradient(to bottom, rgba(120,176,255,0.14), rgba(120,176,255,0.06));
-  border-color: rgba(120,176,255,0.2);
-}
+  .ff-chip-remove:hover {
+    background: var(--ff-danger);
+    border-color: var(--ff-danger);
+    color: #ffffff;
+  }
 
-.ff-chip--small {
-  padding: 4px 8px;
-  font-size: 0.8em;
-}
+  .ff-chip--accent {
+    background: var(--ff-accent-soft);
+    border-color: var(--ff-accent);
+    color: var(--ff-accent);
+  }
 
-.ff-chip--outline {
-  background: transparent;
+  .ff-chip--small {
+    padding: 0.2rem 0.5rem;
+    font-size: var(--ff-font-size-xs);
+  }
+
+  .ff-chip--outline {
+    background: transparent;
+  }
 }

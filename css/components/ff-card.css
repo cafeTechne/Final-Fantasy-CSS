@@ -1,24 +1,45 @@
-/* --- Cards --- */
-.ff-card {
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(0, 0, 0, 0.2);
-    padding: 10px;
-    /* Mobile default */
-    margin-bottom: 15px;
+/* Final Fantasy CSS — Cards */
+
+@layer ff.components {
+  .ff-card {
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    background: var(--ff-surface);
+    padding: var(--ff-space-3);
+    margin-bottom: var(--ff-space-4);
     position: relative;
-}
+    color: var(--ff-text);
+  }
 
-/* Desktop: more padding */
-@media (min-width: 577px) {
+  .ff-card:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 576px) {
     .ff-card {
-        padding: 15px;
+      padding: var(--ff-space-4);
     }
-}
+  }
 
-.ff-card-header {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding-bottom: 10px;
-    margin-bottom: 10px;
-    font-weight: bold;
-    font-size: 1.1em;
+  .ff-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ff-space-2);
+    border-bottom: 1px solid var(--ff-border-subtle);
+    padding-bottom: var(--ff-space-2);
+    margin-bottom: var(--ff-space-3);
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    font-size: var(--ff-font-size-lg);
+    color: var(--ff-text-heading);
+  }
+
+  .ff-card-footer {
+    border-top: 1px solid var(--ff-border-subtle);
+    padding-top: var(--ff-space-2);
+    margin-top: var(--ff-space-3);
+    font-size: var(--ff-font-size-sm);
+    color: var(--ff-text-muted);
+  }
 }

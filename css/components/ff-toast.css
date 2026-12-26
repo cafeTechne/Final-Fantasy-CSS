@@ -1,60 +1,73 @@
-/* --- Toast --- */
-.ff-toast-container {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 1070;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  pointer-events: none;
-}
+/* Final Fantasy CSS — Toasts */
 
-.ff-toast {
-  width: 350px;
-  max-width: 100%;
-  background-color: rgba(0, 0, 0, 0.9);
-  background-clip: padding-box;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-  border-radius: 4px;
-  opacity: 0;
-  transform: translateX(20px) scale(.995);
-  transition: opacity 360ms cubic-bezier(.2,.9,.3,1), transform 360ms cubic-bezier(.2,.9,.3,1);
-  pointer-events: auto;
-}
+@layer ff.components {
+  .ff-toast-container {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: var(--ff-z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-width: calc(100vw - 2rem);
+    pointer-events: none;
+  }
 
-.ff-toast.show {
-  opacity: 1;
-  transform: translateX(0) scale(1);
-}
+  .ff-toast {
+    width: min(350px, calc(100vw - 2rem));
+    background: var(--ff-window-bg);
+    color: var(--ff-text);
+    border: 1px solid var(--ff-border-color);
+    border-left: 4px solid var(--ff-accent);
+    box-shadow: var(--ff-shadow-md);
+    border-radius: var(--ff-radius-sm);
+    opacity: 0;
+    transform: translateX(18px);
+    transition: opacity 260ms ease, transform 260ms ease;
+    pointer-events: auto;
+    overflow: hidden;
+  }
 
-.ff-toast-header {
-  display: flex;
-  align-items: center;
-  padding: 8px 12px;
-  color: inherit;
-  background-color: rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  border-top-left-radius: calc(4px - 1px);
-  border-top-right-radius: calc(4px - 1px);
-}
+  .ff-toast.show {
+    opacity: 1;
+    transform: translateX(0);
+  }
 
-.ff-toast-body {
-  padding: 12px;
-}
+  .ff-toast.ff-toast-success { border-left-color: var(--ff-success); }
+  .ff-toast.ff-toast-warning { border-left-color: var(--ff-warning); }
+  .ff-toast.ff-toast-danger  { border-left-color: var(--ff-danger); }
+  .ff-toast.ff-toast-info    { border-left-color: var(--ff-info); }
 
-.ff-toast-close {
-  margin-left: auto;
-  background: transparent;
-  border: none;
-  color: inherit;
-  font-size: 1.2em;
-  cursor: pointer;
-  opacity: 0.7;
-  line-height: 1;
-}
+  .ff-toast-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    color: var(--ff-text-heading);
+    background: var(--ff-surface);
+    border-bottom: 1px solid var(--ff-border-subtle);
+  }
 
-.ff-toast-close:hover {
-  opacity: 1;
+  .ff-toast-body {
+    padding: 0.75rem;
+    font-size: var(--ff-font-size-sm);
+  }
+
+  .ff-toast-close {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: var(--ff-text);
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.75;
+    line-height: 1;
+    padding: 0.15rem 0.35rem;
+  }
+
+  .ff-toast-close:hover {
+    opacity: 1;
+  }
 }

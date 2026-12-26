@@ -1,24 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ff-theme="ff7">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Navbar Example</title>
-  <link rel="stylesheet" href="../../css/final-fantasy.css">
+  <title>Navbar Example — Final Fantasy CSS v2.0</title>
+  <link rel="stylesheet" href="../../dist/fonts.css">
+  <link rel="stylesheet" href="../../dist/reset.min.css">
+  <link rel="stylesheet" href="../../dist/core.min.css">
+  <link rel="stylesheet" href="../../dist/themes/ff7.min.css">
 </head>
-<body>
-  <header class="ff-navbar">
-    <div class="ff-navbar-brand">FF CSS</div>
-    <nav class="ff-navbar-nav">
-      <a class="ff-nav-link" href="#">Home</a>
-      <a class="ff-nav-link" href="#">Components</a>
-      <a class="ff-nav-link" href="#">Docs</a>
-    </nav>
-    <button class="ff-btn ff-navbar-toggle" data-action="toggle-nav" aria-expanded="false">☰</button>
-  </header>
-
-  <p style="margin-top:20px">This is a simple navbar example using the `ff-navbar` structure. The real implementation will live in <code>css/components/ff-navbar.css</code>.</p>
-
-  <script src="../../js/ff.js"></script>
+<body data-ff-theme="ff7" style="padding: 1.5rem;">
+  <div class="ff-container">
+    <div class="ff-window">
+      <div class="ff-window-content">
+        <nav class="ff-navbar" aria-label="Primary Navigation">
+          <a class="ff-navbar-brand" href="#">FF CSS</a>
+          <button type="button" class="ff-navbar-toggle" data-action="toggle-nav" aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
+          <ul class="ff-navbar-nav">
+            <li class="ff-nav-item"><a class="ff-nav-link active" aria-current="page" href="#">Status</a></li>
+            <li class="ff-nav-item"><a class="ff-nav-link" href="#">Equip</a></li>
+            <li class="ff-nav-item"><a class="ff-nav-link" href="#">Materia</a></li>
+            <li class="ff-nav-item"><a class="ff-nav-link" href="#">Config</a></li>
+          </ul>
+        </nav>
+        <p class="ff-text-muted ff-m-0">Resize below 768px to test the accessible off-canvas mobile drawer.</p>
+      </div>
+    </div>
+  </div>
+  <script src="../../dist/ff.min.js"></script>
 </body>
 </html>

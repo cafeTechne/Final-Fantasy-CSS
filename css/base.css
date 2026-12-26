@@ -1,0 +1,161 @@
+/* Final Fantasy CSS v2.0 — Scoped Base & Window Chrome */
+
+@layer ff.base {
+  /* Scope typography & box model strictly to FF containers — never hijack host app body/html */
+  .ff-root,
+  [data-ff-theme],
+  [class*="theme-ff"],
+  .ff-window {
+    box-sizing: border-box;
+    font-family: var(--ff-font-body);
+    font-size: var(--ff-font-size);
+    line-height: var(--ff-line-height);
+    letter-spacing: var(--ff-letter-spacing);
+    color: var(--ff-text);
+    text-shadow: var(--ff-text-shadow);
+  }
+
+  .ff-root *,
+  .ff-root *::before,
+  .ff-root *::after,
+  [data-ff-theme] *,
+  [data-ff-theme] *::before,
+  [data-ff-theme] *::after,
+  [class*="theme-ff"] *,
+  [class*="theme-ff"] *::before,
+  [class*="theme-ff"] *::after,
+  .ff-window *,
+  .ff-window *::before,
+  .ff-window *::after {
+    box-sizing: border-box;
+  }
+
+  /* Scoped Headings */
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--ff-font-display);
+    color: var(--ff-text-heading);
+    line-height: 1.25;
+    margin-top: 0;
+    margin-bottom: 0.6em;
+  }
+
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) h1 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) h2 { font-size: clamp(1.3rem, 2.4vw, 1.75rem); }
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) h3 { font-size: clamp(1.125rem, 1.8vw, 1.35rem); }
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) h4 { font-size: 1.05rem; }
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) h5 { font-size: 0.95rem; }
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) h6 { font-size: 0.85rem; }
+
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) a {
+    color: var(--ff-accent);
+  }
+
+  :is(.ff-root, [data-ff-theme], [class*="theme-ff"], .ff-window) :is(img, svg, video, canvas) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Accessible keyboard focus ring across all interactive FF elements */
+  :is(.ff-btn, .ff-nav-link, .ff-tab, .ff-accordion-header, .ff-dropdown-item, .ff-page-link, .ff-list-group-item, .ff-input, .ff-select, .ff-textarea, .ff-close-btn, .ff-chip-remove, .ff-range):focus-visible {
+    outline: 2px solid var(--ff-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Core RPG Window Chrome */
+  .ff-window {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    border-radius: var(--ff-radius-window);
+    background: var(--ff-window-frame-bg);
+    box-shadow: var(--ff-window-shadow);
+    padding: 0;
+    color: var(--ff-text);
+  }
+
+  .ff-window-content {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: var(--ff-window-bg);
+    border-radius: calc(var(--ff-radius-window) - 1px);
+    padding: var(--ff-window-padding);
+  }
+
+  .ff-window-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ff-space-2);
+    margin-bottom: var(--ff-space-4);
+    padding-bottom: var(--ff-space-2);
+    border-bottom: 1px solid var(--ff-border-subtle);
+  }
+
+  .ff-window-title {
+    margin: 0;
+    font-family: var(--ff-font-display);
+    color: var(--ff-text-heading);
+  }
+
+  /* Shared Cursor Gutter Support (Zero layout shift!) */
+  .ff-cursor-item {
+    position: relative;
+    padding-left: calc(var(--ff-cursor-size) + 14px);
+  }
+
+  .ff-cursor-item::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    width: var(--ff-cursor-size);
+    height: calc(var(--ff-cursor-size) * 0.8);
+    transform: translateY(-50%);
+    background-image: var(--ff-cursor-icon);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ff-transition-fast);
+  }
+
+  .ff-cursor-item:is(:hover, :focus-visible, .active, .ff-cursor-focused)::before {
+    opacity: 1;
+    animation: ff-cursor-bob 0.75s ease-in-out infinite alternate;
+  }
+
+  /* Authentic translucent memory/ghost cursor for open submenus */
+  .ff-cursor-item.ff-cursor-memory::before {
+    opacity: 0.45;
+    animation: none;
+  }
+
+  @keyframes ff-cursor-bob {
+    from { transform: translateY(-50%) translateX(0); }
+    to { transform: translateY(-50%) translateX(3px); }
+  }
+
+  @keyframes ff-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Global Reduced-Motion Support */
+  @media (prefers-reduced-motion: reduce) {
+    .ff-window,
+    .ff-window *,
+    .ff-window *::before,
+    .ff-window *::after,
+    [data-ff-theme] *,
+    [class*="theme-ff"] * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

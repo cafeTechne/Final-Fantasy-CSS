@@ -1,25 +1,42 @@
-/* --- Alerts --- */
-.ff-alert {
-    padding: 10px 15px;
-    margin-bottom: 15px;
-    border: 1px solid transparent;
-    background: rgba(255, 255, 255, 0.1);
+/* Final Fantasy CSS — Alerts */
+
+@layer ff.components {
+  .ff-alert {
+    padding: 0.75rem 1rem;
+    margin-bottom: var(--ff-space-3);
+    border: 1px solid var(--ff-border-color);
+    border-left: 4px solid var(--ff-accent);
+    border-radius: var(--ff-radius-sm);
+    background: var(--ff-surface);
+    color: var(--ff-text);
     display: flex;
     align-items: center;
     justify-content: space-between;
-}
+    gap: var(--ff-space-3);
+  }
 
-.ff-alert-info {
-    border-color: #00d0ff;
-    background: rgba(0, 208, 255, 0.1);
-}
+  .ff-alert-info {
+    border-color: var(--ff-info);
+    border-left-color: var(--ff-info);
+    background: var(--ff-info-bg);
+  }
 
-.ff-alert-warning {
-    border-color: #ffd700;
-    background: rgba(255, 215, 0, 0.1);
-}
+  .ff-alert-success {
+    border-color: var(--ff-success);
+    border-left-color: var(--ff-success);
+    background: var(--ff-success-bg);
+  }
 
-.ff-alert-danger {
-    border-color: #ff4444;
-    background: rgba(255, 68, 68, 0.1);
+  .ff-alert-warning {
+    border-color: var(--ff-warning);
+    border-left-color: var(--ff-warning);
+    background: var(--ff-warning-bg);
+  }
+
+  .ff-alert-danger,
+  .ff-alert-error {
+    border-color: var(--ff-danger);
+    border-left-color: var(--ff-danger);
+    background: var(--ff-danger-bg);
+  }
 }

@@ -1,0 +1,56 @@
+/* Final Fantasy CSS — Limit Break / Trance / Chain Stagger Gauge */
+
+@layer ff.components {
+  .ff-limit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .ff-limit-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--ff-font-mono);
+    font-size: var(--ff-font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ff-text-heading);
+  }
+
+  .ff-limit-gauge {
+    height: 12px;
+    background: var(--ff-gauge-track);
+    border: 1px solid var(--ff-gauge-border);
+    border-radius: var(--ff-radius-xs);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ff-limit-bar {
+    height: 100%;
+    width: var(--ff-limit, 0%);
+    background: var(--ff-limit-fill);
+    background-size: 200% 100%;
+    transition: width 300ms ease;
+  }
+
+  .ff-limit.is-ready .ff-limit-header {
+    color: var(--ff-accent);
+    font-weight: 700;
+  }
+
+  .ff-limit.is-ready .ff-limit-gauge {
+    border-color: var(--ff-accent);
+    box-shadow: 0 0 12px var(--ff-accent-soft);
+  }
+
+  .ff-limit.is-ready .ff-limit-bar {
+    animation: ff-limit-shimmer 1.6s linear infinite;
+  }
+
+  @keyframes ff-limit-shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+}

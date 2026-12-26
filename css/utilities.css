@@ -1,0 +1,108 @@
+/* Final Fantasy CSS v2.0 — Prefixed Layout & Utility Classes (Mobile-First)
+   All utilities are prefixed with `ff-` so they never collide with Bootstrap or Tailwind. */
+
+@layer ff.utilities {
+  /* Containers */
+  .ff-container {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: var(--ff-space-4);
+  }
+
+  .ff-container-sm { max-width: 640px; }
+  .ff-container-md { max-width: 840px; }
+  .ff-container-lg { max-width: 1120px; }
+  .ff-container-fluid { max-width: 100%; }
+
+  /* Modern CSS Grid */
+  .ff-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--ff-space-4);
+    width: 100%;
+  }
+
+  .ff-grid > * { min-width: 0; }
+
+  @media (min-width: 640px) {
+    .ff-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ff-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ff-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 960px) {
+    .ff-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ff-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  .ff-grid-auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: var(--ff-space-4);
+  }
+
+  /* Flexbox Helpers */
+  .ff-flex { display: flex; }
+  .ff-inline-flex { display: inline-flex; }
+  .ff-stack { display: flex; flex-direction: column; gap: var(--ff-space-3); }
+  .ff-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ff-space-3); }
+  .ff-between { display: flex; align-items: center; justify-content: space-between; gap: var(--ff-space-2); }
+  .ff-center { display: flex; align-items: center; justify-content: center; }
+  .ff-wrap { flex-wrap: wrap; }
+  .ff-justify-end { justify-content: flex-end; }
+  .ff-justify-center { justify-content: center; }
+  .ff-items-center { align-items: center; }
+  .ff-items-start { align-items: flex-start; }
+
+  /* Gap */
+  .ff-gap-1 { gap: var(--ff-space-1); }
+  .ff-gap-2 { gap: var(--ff-space-2); }
+  .ff-gap-3 { gap: var(--ff-space-3); }
+  .ff-gap-4 { gap: var(--ff-space-4); }
+  .ff-gap-5 { gap: var(--ff-space-5); }
+
+  /* Margin & Padding */
+  .ff-m-0 { margin: 0; }
+  .ff-mt-0 { margin-top: 0; }
+  .ff-mt-2 { margin-top: var(--ff-space-2); }
+  .ff-mt-3 { margin-top: var(--ff-space-3); }
+  .ff-mt-4 { margin-top: var(--ff-space-4); }
+  .ff-mt-5 { margin-top: var(--ff-space-5); }
+  .ff-mb-0 { margin-bottom: 0; }
+  .ff-mb-2 { margin-bottom: var(--ff-space-2); }
+  .ff-mb-3 { margin-bottom: var(--ff-space-3); }
+  .ff-mb-4 { margin-bottom: var(--ff-space-4); }
+  .ff-mb-5 { margin-bottom: var(--ff-space-5); }
+  .ff-p-0 { padding: 0; }
+  .ff-p-2 { padding: var(--ff-space-2); }
+  .ff-p-3 { padding: var(--ff-space-3); }
+  .ff-p-4 { padding: var(--ff-space-4); }
+
+  /* Sizing & Text */
+  .ff-w-full { width: 100%; }
+  .ff-text-left { text-align: left; }
+  .ff-text-center { text-align: center; }
+  .ff-text-right { text-align: right; }
+  .ff-text-muted { color: var(--ff-text-muted); }
+  .ff-text-accent { color: var(--ff-accent); }
+  .ff-text-danger { color: var(--ff-danger); }
+  .ff-text-warning { color: var(--ff-warning); }
+  .ff-text-success { color: var(--ff-success); }
+  .ff-text-mono { font-family: var(--ff-font-mono); font-variant-numeric: tabular-nums; }
+
+  /* Visibility & Screen Reader Only */
+  .ff-hidden { display: none !important; }
+
+  .ff-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

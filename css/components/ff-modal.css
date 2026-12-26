@@ -1,188 +1,98 @@
-/* --- Modals - Native <dialog> --- */
+/* Final Fantasy CSS — Modals (Native <dialog>, Fully Token-Themed) */
 
-dialog.ff-modal {
+@layer ff.components {
+  dialog.ff-modal {
     padding: 0;
     border: none;
     background: transparent;
-    /* Mobile: Fullscreen by default */
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    color: inherit;
-    position: fixed;
-    inset: 0;
-}
+    color: var(--ff-text);
+    width: min(94vw, 520px);
+    max-width: min(94vw, 520px);
+    max-height: 90vh;
+    margin: auto;
+    overflow: visible;
+  }
 
-/* Desktop: Sized modals */
-@media (min-width: 577px) {
-    dialog.ff-modal {
-        max-width: 500px;
-        width: 95%;
-        height: auto;
-        margin: auto;
-    }
-}
+  dialog.ff-modal::backdrop {
+    background: var(--ff-overlay-backdrop);
+    backdrop-filter: blur(2px);
+  }
 
-/* Backdrop styling */
-dialog.ff-modal::backdrop {
-    background: rgba(0, 0, 0, 0.8);
-    backdrop-filter: none;
-}
+  dialog.ff-modal[open] {
+    animation: ff-modal-in 200ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+  }
 
-/* Animation for open state */
-dialog.ff-modal[open] {
-    animation: modalFadeIn 0.3s ease-out forwards;
-}
+  dialog.ff-modal.closing {
+    animation: ff-modal-out 150ms ease-in forwards;
+  }
 
-dialog.ff-modal[open]::backdrop {
-    animation: backdropFadeIn 0.3s ease-out forwards;
-}
+  @keyframes ff-modal-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
 
-/* Closing animation class (applied via JS before close) */
-dialog.ff-modal.closing {
-    animation: modalFadeOut 0.2s ease-in forwards;
-}
+  @keyframes ff-modal-out {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(8px) scale(0.96); }
+  }
 
-dialog.ff-modal.closing::backdrop {
-    animation: backdropFadeOut 0.2s ease-in forwards;
-}
-
-@keyframes modalFadeIn {
-    from {
-        opacity: 0;
-        transform: scale(0.9);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-@keyframes backdropFadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes modalFadeOut {
-    from {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-    to {
-        opacity: 0;
-        transform: scale(0.9);
-    }
-}
-
-@keyframes backdropFadeOut {
-    from {
-        opacity: 1;
-    }
-
-    to {
-        opacity: 0;
-    }
-}
-
-/* Fullscreen variant for mobile */
-dialog.ff-modal-fullscreen-sm .ff-window-content {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-dialog.ff-modal-fullscreen-sm .ff-modal-body {
-    flex: 1;
+  .ff-modal-surface {
+    background: var(--ff-window-bg);
+    border-radius: var(--ff-radius-window);
+    box-shadow: var(--ff-window-shadow);
+    color: var(--ff-text);
+    padding: var(--ff-window-padding);
     overflow-y: auto;
-}
+    max-height: 88vh;
+  }
 
-/* Header & Close Button */
-.ff-modal-header {
+  .ff-modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    padding-bottom: 10px;
-}
+    gap: var(--ff-space-3);
+    margin-bottom: var(--ff-space-3);
+    padding-bottom: var(--ff-space-2);
+    border-bottom: 1px solid var(--ff-border-subtle);
+  }
 
-.ff-close-btn {
-    background: none;
-    border: none;
-    color: inherit;
-    font-size: 1.5rem;
+  .ff-modal-header :is(h1, h2, h3, h4) {
+    margin: 0;
+  }
+
+  .ff-modal-body {
+    margin-bottom: var(--ff-space-4);
+  }
+
+  .ff-modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--ff-space-2);
+    padding-top: var(--ff-space-3);
+    border-top: 1px solid var(--ff-border-subtle);
+  }
+
+  .ff-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--ff-radius-xs);
+    color: var(--ff-text);
+    font-size: 1.35rem;
     cursor: pointer;
     line-height: 1;
-    opacity: 0.7;
-    transition: opacity 0.2s;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 8px;
-}
+    opacity: 0.78;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0.25rem;
+    transition: opacity var(--ff-transition-fast), background var(--ff-transition-fast);
+  }
 
-.ff-close-btn:hover {
+  .ff-close-btn:hover {
     opacity: 1;
-}
-
-/* Modal surface tokens: themed via inheriting background/border/text */
-.ff-modal-surface {
-    background: var(--content-bg-gradient, rgba(0, 0, 0, 0.9));
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 6px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-
-.theme-ff1 .ff-modal-surface {
-    background: var(--content-bg-gradient, #0000bc);
-    border: 3px solid #fff;
-    box-shadow: none;
-    color: #fff;
-}
-
-.theme-ff4 .ff-modal-surface {
-    background: var(--content-bg-gradient, linear-gradient(to bottom, #000080 0%, #000040 100%));
-    border: 2px solid #a0a0a0;
-}
-
-.theme-ff6 .ff-modal-surface {
-    background: var(--content-bg-gradient, #21217c);
-    border: 1px solid #555;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-}
-
-.theme-ff7 .ff-modal-surface {
-    background: var(--content-bg-gradient, linear-gradient(to bottom, #002040, #001020));
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.theme-ff8 .ff-modal-surface {
-    background: var(--content-bg-gradient, linear-gradient(to bottom, #2a2a2a 0%, #1a1a1a 100%));
-    border: 1px solid #777;
-}
-
-.theme-ff9 .ff-modal-surface {
-    background: var(--content-bg-gradient, linear-gradient(to bottom, #505060, #303040));
-    border: 2px solid #6a6a7a;
-    color: #f7f2e8;
-}
-
-.theme-ff13 .ff-modal-surface {
-    background: var(--content-bg-gradient, rgba(255, 255, 255, 0.95));
-    border: 1px solid rgba(160, 192, 224, 0.4);
-    color: #1a1a1a;
-}
-
-.theme-ff15 .ff-modal-surface {
-    background: var(--content-bg-gradient, rgba(10, 10, 15, 0.9));
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
+    background: var(--ff-surface-hover);
+  }
 }

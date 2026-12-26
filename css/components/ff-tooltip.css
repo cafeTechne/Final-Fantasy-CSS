@@ -1,28 +1,32 @@
-/* --- Tooltips --- */
-.ff-tooltip {
+/* Final Fantasy CSS — Tooltips (Hover + Keyboard Focus-Within) */
+
+@layer ff.components {
+  .ff-tooltip {
     position: relative;
     display: inline-block;
-}
+  }
 
-.ff-tooltip-text {
+  .ff-tooltip-text {
     visibility: hidden;
-    position: absolute;
-    z-index: 1001;
-    bottom: 125%;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 5px 10px;
-    background: rgba(0, 0, 0, 0.95);
-    color: #fff;
-    text-align: center;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    white-space: nowrap;
-    font-size: 0.85em;
     opacity: 0;
-    transition: opacity 0.2s;
-}
+    position: absolute;
+    z-index: var(--ff-z-tooltip);
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    padding: 0.35rem 0.65rem;
+    background: var(--ff-surface-elevated);
+    color: var(--ff-text);
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-xs);
+    box-shadow: var(--ff-shadow-sm);
+    font-size: var(--ff-font-size-xs);
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity var(--ff-transition-fast), transform var(--ff-transition-fast), visibility var(--ff-transition-fast);
+  }
 
-.ff-tooltip-text::after {
+  .ff-tooltip-text::after {
     content: "";
     position: absolute;
     top: 100%;
@@ -30,10 +34,12 @@
     margin-left: -5px;
     border-width: 5px;
     border-style: solid;
-    border-color: rgba(0, 0, 0, 0.95) transparent transparent transparent;
-}
+    border-color: var(--ff-border-color) transparent transparent transparent;
+  }
 
-.ff-tooltip:hover .ff-tooltip-text {
+  .ff-tooltip:is(:hover, :focus-within) .ff-tooltip-text {
     visibility: visible;
     opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 }

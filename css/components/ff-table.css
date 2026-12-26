@@ -1,185 +1,112 @@
-/* --- Tables - True Mobile-First --- */
+/* Final Fantasy CSS — Responsive Tables (Mobile Card Stack -> Desktop Table) */
 
-/*
-   Mobile Default: Card View
-   We hide the thead and render rows as block-level cards.
-*/
-.ff-table {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  border-collapse: collapse;
-  margin-bottom: 15px;
-  display: block;
-  /* Table becomes block for cards */
-  border: 0;
-  box-sizing: border-box;
-  overflow-x: hidden;
-}
+@layer ff.components {
+  .ff-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: var(--ff-space-3);
+  }
 
-.ff-table thead {
-  display: none;
-  /* Hide headers on mobile */
-}
-
-.ff-table tbody {
-  display: block;
-  width: 100%;
-}
-
-.ff-table tr {
-  display: block;
-  margin-bottom: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.3);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  max-width: 100%;
-  overflow: hidden;
-  width: 100%;
-}
-
-.ff-table td {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 12px;
-  border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  text-align: right;
-  min-height: 44px;
-  /* Touch target size */
-  box-sizing: border-box;
-  max-width: 100%;
-  gap: 8px;
-  word-break: break-word;
-  white-space: normal;
-  flex-wrap: wrap;
-}
-
-.ff-table td:last-child {
-  border-bottom: none;
-}
-
-/*
-   Data Label Injection
-   Use data-label attribute on td to show column name on mobile
-*/
-.ff-table td::before {
-  content: attr(data-label);
-  font-weight: bold;
-  text-transform: uppercase;
-  font-size: 0.85em;
-  margin-right: 0.75rem;
-  text-align: left;
-  color: var(--highlight-color, #edd758);
-  flex-shrink: 0;
-  max-width: 45%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  align-self: center;
-}
-
-/* Striped variant for cards */
-.ff-table-striped tr:nth-child(even) {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-/*
-   Desktop View: Standard Table
-   Restores table layout on screens larger than 768px
-*/
-@media (min-width: 768px) {
   .ff-table {
-    display: table;
-    background: rgba(0, 0, 0, 0.2);
-    border: none;
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--ff-space-3);
+    display: block;
+    color: var(--ff-text);
   }
 
   .ff-table thead {
-    display: table-header-group;
+    display: none;
   }
 
   .ff-table tbody {
-    display: table-row-group;
+    display: block;
+    width: 100%;
   }
 
   .ff-table tr {
-    display: table-row;
-    margin-bottom: 0;
-    border: none;
-    background: transparent;
-    box-shadow: none;
+    display: block;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    background: var(--ff-surface);
+    overflow: hidden;
   }
 
-  .ff-table th,
   .ff-table td {
-    display: table-cell;
-    padding: 12px 16px;
-    text-align: left;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    min-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ff-space-2);
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--ff-border-subtle);
+    text-align: right;
+    min-height: 40px;
+  }
+
+  .ff-table td:last-child {
+    border-bottom: none;
   }
 
   .ff-table td::before {
-    display: none;
-    /* Hide data labels on desktop */
-  }
-
-  .ff-table th {
-    background: rgba(255, 255, 255, 0.1);
-    font-weight: bold;
-    font-size: 0.9em;
+    content: attr(data-label);
+    font-family: var(--ff-font-display);
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-size: var(--ff-font-size-xs);
+    text-align: left;
+    color: var(--ff-text-heading);
+    flex-shrink: 0;
   }
 
-  /* Hover effects */
-  .ff-table tbody tr:hover {
-    background: rgba(255, 255, 255, 0.05);
-  }
+  @media (min-width: 768px) {
+    .ff-table {
+      display: table;
+      background: var(--ff-surface);
+      border: 1px solid var(--ff-border-color);
+    }
 
-  .ff-table tbody tr:nth-child(even) {
-    background: rgba(0, 0, 0, 0.1);
-  }
+    .ff-table thead { display: table-header-group; }
+    .ff-table tbody { display: table-row-group; }
 
-  .ff-table-striped tbody tr:nth-child(odd) {
-    background: rgba(255, 255, 255, 0.02);
-  }
+    .ff-table tr {
+      display: table-row;
+      margin-bottom: 0;
+      border: none;
+      background: transparent;
+      border-radius: 0;
+    }
 
-  .ff-table-striped tbody tr:nth-child(even) {
-    background: transparent;
-  }
-}
+    .ff-table th,
+    .ff-table td {
+      display: table-cell;
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      border: 1px solid var(--ff-border-subtle);
+      min-height: auto;
+    }
 
-/* Wrapper for horizontal scroll if needed (mostly legacy support now) */
-.ff-table-wrapper {
-  width: 100%;
-  margin-bottom: 15px;
-}
+    .ff-table td::before {
+      display: none;
+    }
 
-/* Small text on very small screens */
-@media (max-width: 480px) {
+    .ff-table th {
+      background: var(--ff-surface-active);
+      color: var(--ff-text-heading);
+      font-family: var(--ff-font-display);
+      font-weight: 700;
+      font-size: var(--ff-font-size-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
 
-  .ff-table th,
-  .ff-table td {
-    padding: 10px 10px;
-    font-size: 0.9em;
-  }
+    .ff-table tbody tr:hover {
+      background: var(--ff-surface-hover);
+    }
 
-  .ff-table th {
-    font-size: 0.85em;
-  }
-
-  .ff-table tr {
-    margin-bottom: 0.75rem;
-  }
-
-  .ff-table {
-    overflow-x: hidden;
-  }
-
-  .ff-table td {
-    flex-wrap: nowrap;
+    .ff-table-striped tbody tr:nth-child(even) {
+      background: rgba(128, 128, 128, 0.06);
+    }
   }
 }

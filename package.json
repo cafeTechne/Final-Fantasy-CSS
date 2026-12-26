@@ -1,0 +1,74 @@
+{
+  "name": "final-fantasy-css",
+  "version": "2.0.0",
+  "description": "An authentic, accessible, zero-dependency Final Fantasy CSS component library covering FF I, IV, VI, VII, VIII, IX, XIII, and XV.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/ff.js",
+  "module": "./dist/ff.esm.js",
+  "types": "./dist/ff.d.ts",
+  "style": "./dist/final-fantasy.min.css",
+  "exports": {
+    ".": {
+      "types": "./dist/ff.d.ts",
+      "import": "./dist/ff.esm.js",
+      "require": "./dist/ff.js",
+      "style": "./dist/final-fantasy.min.css"
+    },
+    "./css": "./dist/final-fantasy.min.css",
+    "./css/full": "./dist/final-fantasy.css",
+    "./css/core": "./dist/core.min.css",
+    "./css/reset": "./dist/reset.min.css",
+    "./css/fonts": "./dist/fonts.css",
+    "./themes/ff1": "./dist/themes/ff1.min.css",
+    "./themes/ff4": "./dist/themes/ff4.min.css",
+    "./themes/ff6": "./dist/themes/ff6.min.css",
+    "./themes/ff7": "./dist/themes/ff7.min.css",
+    "./themes/ff8": "./dist/themes/ff8.min.css",
+    "./themes/ff9": "./dist/themes/ff9.min.css",
+    "./themes/ff13": "./dist/themes/ff13.min.css",
+    "./themes/ff15": "./dist/themes/ff15.min.css",
+    "./sfx": {
+      "import": "./dist/ff-sfx.esm.js",
+      "require": "./dist/ff-sfx.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "css/",
+    "js/",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run build && npm run lint && npm test",
+    "dev": "python3 -m http.server 8000"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cafeTechne/Final-Fantasy-CSS.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cafeTechne/Final-Fantasy-CSS/issues"
+  },
+  "homepage": "https://cafetechne.github.io/Final-Fantasy-CSS/",
+  "keywords": [
+    "css",
+    "css-framework",
+    "final-fantasy",
+    "rpg",
+    "retro-ui",
+    "jrpg",
+    "design-system",
+    "components",
+    "accessible",
+    "themes"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

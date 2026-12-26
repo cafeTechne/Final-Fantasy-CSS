@@ -1,0 +1,14 @@
+/*! Final Fantasy CSS v2.0.0 | MIT License | https://github.com/cafeTechne/Final-Fantasy-CSS */
+
+/* Final Fantasy CSS v2.0 — Optional Typography Pack (100% SIL Open Font License)
+   Load this file or pick only the fonts for the theme(s) you use:
+   - FF1:          Press Start 2P / Silkscreen
+   - FF4 & FF6:    Silkscreen / VT323
+   - FF7:          Barlow Condensed (tall condensed PS1 UI style)
+   - FF8:          Share Tech Mono / Rajdhani
+   - FF9:          Cinzel (headings) + Crimson Pro (legible body)
+   - FF13:         Exo 2 + Inter
+   - FF15:         Rajdhani + Inter
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cinzel:wght@600;700&family=Crimson+Pro:wght@400;600&family=Exo+2:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&family=VT323&display=swap");

@@ -1,97 +1,153 @@
-/* Buttons - Mobile First */
-.ff-btn {
-    /* Mobile: Large, touch-friendly, full-width */
-    display: block;
+/* Final Fantasy CSS — Buttons (Mobile-First, Token-Driven) */
+
+@layer ff.components {
+  .ff-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    min-height: var(--touch-target-min);
-    padding: 14px 20px;
-    box-sizing: border-box;
-
-    background: transparent;
-    border: none;
-    color: var(--text-color);
-    font-family: inherit;
-    font-size: 1rem;
+    min-height: var(--ff-touch-min);
+    padding: 0.65rem 1.15rem;
+    background: var(--ff-surface);
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    color: var(--ff-text);
+    font-family: var(--ff-font-display);
+    font-size: var(--ff-font-size-md);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    text-align: center;
+    text-shadow: var(--ff-text-shadow);
     cursor: pointer;
     position: relative;
-    transition: transform 0.1s, opacity 0.2s;
-    text-align: center;
-    white-space: normal;
-
-    /* Prevent text selection on touch */
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
+    transition: background var(--ff-transition-fast), border-color var(--ff-transition-fast), color var(--ff-transition-fast), transform var(--ff-transition-fast), box-shadow var(--ff-transition-fast);
     user-select: none;
-
-    /* Touch action */
     touch-action: manipulation;
-}
+  }
 
-/* Tablet and up: inline buttons */
-@media (min-width: 576px) {
+  @media (min-width: 576px) {
     .ff-btn {
-        display: inline-block;
-        width: auto;
-        max-width: 100%;
-        min-width: 0;
-        padding: 12px 18px;
+      width: auto;
+      padding: 0.55rem 1.1rem;
     }
-}
+  }
 
-/* Desktop: compact buttons */
-@media (min-width: 992px) {
+  @media (min-width: 992px) {
     .ff-btn {
-        padding: 8px 16px;
-        min-height: auto;
+      min-height: 38px;
+      padding: 0.45rem 1rem;
     }
-}
+  }
 
-/* Disable hover effects on touch devices */
-@media (hover: hover) and (pointer: fine) {
-    .ff-btn:hover {
-        transform: scale(1.05);
-        color: var(--highlight-color, #edd758);
+  @media (hover: hover) and (pointer: fine) {
+    .ff-btn:not(:disabled):not(.disabled):hover {
+      background: var(--ff-surface-hover);
+      border-color: var(--ff-accent);
+      color: var(--ff-accent);
     }
-}
+  }
 
-.ff-btn:active {
-    transform: scale(0.95);
-}
+  .ff-btn:not(:disabled):not(.disabled):active {
+    transform: translateY(1px);
+  }
 
-.ff-btn:disabled,
-.ff-btn.disabled {
-    opacity: 0.5;
+  /* Semantic Variants */
+  .ff-btn-primary {
+    background: var(--ff-accent);
+    border-color: var(--ff-accent);
+    color: var(--ff-accent-contrast);
+    text-shadow: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ff-btn-primary:not(:disabled):not(.disabled):hover {
+      filter: brightness(1.1);
+      background: var(--ff-accent);
+      color: var(--ff-accent-contrast);
+      border-color: var(--ff-accent);
+    }
+  }
+
+  .ff-btn-secondary {
+    background: var(--ff-surface-elevated);
+    border-color: var(--ff-border-color);
+    color: var(--ff-text);
+  }
+
+  .ff-btn-danger {
+    background: var(--ff-danger-bg);
+    border-color: var(--ff-danger);
+    color: var(--ff-danger);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ff-btn-danger:not(:disabled):not(.disabled):hover {
+      background: var(--ff-danger);
+      border-color: var(--ff-danger);
+      color: #ffffff;
+      text-shadow: none;
+    }
+  }
+
+  .ff-btn-ghost {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  /* Sizes */
+  .ff-btn-sm {
+    min-height: 32px;
+    padding: 0.3rem 0.7rem;
+    font-size: var(--ff-font-size-sm);
+  }
+
+  .ff-btn-lg {
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    font-size: var(--ff-font-size-lg);
+  }
+
+  .ff-btn-block {
+    display: flex;
+    width: 100%;
+  }
+
+  /* States */
+  .ff-btn:disabled,
+  .ff-btn.disabled {
+    opacity: 0.45;
     cursor: not-allowed;
     pointer-events: none;
     transform: none;
-}
+  }
 
-.ff-btn.loading {
-    position: relative;
-    color: transparent;
+  .ff-btn.loading {
+    color: transparent !important;
+    text-shadow: none !important;
     pointer-events: none;
-}
+  }
 
-.ff-btn.loading::after {
+  .ff-btn.loading::after {
     content: "";
     position: absolute;
-    width: 16px;
-    height: 16px;
+    width: 1rem;
+    height: 1rem;
     top: 50%;
     left: 50%;
-    margin-left: -8px;
-    margin-top: -8px;
-    border: 2px solid var(--text-color);
-    border-radius: 50%;
+    margin-left: -0.5rem;
+    margin-top: -0.5rem;
+    border: 2px solid var(--ff-text);
     border-top-color: transparent;
-    animation: ff-spin 0.6s linear infinite;
-}
+    border-radius: 50%;
+    animation: ff-spin 0.65s linear infinite;
+  }
 
-@keyframes ff-spin {
-    to {
-        transform: rotate(360deg);
-    }
+  .ff-btn-primary.loading::after {
+    border-color: var(--ff-accent-contrast);
+    border-top-color: transparent;
+  }
 }

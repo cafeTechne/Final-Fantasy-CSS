@@ -1,0 +1,101 @@
+/* Final Fantasy VII Theme — Authentic PS1 Gouraud 4-Corner Gradient & Metallic Bevel
+   Signature feature: customize all 4 window corners independently via
+   --ff7-tl, --ff7-tr, --ff7-bl, --ff7-br (matching FF7's Config Window Color menu!). */
+
+@layer ff.themes {
+  .theme-ff7,
+  [data-ff-theme="ff7"] {
+    /* 4-Corner PS1 Window Color Tokens (Customizable!) */
+    --ff7-tl: #0058b8;
+    --ff7-tr: #002882;
+    --ff7-bl: #001860;
+    --ff7-br: #000628;
+
+    --ff-font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+    --ff-font-body: "Barlow Condensed", "Inter", system-ui, sans-serif;
+    --ff-font-mono: "Share Tech Mono", ui-monospace, monospace;
+    --ff-font-size: 17px;
+    --ff-line-height: 1.45;
+    --ff-letter-spacing: 0.03em;
+
+    --ff-canvas-bg: #040814;
+    /* True 4-corner blended gradient simulation */
+    --ff-window-bg:
+      radial-gradient(circle at 0% 0%, var(--ff7-tl) 0%, transparent 72%),
+      radial-gradient(circle at 100% 0%, var(--ff7-tr) 0%, transparent 72%),
+      radial-gradient(circle at 0% 100%, var(--ff7-bl) 0%, transparent 72%),
+      radial-gradient(circle at 100% 100%, var(--ff7-br) 0%, transparent 72%),
+      linear-gradient(135deg, var(--ff7-tl) 0%, var(--ff7-br) 100%);
+    --ff-window-frame-bg: #c8ccd4;
+    --ff-surface: rgba(0, 8, 36, 0.36);
+    --ff-surface-elevated: #002068;
+    --ff-surface-hover: linear-gradient(90deg, rgba(112, 184, 255, 0.24), rgba(112, 184, 255, 0.06));
+    --ff-surface-active: linear-gradient(90deg, rgba(112, 184, 255, 0.34), rgba(112, 184, 255, 0.1));
+
+    --ff-border-color: #d8dce4;
+    --ff-border-subtle: rgba(216, 224, 240, 0.28);
+    --ff-border-outer: #0d1018;
+    --ff-border-inner: #eef2f8;
+    --ff-radius-xs: 2px;
+    --ff-radius-sm: 3px;
+    --ff-radius-md: 4px;
+    --ff-radius-window: 4px;
+
+    /* Iconic PS1 metallic double-bevel frame */
+    --ff-window-shadow:
+      inset 0 1px 0 #ffffff,
+      inset 0 -1px 0 #666c7a,
+      0 0 0 1px #10121a,
+      0 0 0 3px #dce0e8,
+      0 0 0 4px #686e7c,
+      0 0 0 5px #0a0c12,
+      3px 5px 14px rgba(0, 0, 0, 0.65);
+
+    --ff-text: #ffffff;
+    --ff-text-muted: #c6d4ec;
+    --ff-text-heading: #70d4ff;
+    --ff-text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.92);
+    --ff-accent: #70d4ff;
+    --ff-accent-contrast: #001438;
+    --ff-accent-soft: rgba(112, 212, 255, 0.22);
+    --ff-focus-ring: #ffe866;
+
+    /* Authentic FF7 Gauge Colors: Blue HP, Teal/Emerald MP, Rainbow Limit */
+    --ff-hp-fill: linear-gradient(90deg, #1c64e8 0%, #68c8ff 100%);
+    --ff-hp-critical-fill: linear-gradient(90deg, #e07810 0%, #ffe650 100%);
+    --ff-mp-fill: linear-gradient(90deg, #00a870 0%, #58f8b8 100%);
+    --ff-atb-fill: linear-gradient(90deg, #c89624 0%, #ffe878 100%);
+    --ff-limit-fill: linear-gradient(90deg, #ff5498 0%, #ffd84a 35%, #58f8b8 70%, #68c8ff 100%);
+
+    --ff-input-bg: rgba(0, 6, 28, 0.56);
+    --ff-input-border: rgba(216, 224, 240, 0.45);
+    --ff-slider-track: linear-gradient(180deg, #424652, #5e6472);
+    --ff-slider-thumb: linear-gradient(180deg, #ffffff, #c8ccd6);
+    --ff-slider-thumb-border: #3a3e48;
+
+    --ff-cursor-icon: var(--ff-cursor-glove);
+    --ff-cursor-size: 22px;
+  }
+
+  :is(.theme-ff7, [data-ff-theme="ff7"]) .ff-window {
+    margin: 5px 0;
+  }
+
+  :is(.theme-ff7, [data-ff-theme="ff7"]) .ff-card {
+    border: 1px solid rgba(220, 226, 240, 0.45);
+    box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.45), 1px 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  :is(.theme-ff7, [data-ff-theme="ff7"]) :is(h1, h2, h3, h4, .ff-card-header, .ff-form-label) {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Authentic red warning alert box in FF7 */
+  :is(.theme-ff7, [data-ff-theme="ff7"]) .ff-alert-danger,
+  :is(.theme-ff7, [data-ff-theme="ff7"]) .ff-alert-error {
+    background: linear-gradient(180deg, #880810 0%, #440408 100%);
+    border-color: #ff4848;
+    color: #ffffff;
+  }
+}

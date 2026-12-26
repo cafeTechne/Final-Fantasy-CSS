@@ -1,5 +1,7 @@
 node_modules/
-.gitignore
-dist/
-!dist/final-fantasy.css
+coverage/
 .DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

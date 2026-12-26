@@ -1,52 +1,59 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Final Fantasy CSS — Simple Example</title>
-    <!-- Use the CSS directly from the repo (no build required) -->
-    <link rel="stylesheet" href="../css/final-fantasy.css">
-    <style>body { background:#111; color:#fff; font-family: sans-serif; padding:20px; }</n+    </style>
-  </head>
-  <body class="theme-ff7">
-    <h1>Final Fantasy CSS — Demo</h1>
 
-    <p>
-      Theme: <button class="ff-btn" data-action="set-theme" data-theme="theme-ff7">FF7</button>
-      <button class="ff-btn" data-action="set-theme" data-theme="theme-ff6">FF6</button>
-    </p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Fantasy CSS — Minimal Example</title>
+  <link rel="stylesheet" href="../dist/fonts.css">
+  <link rel="stylesheet" href="../dist/reset.min.css">
+  <link rel="stylesheet" href="../dist/core.min.css">
+  <link rel="stylesheet" href="../dist/themes/ff7.min.css">
+</head>
 
+<body data-ff-theme="ff7" style="padding: 2rem;">
+  <div class="ff-container ff-container-sm">
     <div class="ff-window">
       <div class="ff-window-content">
-        <h2>Cloud <span class="ff-badge">LV 99</span></h2>
-        <p>Basic components below.</p>
-
-        <div>
-          <button class="ff-btn" data-action="show-modal" data-modal="save-modal">Save Game</button>
-          <button class="ff-btn" data-action="load-game">Load Game</button>
+        <div class="ff-window-header">
+          <h2 class="ff-window-title">Cloud Strife</h2>
+          <span class="ff-badge ff-badge-accent">LV 99</span>
         </div>
 
-      </div>
-    </div>
+        <div class="ff-dialogue ff-mb-4">
+          <div class="ff-dialogue-portrait">CL</div>
+          <div class="ff-dialogue-body">
+            <div class="ff-dialogue-speaker">Cloud</div>
+            <p class="ff-dialogue-text">
+              This minimal example loads only <code>core.min.css</code> and <code>themes/ff7.min.css</code>.
+            </p>
+          </div>
+          <span class="ff-dialogue-next" aria-hidden="true">&#9660;</span>
+        </div>
 
-    <!-- Modal markup -->
-    <div id="save-modal" class="ff-modal-backdrop">
-      <div class="ff-window ff-modal" role="dialog" aria-modal="true">
-        <div class="ff-window-content">
-          <div class="ff-modal-header">
-            <h3>Save Game?</h3>
-            <button class="ff-close-btn" data-action="hide-modal" data-modal="save-modal">&times;</button>
-          </div>
-          <p>Overwrite Save Slot 1?</p>
-          <div style="text-align:right; margin-top:10px;">
-            <button class="ff-btn" data-action="hide-modal" data-modal="save-modal">Cancel</button>
-            <button class="ff-btn" data-action="hide-modal" data-modal="save-modal">Confirm</button>
-          </div>
+        <div class="ff-row ff-justify-end">
+          <button type="button" class="ff-btn" data-action="show-toast" data-title="Notice" data-message="Potion used! +500 HP" data-variant="success">Use Potion</button>
+          <button type="button" class="ff-btn ff-btn-primary" data-action="show-modal" data-modal="example-modal">Save Game</button>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Include the interactive JS (optional) -->
-    <script src="../js/ff.js"></script>
-  </body>
+  <dialog id="example-modal" class="ff-modal" aria-labelledby="example-modal-title">
+    <div class="ff-modal-surface">
+      <div class="ff-modal-header">
+        <h3 id="example-modal-title">Save Progress</h3>
+        <button type="button" class="ff-close-btn" data-action="hide-modal" data-modal="example-modal" aria-label="Close">&times;</button>
+      </div>
+      <div class="ff-modal-body">Save to Memory Card Slot 1?</div>
+      <div class="ff-modal-footer">
+        <button type="button" class="ff-btn" data-action="hide-modal" data-modal="example-modal">Cancel</button>
+        <button type="button" class="ff-btn ff-btn-primary" data-action="hide-modal" data-modal="example-modal">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../dist/ff.min.js"></script>
+</body>
+
 </html>

@@ -1,67 +1,64 @@
-/* --- Avatar --- */
-.ff-avatar {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  vertical-align: middle;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  color: inherit;
-  font-weight: bold;
-  font-size: 1.2em;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  min-width: 40px;
-  min-height: 40px;
-}
+/* Final Fantasy CSS — Avatars & Character Portraits */
 
-.ff-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+@layer ff.components {
+  .ff-avatar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+    background: var(--ff-surface-active);
+    color: var(--ff-text-heading);
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    overflow: hidden;
+    border: 2px solid var(--ff-border-color);
+  }
 
-/* Sizes */
-.ff-avatar.sm {
-  width: 24px;
-  height: 24px;
-  font-size: 0.8em;
-}
+  .ff-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
 
-.ff-avatar.lg {
-  width: 64px;
-  height: 64px;
-  font-size: 1.5em;
-  min-width: 64px;
-  min-height: 64px;
-}
+  .ff-avatar.sm {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    font-size: 0.78rem;
+  }
 
-.ff-avatar.square {
-  border-radius: 4px;
-}
+  .ff-avatar.lg {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
+    font-size: 1.5rem;
+  }
 
-/* Status Indicator */
-.ff-avatar-status {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 2px solid rgba(0, 0, 0, 0.5);
-}
+  .ff-avatar.square {
+    border-radius: var(--ff-radius-xs);
+  }
 
-.ff-avatar-status.online {
-  background-color: #2ecc71;
-}
+  .ff-avatar-status {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid var(--ff-window-frame-bg);
+  }
 
-.ff-avatar-status.offline {
-  background-color: #95a5a6;
-}
-
-.ff-avatar-status.busy {
-  background-color: #e74c3c;
+  .ff-avatar-status.online { background-color: var(--ff-success); }
+  .ff-avatar-status.offline { background-color: var(--ff-text-muted); }
+  .ff-avatar-status.busy { background-color: var(--ff-danger); }
 }

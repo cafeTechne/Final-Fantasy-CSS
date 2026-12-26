@@ -1,14 +1,36 @@
-/* --- Breadcrumbs --- */
-.ff-breadcrumb {
+/* Final Fantasy CSS — Breadcrumbs */
+
+@layer ff.components {
+  .ff-breadcrumb {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     list-style: none;
     padding: 0;
-    margin: 0 0 15px 0;
-    font-size: 0.9em;
-}
+    margin: 0 0 var(--ff-space-3) 0;
+    font-size: var(--ff-font-size-sm);
+    color: var(--ff-text-muted);
+  }
 
-.ff-breadcrumb-item+.ff-breadcrumb-item::before {
-    content: ">";
-    padding: 0 8px;
-    opacity: 0.5;
+  .ff-breadcrumb-item a {
+    color: var(--ff-text-muted);
+    text-decoration: none;
+    transition: color var(--ff-transition-fast);
+  }
+
+  .ff-breadcrumb-item a:hover {
+    color: var(--ff-accent);
+  }
+
+  .ff-breadcrumb-item.active,
+  .ff-breadcrumb-item[aria-current="page"] {
+    color: var(--ff-text);
+    font-weight: 600;
+  }
+
+  .ff-breadcrumb-item + .ff-breadcrumb-item::before {
+    content: "›";
+    padding: 0 0.5rem;
+    opacity: 0.55;
+  }
 }

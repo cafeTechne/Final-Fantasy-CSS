@@ -1,70 +1,117 @@
-/* --- Materia Slots (FF7) --- */
-.ff-materia-container {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
-}
+/* Final Fantasy CSS — FF7 Materia Slots (Linked Pairs + Mastery Stars) */
 
-.ff-materia-slots {
+@layer ff.components {
+  .ff-materia-container {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    background: #222;
-    padding: 5px;
-    border-radius: 20px;
-    box-shadow: inset 0 0 5px #000;
-    gap: 5px;
-}
+    gap: 0.75rem;
+  }
 
-.ff-materia-slots.linked {
-    gap: 15px;
-    /* Space for link */
+  .ff-materia-slots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 999px;
+    background: #1a1d26;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
     position: relative;
-}
+  }
 
-.ff-materia-slots.linked::after {
+  .ff-materia-slots.linked {
+    gap: 1.05rem;
+  }
+
+  .ff-materia-slots.linked::after {
     content: "";
     position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 20px;
-    height: 4px;
-    background: #555;
+    width: 1.15rem;
+    height: 5px;
+    background: linear-gradient(180deg, #b8c0ce 0%, #5c6472 55%, #30343c 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.75);
     z-index: 0;
-}
+  }
 
-.ff-materia-slot {
+  .ff-materia-slot {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #111;
-    box-shadow: inset 0 0 3px #000;
-    border: 1px solid #444;
+    background: radial-gradient(circle at 40% 40%, #242834 0%, #090b10 100%);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     position: relative;
     z-index: 1;
-}
+    transition: transform var(--ff-transition-fast), box-shadow var(--ff-transition-fast);
+  }
 
-.ff-materia-slot.filled-green {
-    background: radial-gradient(circle at 30% 30%, #8f8, #060);
-    box-shadow: 0 0 5px #0f0;
-}
+  .ff-materia-slot:hover {
+    transform: scale(1.12);
+  }
 
-.ff-materia-slot.filled-blue {
-    background: radial-gradient(circle at 30% 30%, #88f, #006);
-    box-shadow: 0 0 5px #00f;
-}
+  /* Authentic 5 FF7 Materia Orbs: Magic (Green), Support (Blue), Command (Yellow), Independent (Purple), Summon (Red) */
+  .ff-materia-slot.filled-green,
+  .ff-materia-slot.ff-materia-magic {
+    background: radial-gradient(circle at 32% 28%, #c6ffce 0%, #28cc50 48%, #044a18 100%);
+    border-color: #7eff9a;
+    box-shadow: 0 0 8px rgba(48, 224, 96, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
 
-.ff-materia-slot.filled-red {
-    background: radial-gradient(circle at 30% 30%, #f88, #600);
-    box-shadow: 0 0 5px #f00;
-}
+  .ff-materia-slot.filled-blue,
+  .ff-materia-slot.ff-materia-support {
+    background: radial-gradient(circle at 32% 28%, #cce8ff 0%, #2b82ff 48%, #072268 100%);
+    border-color: #82c4ff;
+    box-shadow: 0 0 8px rgba(64, 152, 255, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
 
-.ff-materia-slot.filled-yellow {
-    background: radial-gradient(circle at 30% 30%, #ff8, #660);
-    box-shadow: 0 0 5px #ff0;
-}
+  .ff-materia-slot.filled-yellow,
+  .ff-materia-slot.ff-materia-command {
+    background: radial-gradient(circle at 32% 28%, #fff8c2 0%, #f0c218 48%, #6e4e04 100%);
+    border-color: #ffe878;
+    box-shadow: 0 0 8px rgba(245, 206, 48, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
 
-.ff-materia-slot.filled-purple {
-    background: radial-gradient(circle at 30% 30%, #f8f, #606);
-    box-shadow: 0 0 5px #f0f;
+  .ff-materia-slot.filled-purple,
+  .ff-materia-slot.ff-materia-independent {
+    background: radial-gradient(circle at 32% 28%, #f4c8ff 0%, #a842e8 48%, #3c0a68 100%);
+    border-color: #df9eff;
+    box-shadow: 0 0 8px rgba(186, 86, 245, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .ff-materia-slot.filled-red,
+  .ff-materia-slot.ff-materia-summon {
+    background: radial-gradient(circle at 32% 28%, #ffc8c8 0%, #e83232 48%, #5e0808 100%);
+    border-color: #ff8a8a;
+    box-shadow: 0 0 8px rgba(242, 62, 62, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Mastery Star Pips */
+  .ff-materia-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ff-space-3);
+    padding: 0.45rem 0.65rem;
+    background: var(--ff-surface);
+    border: 1px solid var(--ff-border-subtle);
+    border-radius: var(--ff-radius-xs);
+    font-size: var(--ff-font-size-sm);
+  }
+
+  .ff-materia-stars {
+    display: inline-flex;
+    gap: 2px;
+    color: #ffd84a;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+  }
+
+  .ff-materia-stars .is-empty {
+    opacity: 0.28;
+  }
 }

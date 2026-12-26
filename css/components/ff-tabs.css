@@ -1,93 +1,63 @@
-/* --- Tabs (tablist + tabs + panels) --- */
-.ff-tabs {
-  width: 100%;
-}
+/* Final Fantasy CSS — Tabs (Scrollable Mobile-First Tablist) */
 
-/* 
-   Mobile First Tab List 
-   Horizontal scrolling container
-*/
-.ff-tablist {
-  display: flex;
-  flex-wrap: nowrap;
-  /* Prevent wrapping */
-  overflow-x: auto;
-  /* Enable horizontal scroll */
-  -webkit-overflow-scrolling: touch;
-  /* Smooth scroll on iOS */
-  gap: 8px;
-  list-style: none;
-  padding: 0 4px 8px 4px;
-  /* Padding for scrollbar space/touch */
-  margin: 0 0 12px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-
-  /* Hide scrollbar for cleaner look (optional, but good for "app" feel) */
-  scrollbar-width: none;
-  /* Firefox */
-}
-
-.ff-tablist::-webkit-scrollbar {
-  display: none;
-  /* Chrome/Safari */
-}
-
-.ff-tab {
-  flex: 0 0 auto;
-  /* Don't shrink */
-  padding: 10px 16px;
-  /* Larger touch target */
-  cursor: pointer;
-  border: 1px solid transparent;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  white-space: nowrap;
-  font-size: 1rem;
-  color: inherit;
-  transition: background 0.2s, border-color 0.2s;
-}
-
-.ff-tab[aria-selected="true"],
-.ff-tab.active {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.06);
-  border-bottom-color: var(--highlight-color, #fff);
-  font-weight: bold;
-}
-
-.ff-tabpanel {
-  display: none;
-  padding: 12px 0;
-  animation: fadeIn 0.3s ease;
-}
-
-.ff-tabpanel[hidden="false"],
-.ff-tabpanel.active {
-  display: block;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
+@layer ff.components {
+  .ff-tabs {
+    width: 100%;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .ff-tablist {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.35rem;
+    list-style: none;
+    padding: 0 0 0.25rem 0;
+    margin: 0 0 var(--ff-space-3) 0;
+    border-bottom: 1px solid var(--ff-border-subtle);
+    scrollbar-width: none;
   }
-}
 
-/* keyboard focus ring */
-.ff-tab:focus {
-  outline: 2px dashed rgba(255, 255, 255, 0.15);
-  outline-offset: -2px;
-}
+  .ff-tablist::-webkit-scrollbar {
+    display: none;
+  }
 
-/* Desktop enhancements */
-@media (min-width: 768px) {
   .ff-tab {
-    padding: 8px 16px;
-    /* Slightly more compact on desktop */
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-bottom: 2px solid transparent;
+    border-radius: var(--ff-radius-xs) var(--ff-radius-xs) 0 0;
+    background: transparent;
+    white-space: nowrap;
+    font-family: var(--ff-font-display);
+    font-size: var(--ff-font-size-md);
+    font-weight: 600;
+    color: var(--ff-text-muted);
+    transition: background var(--ff-transition-fast), color var(--ff-transition-fast), border-color var(--ff-transition-fast);
+  }
+
+  .ff-tab:hover {
+    color: var(--ff-text);
+    background: var(--ff-surface-hover);
+  }
+
+  .ff-tab[aria-selected="true"],
+  .ff-tab.active {
+    background: var(--ff-accent-soft);
+    border-bottom-color: var(--ff-accent);
+    color: var(--ff-accent);
+  }
+
+  .ff-tabpanel {
+    display: none;
+    padding: var(--ff-space-2) 0;
+  }
+
+  .ff-tabpanel[hidden="false"],
+  .ff-tabpanel.active {
+    display: block;
+    animation: ff-fade-in 180ms ease;
   }
 }

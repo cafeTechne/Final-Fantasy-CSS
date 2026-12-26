@@ -1,0 +1,164 @@
+/* Final Fantasy CSS v2.0 — Showcase & Interactive Docs Shell */
+
+body.demo-page {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--ff-canvas-bg, #0c0e18);
+  color: var(--ff-text, #f2f5ff);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.demo-shell {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 4rem;
+}
+
+.demo-hero {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.demo-hero-title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.demo-hero-sub {
+  margin: 0 auto 1rem;
+  max-width: 660px;
+  color: var(--ff-text-muted);
+  font-size: 0.95rem;
+}
+
+.demo-toolbar {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 900;
+  margin-bottom: 1.75rem;
+}
+
+.demo-theme-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.demo-theme-bar .ff-btn {
+  width: auto;
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.demo-theme-bar .ff-btn.is-active-theme {
+  background: var(--ff-accent);
+  border-color: var(--ff-accent);
+  color: var(--ff-accent-contrast);
+  text-shadow: none;
+}
+
+.demo-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ff-border-subtle);
+  font-size: 0.85rem;
+}
+
+.demo-subbar .ff-btn-sm {
+  width: auto;
+}
+
+.demo-color-pickers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.demo-color-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--ff-font-mono);
+  font-size: 0.75rem;
+}
+
+.demo-color-chip input[type="color"] {
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--ff-border-color);
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.demo-section {
+  margin-bottom: 1.75rem;
+}
+
+.demo-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--ff-font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ff-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.demo-code {
+  margin-top: 1rem;
+  border: 1px solid var(--ff-border-subtle);
+  border-radius: var(--ff-radius-sm);
+  background: rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+[data-ff-theme="ff13"] .demo-code {
+  background: rgba(20, 36, 64, 0.06);
+}
+
+.demo-code summary {
+  cursor: pointer;
+  padding: 0.55rem 0.85rem;
+  font-family: var(--ff-font-mono);
+  font-size: 0.8rem;
+  color: var(--ff-text-heading);
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.demo-code pre {
+  margin: 0;
+  padding: 0.85rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--ff-border-subtle);
+  font-family: var(--ff-font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-shadow: none;
+}
+
+.demo-copy-btn {
+  margin-left: auto;
+}
+
+.demo-footer {
+  text-align: center;
+  color: var(--ff-text-muted);
+  font-size: 0.85rem;
+  padding-top: 1rem;
+}

@@ -1,57 +1,45 @@
-/* --- Input Groups --- */
-.ff-input-group {
-  /* Mobile: Stack vertically by default */
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  margin-bottom: 10px;
-}
+/* Final Fantasy CSS — Input Groups */
 
-.ff-input-group-text {
-  padding: 10px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: inherit;
-  white-space: nowrap;
-  text-align: center;
-}
-
-.ff-input-group input,
-.ff-input-group select,
-.ff-input-group textarea {
-  flex: 1;
-  min-width: 0;
-}
-
-/* Desktop: Horizontal layout */
-@media (min-width: 577px) {
+@layer ff.components {
   .ff-input-group {
-    flex-direction: row;
-  }
-
-  .ff-input-group.ff-responsive {
+    display: flex;
     flex-direction: column;
+    width: 100%;
+    margin-bottom: var(--ff-space-3);
   }
-}
 
-/* Input prepend/append */
-.ff-input-group-prepend,
-.ff-input-group-append {
-  display: flex;
-}
+  .ff-input-group-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.75rem;
+    background: var(--ff-surface-active);
+    border: 1px solid var(--ff-input-border);
+    color: var(--ff-text-heading);
+    font-family: var(--ff-font-display);
+    font-weight: 600;
+    white-space: nowrap;
+  }
 
-.ff-input-group-prepend+input,
-.ff-input-group-prepend+select {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
+  .ff-input-group :is(.ff-input, .ff-select, .ff-textarea) {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
 
-.ff-input-group-append {
-  margin-left: -1px;
-}
+  @media (min-width: 576px) {
+    .ff-input-group {
+      flex-direction: row;
+    }
 
-input+.ff-input-group-append,
-select+.ff-input-group-append {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+    .ff-input-group > :not(:first-child) {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      margin-left: -1px;
+    }
+
+    .ff-input-group > :not(:last-child) {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
 }

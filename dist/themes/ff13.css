@@ -1,0 +1,104 @@
+/*! Final Fantasy CSS v2.0.0 | MIT License | https://github.com/cafeTechne/Final-Fantasy-CSS */
+
+/* === css/themes/ff13.css === */
+/* Final Fantasy XIII Theme — Luminous Cocoon Crystal & Frosted Glass (Light Theme)
+   Every semantic token is calibrated for WCAG AA contrast on luminous glass surfaces. */
+
+@layer ff.themes {
+  .theme-ff13,
+  [data-ff-theme="ff13"] {
+    --ff-font-display: "Exo 2", "Segoe UI", system-ui, sans-serif;
+    --ff-font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --ff-font-mono: "Share Tech Mono", ui-monospace, monospace;
+    --ff-font-size: 15.5px;
+    --ff-line-height: 1.55;
+    --ff-letter-spacing: 0.015em;
+
+    --ff-canvas-bg: #dfe8f5;
+    --ff-window-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 242, 255, 0.9) 100%);
+    --ff-window-frame-bg: rgba(255, 255, 255, 0.85);
+    --ff-surface: rgba(255, 255, 255, 0.68);
+    --ff-surface-elevated: #f5f9ff;
+    --ff-surface-hover: rgba(0, 122, 214, 0.1);
+    --ff-surface-active: rgba(0, 122, 214, 0.16);
+    --ff-overlay-backdrop: rgba(16, 28, 48, 0.45);
+
+    --ff-border-color: rgba(88, 134, 186, 0.45);
+    --ff-border-subtle: rgba(88, 134, 186, 0.24);
+    --ff-border-outer: rgba(120, 168, 224, 0.55);
+    --ff-border-inner: rgba(255, 255, 255, 0.95);
+    --ff-radius-xs: 3px;
+    --ff-radius-sm: 8px;
+    --ff-radius-md: 12px;
+    --ff-radius-window: 20px 2px 20px 2px;
+
+    --ff-window-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 0 0 1px rgba(108, 162, 222, 0.5),
+      0 10px 30px rgba(24, 52, 92, 0.14);
+    --ff-shadow-sm: 0 2px 8px rgba(24, 52, 92, 0.1);
+    --ff-shadow-md: 0 10px 26px rgba(24, 52, 92, 0.16);
+    --ff-shadow-lg: 0 20px 44px rgba(24, 52, 92, 0.22);
+
+    /* High-contrast slate typography for light crystal surfaces */
+    --ff-text: #162032;
+    --ff-text-muted: #465874;
+    --ff-text-heading: #005ea8;
+    --ff-text-shadow: none;
+    --ff-accent: #0074cc;
+    --ff-accent-contrast: #ffffff;
+    --ff-accent-soft: rgba(0, 116, 204, 0.12);
+    --ff-focus-ring: #0074cc;
+
+    --ff-info: #0074cc;
+    --ff-info-bg: rgba(0, 116, 204, 0.1);
+    --ff-success: #0d8a4b;
+    --ff-success-bg: rgba(13, 138, 75, 0.12);
+    --ff-warning: #9e6700;
+    --ff-warning-bg: rgba(212, 146, 0, 0.14);
+    --ff-danger: #c62828;
+    --ff-danger-bg: rgba(198, 40, 40, 0.1);
+
+    /* FF13 Luminous HP + Orange Chain/Stagger Gauge */
+    --ff-gauge-track: rgba(22, 42, 74, 0.14);
+    --ff-gauge-border: rgba(0, 116, 204, 0.35);
+    --ff-hp-fill: linear-gradient(90deg, #00a878 0%, #38e0a8 100%);
+    --ff-mp-fill: linear-gradient(90deg, #0084e8 0%, #4cc8ff 100%);
+    --ff-atb-fill: linear-gradient(90deg, #0084e8 0%, #6ce0ff 100%);
+    --ff-limit-fill: linear-gradient(90deg, #ff7a00 0%, #ffc400 55%, #ff4488 100%);
+
+    --ff-input-bg: rgba(255, 255, 255, 0.88);
+    --ff-input-border: rgba(88, 134, 186, 0.5);
+    --ff-input-text: #162032;
+    --ff-slider-track: rgba(0, 116, 204, 0.22);
+    --ff-slider-thumb: #ffffff;
+    --ff-slider-thumb-border: #0074cc;
+
+    --ff-cursor-icon: var(--ff-cursor-chevron);
+    --ff-cursor-size: 16px;
+  }
+
+  :is(.theme-ff13, [data-ff-theme="ff13"]) .ff-window {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  :is(.theme-ff13, [data-ff-theme="ff13"]) .ff-card {
+    border-radius: 12px 2px 12px 2px;
+    box-shadow: var(--ff-shadow-sm);
+  }
+
+  :is(.theme-ff13, [data-ff-theme="ff13"]) .ff-btn {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-radius: 999px;
+  }
+
+  /* High-contrast Paradigm Role Badges on light background */
+  :is(.theme-ff13, [data-ff-theme="ff13"]) .ff-badge-com { background: rgba(214, 40, 40, 0.14); border-color: #c82828; color: #9c1414; }
+  :is(.theme-ff13, [data-ff-theme="ff13"]) .ff-badge-rav { background: rgba(0, 116, 204, 0.14); border-color: #0074cc; color: #004e8c; }
+  :is(.theme-ff13, [data-ff-theme="ff13"]) .ff-badge-sen { background: rgba(196, 138, 0, 0.16); border-color: #b88200; color: #7a5400; }
+  :is(.theme-ff13, [data-ff-theme="ff13"]) .ff-badge-sab { background: rgba(126, 48, 210, 0.14); border-color: #7e30d2; color: #541896; }
+  :is(.theme-ff13, [data-ff-theme="ff13"]) .ff-badge-syn { background: rgba(196, 36, 128, 0.14); border-color: #c42480; color: #8c1058; }
+  :is(.theme-ff13, [data-ff-theme="ff13"]) .ff-badge-med { background: rgba(13, 138, 75, 0.14); border-color: #0d8a4b; color: #086034; }
+}

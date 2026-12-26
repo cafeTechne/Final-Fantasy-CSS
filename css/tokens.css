@@ -1,0 +1,132 @@
+/* Final Fantasy CSS v2.0 — Semantic Design Tokens */
+
+@layer ff.tokens {
+  :root {
+    /* Breakpoints (reference) */
+    --ff-bp-sm: 576px;
+    --ff-bp-md: 768px;
+    --ff-bp-lg: 992px;
+    --ff-bp-xl: 1200px;
+
+    /* Spacing Scale */
+    --ff-space-1: 0.25rem;
+    --ff-space-2: 0.5rem;
+    --ff-space-3: 0.75rem;
+    --ff-space-4: 1rem;
+    --ff-space-5: 1.5rem;
+    --ff-space-6: 2rem;
+    --ff-touch-min: 44px;
+
+    /* Typography Scale (Mobile-First) */
+    --ff-font-display: "Barlow Condensed", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --ff-font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --ff-font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    --ff-font-size: 16px;
+    --ff-font-size-xs: 0.75rem;
+    --ff-font-size-sm: 0.875rem;
+    --ff-font-size-md: 1rem;
+    --ff-font-size-lg: 1.125rem;
+    --ff-font-size-xl: 1.35rem;
+    --ff-line-height: 1.5;
+    --ff-letter-spacing: 0.01em;
+
+    /* Default Surfaces (Classic Deep Blue RPG Window) */
+    --ff-canvas-bg: #0c0e18;
+    --ff-window-bg: linear-gradient(180deg, #102a78 0%, #071444 100%);
+    --ff-window-frame-bg: #101424;
+    --ff-window-padding: 1rem;
+    --ff-surface: rgba(0, 0, 0, 0.28);
+    --ff-surface-elevated: #0b194d;
+    --ff-surface-hover: rgba(255, 255, 255, 0.12);
+    --ff-surface-active: rgba(255, 255, 255, 0.2);
+    --ff-overlay-backdrop: rgba(4, 6, 16, 0.72);
+
+    /* Borders & Radii */
+    --ff-border-color: rgba(255, 255, 255, 0.28);
+    --ff-border-subtle: rgba(255, 255, 255, 0.14);
+    --ff-border-outer: #141824;
+    --ff-border-inner: #dce4f4;
+    --ff-border-width: 2px;
+    --ff-radius-xs: 2px;
+    --ff-radius-sm: 4px;
+    --ff-radius-md: 6px;
+    --ff-radius-window: 4px;
+    --ff-radius-pill: 999px;
+
+    /* Shadows */
+    --ff-window-shadow: 0 0 0 2px var(--ff-border-inner), 0 0 0 4px var(--ff-border-outer), 0 8px 24px rgba(0, 0, 0, 0.45);
+    --ff-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+    --ff-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --ff-shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.6);
+
+    /* Text & Semantics */
+    --ff-text: #f2f5ff;
+    --ff-text-muted: #b8c4dc;
+    --ff-text-heading: #82c4ff;
+    --ff-text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.85);
+    --ff-accent: #f5d75e;
+    --ff-accent-contrast: #0b0e18;
+    --ff-accent-soft: rgba(245, 215, 94, 0.18);
+    --ff-focus-ring: #f5d75e;
+
+    /* Semantic Status Colors */
+    --ff-info: #4cc9ff;
+    --ff-info-bg: rgba(76, 201, 255, 0.14);
+    --ff-success: #45e088;
+    --ff-success-bg: rgba(69, 224, 136, 0.14);
+    --ff-warning: #ffd152;
+    --ff-warning-bg: rgba(255, 209, 82, 0.16);
+    --ff-danger: #ff5757;
+    --ff-danger-bg: rgba(255, 87, 87, 0.16);
+
+    /* RPG Gauges */
+    --ff-gauge-track: rgba(0, 0, 0, 0.55);
+    --ff-gauge-border: rgba(255, 255, 255, 0.5);
+    --ff-hp-fill: linear-gradient(90deg, #3298ff 0%, #6ce0ff 100%);
+    --ff-hp-critical-fill: linear-gradient(90deg, #ff7b24 0%, #ffd84a 100%);
+    --ff-mp-fill: linear-gradient(90deg, #18b878 0%, #66f5b4 100%);
+    --ff-atb-fill: linear-gradient(90deg, #c49828 0%, #ffe680 100%);
+    --ff-limit-fill: linear-gradient(90deg, #ff5e9c 0%, #ffd24c 50%, #5ee7ff 100%);
+
+    /* Form Controls */
+    --ff-input-bg: rgba(0, 0, 0, 0.42);
+    --ff-input-border: rgba(255, 255, 255, 0.32);
+    --ff-input-text: var(--ff-text);
+    --ff-slider-track: rgba(255, 255, 255, 0.22);
+    --ff-slider-thumb: #ffffff;
+    --ff-slider-thumb-border: #1a2030;
+
+    /* Universal Inline SVG Cursors (Zero external requests, identical across OSes) */
+    --ff-cursor-glove: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M2 6h8l2-3h3v3h6c1.1 0 2 .9 2 2s-.9 2-2 2h-5v1h2c.8 0 1.5.7 1.5 1.5S18.8 14 18 14h-2v1h1c.8 0 1.5.7 1.5 1.5S17.8 18 17 18H9c-2 0-3.5-1.2-4.2-3H2V6z' fill='%23ffffff' stroke='%23000000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --ff-cursor-pixel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12' shape-rendering='crispEdges'%3E%3Cpath d='M1 3h5V1h3v2h6v3h-5v1h2v2h-2v2H4V9H1V3z' fill='%23ffffff' stroke='%23000000' stroke-width='1'/%3E%3C/svg%3E");
+    --ff-cursor-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 2l10 6-10 6 3-6-3-6z' fill='%2378c8ff' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E");
+    --ff-cursor-icon: var(--ff-cursor-glove);
+    --ff-cursor-size: 20px;
+
+    /* Motion */
+    --ff-transition-fast: 140ms ease;
+    --ff-transition-base: 220ms cubic-bezier(0.2, 0.9, 0.3, 1);
+
+    /* Z-Index Scale */
+    --ff-z-dropdown: 1020;
+    --ff-z-navbar: 1030;
+    --ff-z-backdrop: 1040;
+    --ff-z-popover: 1060;
+    --ff-z-tooltip: 1070;
+    --ff-z-toast: 1080;
+
+    /* Backwards-compatible legacy aliases */
+    --text-color: var(--ff-text);
+    --bg-color: var(--ff-canvas-bg);
+    --highlight-color: var(--ff-accent);
+    --content-bg-gradient: var(--ff-window-bg);
+    --touch-target-min: var(--ff-touch-min);
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --ff-font-size: 16px;
+      --ff-window-padding: 1.25rem;
+    }
+  }
+}

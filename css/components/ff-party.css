@@ -1,0 +1,89 @@
+/* Final Fantasy CSS — Party Status Roster Cards */
+
+@layer ff.components {
+  .ff-party-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ff-space-3);
+  }
+
+  .ff-party-member {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--ff-space-3);
+    align-items: center;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    background: var(--ff-surface);
+    transition: border-color var(--ff-transition-fast), background var(--ff-transition-fast);
+  }
+
+  .ff-party-member:hover {
+    border-color: var(--ff-accent);
+    background: var(--ff-surface-hover);
+  }
+
+  .ff-party-member.is-ko {
+    opacity: 0.7;
+    border-color: var(--ff-danger);
+  }
+
+  .ff-party-member.is-ko .ff-party-name,
+  .ff-party-member.is-ko .ff-party-hp {
+    color: var(--ff-danger);
+  }
+
+  .ff-party-member.is-critical .ff-party-hp {
+    color: var(--ff-warning);
+  }
+
+  .ff-party-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .ff-party-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ff-space-2);
+  }
+
+  .ff-party-name {
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    font-size: var(--ff-font-size-lg);
+    color: var(--ff-text);
+  }
+
+  .ff-party-vitals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.5rem 1rem;
+  }
+
+  .ff-vital-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--ff-font-mono);
+    font-size: var(--ff-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 3px;
+  }
+
+  .ff-vital-key {
+    color: var(--ff-text-heading);
+    font-weight: 700;
+  }
+
+  .ff-party-statuses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 2px;
+  }
+}

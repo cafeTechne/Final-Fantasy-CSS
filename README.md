@@ -1,184 +1,220 @@
 # Final Fantasy CSS
 
-[![Live Demo](https://img.shields.io/badge/demo-live-green.svg)](https://cafetechne.github.io/Final-Fantasy-CSS/)
+[![Live Demo](https://img.shields.io/badge/demo-live-blue.svg)](https://cafetechne.github.io/Final-Fantasy-CSS/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#quick-start)
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Help Wanted](https://img.shields.io/badge/help-wanted-red.svg)](#-help-wanted)
 
-A retro-inspired CSS component library for building Final Fantasy-style UI elements. Use it as a standalone stylesheet (no build required) or include from a project build pipeline. Components are prefixed with `ff-` and can be themed by adding a theme class to the document root (e.g., `.theme-ff7`).
+An authentic, accessible, **zero-dependency** Final Fantasy UI component library for the web covering **FF I, FF IV, FF VI, FF VII, FF VIII, FF IX, FF XIII, and FF XV**.
 
-> **⚠️ Work in Progress**: This project is in early development. The current themes are **rough approximations** of the original game UIs. We need help from the community to refine these styles to be more authentic to the actual Final Fantasy interfaces!
+Built with modern CSS `@layer` cascade control, semantic `--ff-*` design tokens, modular per-theme builds (2–3 KB each), cross-browser controls, and keyboard-accessible progressive enhancement — safe to drop into any plain HTML, React, Vue, or Next.js application without colliding with Bootstrap or Tailwind.
 
-## 🚨 Help Wanted
+---
 
-**This project needs contributors!** The current implementation provides a basic framework, but the themes need significant refinement to match the authentic Final Fantasy UI aesthetics. If you're a fan of these games and have CSS skills, we'd love your help with:
+## Highlights (v2.0)
 
-- **Authentic theme refinement** - Making the themes pixel-perfect to match the original games
-- **Missing components** - Adding game-specific UI elements (limit breaks, summon menus, etc.)
-- **Animation polish** - Adding authentic transitions and cursor animations
-- **Cross-browser testing** - Ensuring compatibility across all browsers
-- **Documentation** - Writing better examples and usage guides
-- **Accessibility** - Improving keyboard navigation and screen reader support
+- **8 Authentic Eras + Classic Config Variants**:
+  - **FF I**: 8-bit stepped pixel borders, NES black default + `.theme-ff1-blue` (GBA / Pixel Remaster) variant.
+  - **FF IV**: 16-bit SNES double silver bevel over cobalt-to-midnight gradient, customizable RGB tint.
+  - **FF VI**: Metallic chamfered border + Config window pattern presets (`.ff-pattern-marble`, `.ff-pattern-wood`, `.ff-pattern-slate`).
+  - **FF VII**: Authentic **4-corner customizable PS1 RGB gradient** (`--ff7-tl`, `--ff7-tr`, `--ff7-bl`, `--ff7-br`), metallic bevel, condensed PS1 typography, zero-shift inline SVG gloved hand cursor, `.ff-cursor-memory` ghost cursor, and authentic blue HP / teal MP / rainbow Limit bars.
+  - **FF VIII**: Authentic SeeD brushed gunmetal & silver-grey panels, subtle scanline overlay, pale gold highlights, and amber gauges.
+  - **FF IX**: Ornate SVG gold corner rivets, Stone Grey default + `.theme-ff9-blue` Classic Blue variant, `Cinzel` + `Crimson Pro` typography.
+  - **FF XIII**: Luminous Cocoon frosted-glass light theme with WCAG AA contrast across every component, Paradigm Role badges, and Chain/Stagger gauge.
+  - **FF XV**: Minimalist Lucian obsidian glass (`backdrop-filter: blur`), fine 1px silver hairlines, and royal ice-blue accents.
+- **28 Accessible Components**: Standard UI (Windows, Navbar, Buttons, Cards, Tabs, Accordions, Modals via native `<dialog>`, Dropdowns, Popovers, Tooltips, Toasts, Alerts, Responsive Tables, Forms, Badges, Chips, Avatars, Pagination, Spinners) + signature RPG UI (**Battle Menu & Controllable ATB**, **Dialogue Box**, **Party Status Roster**, **Materia Slots with Mastery Stars**, **Junction Panel**, **Limit Break / Trance / Stagger Gauge**).
+- **Host-App Safe**: Scoped inside `@layer ff.tokens, ff.base, ff.components, ff.themes, ff.utilities;`. All utilities are prefixed with `ff-`.
+- **Optional Web Audio Retro SFX**: Tiny opt-in `dist/ff-sfx.min.js` synthesizing authentic menu chimes with zero audio assets.
 
-See our [Contributing Guide](CONTRIBUTING.md) for how to get started!
+---
 
 ## Showcase
 
-🎮 **[Try the Live Demo →](https://cafetechne.github.io/Final-Fantasy-CSS/)**
+**[Try the Live Interactive Playground →](https://cafetechne.github.io/Final-Fantasy-CSS/)** (or open `index.html` directly in your browser — works offline via `file://`!).
 
-### Theme Previews
+### All 8 Themes (Click Any Theme to Preview Live)
 
-| **Final Fantasy VII** | **Final Fantasy I** |
+| [**Final Fantasy VII**](https://cafetechne.github.io/Final-Fantasy-CSS/?theme=ff7) | [**Final Fantasy I**](https://cafetechne.github.io/Final-Fantasy-CSS/?theme=ff1) |
 | :---: | :---: |
-| ![FF7 Theme](screenshots/ff7.png) | ![FF1 Theme](screenshots/ff1.png) |
+| ![Final Fantasy VII Theme](screenshots/ff7.png) | ![Final Fantasy I Theme](screenshots/ff1.png) |
 
-| **Final Fantasy VIII** | **Final Fantasy XV** |
+| [**Final Fantasy IV**](https://cafetechne.github.io/Final-Fantasy-CSS/?theme=ff4) | [**Final Fantasy VI**](https://cafetechne.github.io/Final-Fantasy-CSS/?theme=ff6) |
 | :---: | :---: |
-| ![FF8 Theme](screenshots/ff8.png) | ![FF15 Theme](screenshots/ff15.png) |
+| ![Final Fantasy IV Theme](screenshots/ff4.png) | ![Final Fantasy VI Theme](screenshots/ff6.png) |
 
-### Complete UI Examples
+| [**Final Fantasy VIII**](https://cafetechne.github.io/Final-Fantasy-CSS/?theme=ff8) | [**Final Fantasy IX**](https://cafetechne.github.io/Final-Fantasy-CSS/?theme=ff9) |
+| :---: | :---: |
+| ![Final Fantasy VIII Theme](screenshots/ff8.png) | ![Final Fantasy IX Theme](screenshots/ff9.png) |
 
-**Final Fantasy VII Theme - All Components**
+| [**Final Fantasy XIII**](https://cafetechne.github.io/Final-Fantasy-CSS/?theme=ff13) | [**Final Fantasy XV**](https://cafetechne.github.io/Final-Fantasy-CSS/?theme=ff15) |
+| :---: | :---: |
+| ![Final Fantasy XIII Theme](screenshots/ff13.png) | ![Final Fantasy XV Theme](screenshots/ff15.png) |
 
-<details>
-<summary>📸 Click to see all FF7 sections</summary>
+### Signature RPG Components, Core UI & Mobile
 
-![FF7 Section 1](screenshots/ff7_s1.png)
-*Main window with stats and settings*
+<details open>
+<summary><strong>Signature RPG Components (Battle Menu &amp; Gloved Cursor, Materia Slots, Junction &amp; Paradigms)</strong></summary>
 
-![FF7 Section 2](screenshots/ff7_s2.png)
-*Dropdowns, tooltips, and party lists*
-
-![FF7 Section 3](screenshots/ff7_s3.png)
-*Game-specific components (Materia, ATB bar)*
-
-![FF7 Section 4](screenshots/ff7_s4.png)
-*Form components and validation*
+![Signature RPG Components](screenshots/ff7_rpg.png)
 
 </details>
 
-**Final Fantasy XV Theme - All Components**
-
 <details>
-<summary>📸 Click to see all FF15 sections</summary>
+<summary><strong>Core Components (Buttons, Spinners, Tabs, Accordion, Dropdowns, Chips, Alerts)</strong></summary>
 
-![FF15 Section 1](screenshots/ff15_s1.png)
-*Main window with stats and settings*
-
-![FF15 Section 2](screenshots/ff15_s2.png)
-*Dropdowns, tooltips, and party lists*
-
-![FF15 Section 3](screenshots/ff15_s3.png)
-*Game-specific components*
-
-![FF15 Section 4](screenshots/ff15_s4.png)
-*Form components and validation*
+![Core Components](screenshots/ff7_components.png)
 
 </details>
 
+<details>
+<summary><strong>Mobile-First Responsive View</strong></summary>
 
-## Quick Start — No build (plain HTML)
+<p align="center">
+  <img src="screenshots/mobile_ff7.png" alt="Mobile FF7 View" width="360">
+</p>
 
-If you don't use npm or a bundler, you can include the stylesheet and the optional JS directly from the repository files.
+</details>
 
-1. Copy the repo files into your project or reference them locally.
-2. Add the stylesheet and JS to your page:
+---
 
-```html
-<!-- CSS (this will follow the @import chain in css/final-fantasy.css) -->
-<link rel="stylesheet" href="/path/to/Final-Fantasy-CSS/css/final-fantasy.css">
+## Quick Start
 
-<!-- Optional JS for interactive components (progressive enhancement) -->
-<script src="/path/to/Final-Fantasy-CSS/js/ff.js"></script>
-```
-
-> **Note:** `css/final-fantasy.css` currently uses `@import` to include component files. Browsers will fetch those imports; for production we recommend using the built `dist/final-fantasy.css` (see Build section) for better performance.
-
-## Quick Start — With npm (build & distribute)
-
-For consumers who use npm or want a single bundled file, we provide PostCSS-based build scripts.
-
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-2. Build the CSS (development):
-   ```bash
-   npm run build:css
-   ```
-   This will generate `dist/final-fantasy.css` by inlining imports and running autoprefixer.
-
-3. Build minified CSS for production:
-   ```bash
-   npm run build:css:min
-   ```
-
-## Theming
-
-Apply a theme class to your root element to switch visual themes. Example:
+### Option 1: Modular (Recommended — Load Only the Theme You Need)
 
 ```html
-<body class="theme-ff7">
-  <!-- page markup -->
-</body>
+<!-- Optional SIL OFL Google Fonts -->
+<link rel="stylesheet" href="dist/fonts.css">
+
+<!-- Optional full-page dark/light canvas reset -->
+<link rel="stylesheet" href="dist/reset.min.css">
+
+<!-- Core + Single Theme (~51 KB total, or ~3 KB per additional theme) -->
+<link rel="stylesheet" href="dist/core.min.css">
+<link rel="stylesheet" href="dist/themes/ff7.min.css">
+
+<!-- Optional accessible JS runtime (and optional Web Audio SFX) -->
+<script src="dist/ff.min.js"></script>
+<script src="dist/ff-sfx.min.js"></script>
 ```
 
-Available themes:
-- `.theme-ff1` (Final Fantasy I)
-- `.theme-ff4` (Final Fantasy IV)
-- `.theme-ff6` (Final Fantasy VI)
-- `.theme-ff7` (Final Fantasy VII)
-- `.theme-ff8` (Final Fantasy VIII)
-- `.theme-ff9` (Final Fantasy IX)
-- `.theme-ff13` (Final Fantasy XIII)
-- `.theme-ff15` (Final Fantasy XV)
+### Option 2: Full Bundle (All 8 Themes Included)
 
-## Components (Quick Reference)
+```html
+<link rel="stylesheet" href="dist/final-fantasy.min.css">
+<script src="dist/ff.min.js"></script>
+```
 
-- **Buttons**
-  ```html
-  <button class="ff-btn ff-btn-primary">Primary</button>
-  ```
+### Option 3: Scoped Drop-In Inside Any App (React / Vue / Tailwind / Bootstrap)
 
-- **Navbar**
-  ```html
-  <nav class="ff-navbar">
-    <div class="ff-navbar-brand">My Project</div>
-    <ul class="ff-navbar-nav">
-      <li><a href="#">Home</a></li>
-    </ul>
-  </nav>
-  ```
+Apply `data-ff-theme` (or `.theme-ff*`) to any container — host page styles remain untouched:
 
-- **Dropdown**
-  ```html
-  <div class="ff-dropdown" id="demo-dropdown">
-    <button class="ff-btn" data-action="toggle-dropdown" data-target="demo-dropdown">Actions</button>
-    <ul class="ff-dropdown-menu"> <li><a href="#">One</a></li> </ul>
+```html
+<section data-ff-theme="ff7" class="ff-window">
+  <div class="ff-window-content">
+    <div class="ff-window-header">
+      <h2 class="ff-window-title">Cloud</h2>
+      <span class="ff-badge ff-badge-accent">LV 99</span>
+    </div>
+    <p>Ready for Midgar.</p>
+    <button class="ff-btn ff-btn-primary">Confirm</button>
   </div>
-  ```
+</section>
+```
 
-- **Modal**
-  ```html
-  <div id="save-modal" class="ff-modal-backdrop">
-    <div class="ff-window ff-modal">
-      <div class="ff-window-content"> ... </div>
+---
+
+## Theming & Customization
+
+| Theme | Attribute | Legacy Class | Optional Variants / Patterns |
+| :--- | :--- | :--- | :--- |
+| Final Fantasy I | `data-ff-theme="ff1"` | `.theme-ff1` | `data-ff-variant="blue"` / `.theme-ff1-blue` |
+| Final Fantasy IV | `data-ff-theme="ff4"` | `.theme-ff4` | `--ff4-bg-top`, `--ff4-bg-bot` |
+| Final Fantasy VI | `data-ff-theme="ff6"` | `.theme-ff6` | `.ff-pattern-marble`, `.ff-pattern-wood`, `.ff-pattern-slate` |
+| Final Fantasy VII | `data-ff-theme="ff7"` | `.theme-ff7` | 4-corner gradient: `--ff7-tl`, `--ff7-tr`, `--ff7-bl`, `--ff7-br` |
+| Final Fantasy VIII | `data-ff-theme="ff8"` | `.theme-ff8` | — |
+| Final Fantasy IX | `data-ff-theme="ff9"` | `.theme-ff9` | `data-ff-variant="blue"` / `.theme-ff9-blue` |
+| Final Fantasy XIII | `data-ff-theme="ff13"` | `.theme-ff13` | Paradigm role badges: `.ff-badge-com` … `.ff-badge-med` |
+| Final Fantasy XV | `data-ff-theme="ff15"` | `.theme-ff15` | — |
+
+---
+
+## Component Snippets
+
+### Native `<dialog>` Modal
+
+```html
+<button class="ff-btn ff-btn-primary" data-action="show-modal" data-modal="save-modal">
+  Save Game
+</button>
+
+<dialog id="save-modal" class="ff-modal" aria-labelledby="save-title">
+  <div class="ff-modal-surface">
+    <div class="ff-modal-header">
+      <h3 id="save-title">Save Game?</h3>
+      <button class="ff-close-btn" data-action="hide-modal" data-modal="save-modal" aria-label="Close">&times;</button>
+    </div>
+    <div class="ff-modal-body">Overwrite Memory Card Slot 1?</div>
+    <div class="ff-modal-footer">
+      <button class="ff-btn" data-action="hide-modal" data-modal="save-modal">Cancel</button>
+      <button class="ff-btn ff-btn-primary" data-action="hide-modal" data-modal="save-modal">Confirm</button>
     </div>
   </div>
-  <button class="ff-btn" data-action="show-modal" data-modal="save-modal">Open</button>
-  ```
+</dialog>
+```
 
-## JS API (Lightweight)
+### RPG Dialogue Box
 
-The library uses `data-action` attributes for progressive enhancement. Current actions include:
+```html
+<div class="ff-window">
+  <div class="ff-window-content">
+    <div class="ff-dialogue">
+      <div class="ff-dialogue-portrait">CL</div>
+      <div class="ff-dialogue-body">
+        <div class="ff-dialogue-speaker">Cloud</div>
+        <p class="ff-dialogue-text">Let's mosey.</p>
+      </div>
+      <span class="ff-dialogue-next" aria-hidden="true">▼</span>
+    </div>
+  </div>
+</div>
+```
 
-- `data-action="set-theme" data-theme="theme-ff7"` — switch themes
-- `data-action="show-modal" data-modal="save-modal"` — show a modal
-- `data-action="hide-modal" data-modal="save-modal"` — hide a modal
-- `data-action="toggle-dropdown" data-target="demo-dropdown"` — toggle a dropdown
+---
 
-## License & Fonts
+## JavaScript API
 
-- Fonts in `FF6/fonts/` may have licensing restrictions; check `FF6/fonts/readme.txt` before redistribution.
-- This project is a fan-made, educational project and is not affiliated with Square Enix.
-- Final Fantasy and all other trademarked material is the intellectual property of Square Enix.
+`dist/ff.min.js` exposes `window.FinalFantasyCSS` (and `dist/ff.esm.js` provides ES module exports with TypeScript types in `dist/ff.d.ts`):
+
+```js
+FinalFantasyCSS.setTheme('ff7', { persist: true });
+FinalFantasyCSS.setWindowColors({ tl: '#0c7c68', tr: '#064844', bl: '#042c30', br: '#021218' });
+FinalFantasyCSS.showModal('save-modal');
+FinalFantasyCSS.showToast('Saved to Slot 1!', { title: 'Memory Card', variant: 'success' });
+FinalFantasyCSS.setATB('#battle-atb', 100);
+
+// Optional Web Audio retro chimes (off by default)
+FinalFantasySFX.enable();
+FinalFantasySFX.play('confirm');
+```
+
+---
+
+## Development & Contributing
+
+Requires **Node.js >= 18** (zero `npm install` needed):
+
+```bash
+npm run build   # Generate all dist/ CSS, JS, ESM, and minified bundles
+npm run lint    # Run CSS & JS static checks (braces, Firefox parity, XSS sinks)
+npm test        # Run automated Node test suite
+npm run check   # Run build + lint + test together
+npm run dev     # Serve locally on http://localhost:8000
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/USAGE.md](docs/USAGE.md) for guidelines and design token reference.
+
+## License & Disclaimer
+
+Released under the [MIT License](LICENSE). Fonts referenced in `dist/fonts.css` are open-licensed (SIL OFL) via Google Fonts.
+
+*Final Fantasy and all related trademarks are the intellectual property of Square Enix Co., Ltd. This is an independent, fan-made open-source project and is not affiliated with Square Enix.*

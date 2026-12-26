@@ -1,13 +1,23 @@
-/* --- Components Manifest --- */
-/* Imports all individual component files */
+/* Final Fantasy CSS v2.0 — Component Manifest */
 
-/* Core Components */
+/* Core & Actions */
+@import url("components/ff-button.css");
+@import url("components/ff-badge.css");
+@import url("components/ff-progress.css");
+
+/* Navigation */
 @import url("components/ff-navbar.css");
 @import url("components/ff-breadcrumb.css");
 @import url("components/ff-pagination.css");
+@import url("components/ff-tabs.css");
+
+/* Containers & Data Display */
 @import url("components/ff-card.css");
 @import url("components/ff-accordion.css");
-@import url("components/ff-tabs.css");
+@import url("components/ff-table.css");
+@import url("components/ff-list-group.css");
+@import url("components/ff-avatar.css");
+@import url("components/ff-chips.css");
 
 /* Feedback & Overlays */
 @import url("components/ff-modal.css");
@@ -17,18 +27,15 @@
 @import url("components/ff-tooltip.css");
 @import url("components/ff-spinner.css");
 
-/* Data Display */
-@import url("components/ff-table.css");
-@import url("components/ff-list-group.css");
-@import url("components/ff-avatar.css");
-@import url("components/ff-chips.css");
-
 /* Forms */
 @import url("components/ff-forms.css");
 @import url("components/ff-input-group.css");
 @import url("components/ff-dropdown.css");
 
-/* Game Specific */
+/* Game-Specific RPG Components */
 @import url("components/ff-battle-menu.css");
 @import url("components/ff-materia.css");
 @import url("components/ff-junction.css");
+@import url("components/ff-dialogue.css");
+@import url("components/ff-party.css");
+@import url("components/ff-limit.css");

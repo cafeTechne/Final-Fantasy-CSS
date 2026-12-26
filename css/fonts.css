@@ -1,28 +1,12 @@
-/* 
-  Final Fantasy CSS - Typography
-  Custom fonts for authentic game aesthetics
+/* Final Fantasy CSS v2.0 — Optional Typography Pack (100% SIL Open Font License)
+   Load this file or pick only the fonts for the theme(s) you use:
+   - FF1:          Press Start 2P / Silkscreen
+   - FF4 & FF6:    Silkscreen / VT323
+   - FF7:          Barlow Condensed (tall condensed PS1 UI style)
+   - FF8:          Share Tech Mono / Rajdhani
+   - FF9:          Cinzel (headings) + Crimson Pro (legible body)
+   - FF13:         Exo 2 + Inter
+   - FF15:         Rajdhani + Inter
 */
-/* Google Fonts - Import for other themes */
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@300;400;500;700&family=Cinzel:wght@400;700&family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap');
 
-/* FF6 Font - Already included in project */
-@font-face {
-  font-family: 'Final Fantasy VI';
-  src: url('../FF6/fonts/final_fantasy_36_font.woff') format('woff'),
-    url('../FF6/fonts/final_fantasy_36_font.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* 
-  Font Stack Reference:
-  - FF1: Courier New (8-bit NES style, readable)
-  - FF4: 'Final Fantasy VI' (reuse, similar era)
-  - FF6: 'Final Fantasy VI' (original)
-  - FF7: System sans-serif (modern, clean)
-  - FF8: 'Rajdhani' (tech, futuristic)
-  - FF9: 'Cinzel' (fantasy, medieval)
-  - FF13: 'Roboto' (modern, clean, readable)
-  - FF15: 'Rajdhani' (modern, sleek)
-*/
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cinzel:wght@600;700&family=Crimson+Pro:wght@400;600&family=Exo+2:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&family=VT323&display=swap");

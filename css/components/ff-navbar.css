@@ -1,147 +1,144 @@
-/* --- Navbar - True Mobile-First --- */
-.ff-navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 6px;
-  position: relative;
-  z-index: 10000;
-}
+/* Final Fantasy CSS — Responsive Navbar (Mobile Drawer -> Desktop Bar) */
 
-.ff-navbar-brand {
-  font-weight: 700;
-  font-size: 1.1rem;
-  text-decoration: none;
-  color: inherit;
-  white-space: nowrap;
-  z-index: 1002;
-  /* Above the drawer backdrop */
-}
-
-/* 
-   Mobile Drawer Menu 
-   Fixed position overlay that slides in.
-*/
-.ff-navbar-nav {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 75%;
-  /* Drawer width */
-  max-width: 300px;
-  background: #1a1a2e;
-  /* Fallback */
-  background: var(--window-bg, linear-gradient(to bottom, #000044, #000022));
-  border-left: 2px solid rgba(255, 255, 255, 0.3);
-  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
-  display: flex;
-  flex-direction: column;
-  padding: 60px 20px 20px 20px;
-  gap: 10px;
-  filter: none;
-  backdrop-filter: none;
-  transform: translateX(100%);
-  /* Hidden by default */
-  transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
-  z-index: 10001 !important;
-  list-style: none;
-  margin: 0;
-}
-
-
-/* Open state for drawer */
-.ff-navbar.expanded .ff-navbar-nav {
-  transform: translateX(0);
-}
-
-/* Backdrop for drawer (optional, can be added via pseudo-element on nav) */
-/* Clickable backdrop helper (used when JS inserts an element instead of pseudo) */
-.ff-navbar-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: none;
-  z-index: 9995;
-}
-
-.ff-navbar-toggle {
-  display: block;
-  background: none;
-  border: none;
-  color: inherit;
-  font-size: 1.5rem;
-  cursor: pointer;
-  padding: 8px;
-  z-index: 1002;
-  /* Above drawer */
-}
-
-.ff-navbar .ff-nav-link {
-  display: block;
-  padding: 12px 16px;
-  border-radius: 4px;
-  color: var(--nav-link-color, var(--text-color, inherit));
-  text-decoration: none;
-  font-size: 1.1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  transition: background 0.2s;
-}
-
-.ff-navbar .ff-nav-link:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.ff-navbar .ff-nav-link.active {
-  background: rgba(255, 255, 255, 0.15);
-  border-left: 4px solid var(--highlight-color, #fff);
-}
-
-/* 
-   Desktop View 
-   Reset to horizontal layout
-*/
-@media (min-width: 768px) {
-  .ff-navbar-nav {
-    position: static;
-    width: auto;
-    max-width: none;
-    height: auto;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    flex-direction: row;
-    padding: 0;
-    gap: 5px;
-    transform: none;
-    display: flex !important;
-    /* Override inline style if any */
+@layer ff.components {
+  .ff-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ff-space-3);
+    padding: 0.55rem 0.85rem;
+    background: var(--ff-surface);
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    position: relative;
+    z-index: var(--ff-z-navbar);
+    margin-bottom: var(--ff-space-4);
   }
 
-  .ff-navbar.expanded::before {
-    display: none;
-    /* No backdrop on desktop */
+  .ff-navbar-brand {
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    font-size: var(--ff-font-size-lg);
+    text-decoration: none;
+    color: var(--ff-text-heading);
+    white-space: nowrap;
   }
 
   .ff-navbar-toggle {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--ff-touch-min);
+    min-height: var(--ff-touch-min);
+    padding: 0.35rem 0.6rem;
+    background: transparent;
+    border: 1px solid var(--ff-border-subtle);
+    border-radius: var(--ff-radius-xs);
+    color: var(--ff-text);
+    font-size: 1.25rem;
+    cursor: pointer;
+    position: relative;
+    z-index: calc(var(--ff-z-navbar) + 20);
+  }
+
+  /* Mobile Off-Canvas Drawer */
+  .ff-navbar-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(78vw, 300px);
+    background: var(--ff-window-bg);
+    border-left: 2px solid var(--ff-border-color);
+    box-shadow: var(--ff-shadow-lg);
+    display: flex;
+    flex-direction: column;
+    padding: 4.5rem 1.25rem 1.5rem;
+    gap: 0.35rem;
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform var(--ff-transition-base), visibility var(--ff-transition-base);
+    z-index: calc(var(--ff-z-navbar) + 15);
+    list-style: none;
+    margin: 0;
+  }
+
+  .ff-navbar.expanded .ff-navbar-nav {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .ff-navbar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--ff-overlay-backdrop);
+    z-index: var(--ff-z-backdrop);
+  }
+
+  .ff-nav-item {
+    list-style: none;
   }
 
   .ff-navbar .ff-nav-link {
-    padding: 8px 12px;
-    font-size: 1rem;
-    border-bottom: none;
-    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    min-height: var(--ff-touch-min);
+    padding: 0.55rem 0.9rem;
+    border-radius: var(--ff-radius-xs);
+    color: var(--ff-text);
+    text-decoration: none;
+    font-family: var(--ff-font-display);
+    font-weight: 600;
+    border-left: 3px solid transparent;
+    transition: background var(--ff-transition-fast), color var(--ff-transition-fast), border-color var(--ff-transition-fast);
   }
 
-  .ff-navbar .ff-nav-link.active {
-    border-left: none;
-    background: rgba(255, 255, 255, 0.2);
+  .ff-navbar .ff-nav-link:hover {
+    background: var(--ff-surface-hover);
+    color: var(--ff-accent);
+  }
+
+  .ff-navbar .ff-nav-link.active,
+  .ff-navbar .ff-nav-link[aria-current="page"] {
+    background: var(--ff-accent-soft);
+    border-left-color: var(--ff-accent);
+    color: var(--ff-accent);
+  }
+
+  /* Desktop Horizontal Bar */
+  @media (min-width: 768px) {
+    .ff-navbar-toggle {
+      display: none;
+    }
+
+    .ff-navbar-nav {
+      position: static;
+      width: auto;
+      height: auto;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 0;
+      gap: 0.25rem;
+      transform: none;
+      visibility: visible;
+      z-index: auto;
+    }
+
+    .ff-navbar .ff-nav-link {
+      min-height: 36px;
+      padding: 0.4rem 0.85rem;
+      border-left: none;
+      border-bottom: 2px solid transparent;
+    }
+
+    .ff-navbar .ff-nav-link.active,
+    .ff-navbar .ff-nav-link[aria-current="page"] {
+      border-left: none;
+      border-bottom-color: var(--ff-accent);
+    }
   }
 }

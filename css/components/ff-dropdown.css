@@ -1,117 +1,113 @@
-/* --- Dropdowns --- */
-.ff-dropdown {
+/* Final Fantasy CSS — Dropdowns (Desktop Anchored -> Mobile Bottom Sheet) */
+
+@layer ff.components {
+  .ff-dropdown {
     position: relative;
     display: inline-block;
-}
+  }
 
-.ff-dropdown-toggle {
-    cursor: pointer;
-    user-select: none;
-}
-
-.ff-dropdown-menu {
+  .ff-dropdown-menu {
     position: absolute;
-    top: 100%;
+    top: calc(100% + 4px);
     left: 0;
-    z-index: 10020;
-    min-width: 160px;
-    padding: 5px 0;
-    margin: 2px 0 0;
-    list-style: none;
-    background: rgba(0, 0, 0, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    display: none;
-}
-
-.ff-dropdown-menu.ff-dropdown-portal {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    top: auto;
+    z-index: var(--ff-z-dropdown);
+    min-width: 190px;
+    padding: 0.35rem 0;
     margin: 0;
+    list-style: none;
+    background: var(--ff-surface-elevated);
+    color: var(--ff-text);
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-sm);
+    box-shadow: var(--ff-shadow-md);
+    display: none;
+  }
+
+  .ff-dropdown.show .ff-dropdown-menu,
+  .ff-dropdown-menu.ff-dropdown-portal {
+    display: block;
+  }
+
+  .ff-dropdown-item {
+    position: relative;
+    display: flex;
+    align-items: center;
     width: 100%;
-    max-width: 100%;
-    display: block !important;
-}
-
-.ff-dropdown.show .ff-dropdown-menu {
-    display: block;
-}
-
-.ff-dropdown-item {
-    display: block;
-    padding: 8px 15px;
-    color: inherit;
+    min-height: 38px;
+    padding: 0.45rem 0.9rem 0.45rem calc(var(--ff-cursor-size) + 14px);
+    color: var(--ff-text);
     text-decoration: none;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: var(--ff-font-size-sm);
+    text-align: left;
     cursor: pointer;
-    transition: background 0.2s;
-}
+    transition: background var(--ff-transition-fast), color var(--ff-transition-fast);
+  }
 
-.ff-dropdown-item:hover {
-    background: rgba(255, 255, 255, 0.2);
-}
+  .ff-dropdown-item::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    width: calc(var(--ff-cursor-size) * 0.85);
+    height: calc(var(--ff-cursor-size) * 0.7);
+    transform: translateY(-50%);
+    background-image: var(--ff-cursor-icon);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    pointer-events: none;
+  }
 
-.ff-dropdown-divider {
+  .ff-dropdown-item:is(:hover, :focus-visible, .active) {
+    background: var(--ff-surface-hover);
+    color: var(--ff-accent);
+  }
+
+  .ff-dropdown-item:is(:hover, :focus-visible, .active)::before {
+    opacity: 1;
+  }
+
+  .ff-dropdown-divider {
     height: 1px;
-    margin: 5px 0;
-    background: rgba(255, 255, 255, 0.1);
-}
+    margin: 0.35rem 0;
+    background: var(--ff-border-subtle);
+  }
 
-/* Clickable backdrop for mobile sheet */
-.ff-dropdown-backdrop {
+  .ff-dropdown-backdrop {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.55);
-    z-index: 10010;
-}
+    inset: 0;
+    background: var(--ff-overlay-backdrop);
+    z-index: var(--ff-z-backdrop);
+  }
 
-/* Mobile Bottom Sheet */
-@media (max-width: 576px) {
-    .ff-dropdown.show .ff-dropdown-menu {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        margin: 0;
-        z-index: 10020;
-        border-radius: 12px 12px 0 0;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-bottom: none;
-        box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.5);
-        animation: slideUp 0.3s ease-out;
-        max-height: 60vh;
-        overflow-y: auto;
-        padding-bottom: 20px;
-        /* Safe area */
+  @media (max-width: 576px) {
+    .ff-dropdown-menu.ff-dropdown-portal {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: auto;
+      width: 100%;
+      max-height: 65vh;
+      overflow-y: auto;
+      border-radius: var(--ff-radius-md) var(--ff-radius-md) 0 0;
+      padding: 0.5rem 0 1.25rem;
+      z-index: calc(var(--ff-z-backdrop) + 10);
+      animation: ff-sheet-up 200ms ease-out;
     }
 
-    @keyframes slideUp {
-        from {
-            transform: translateY(100%);
-        }
-
-        to {
-            transform: translateY(0);
-        }
-    }
-
-    @keyframes fadeIn {
-        from {
-            opacity: 0;
-        }
-
-        to {
-            opacity: 1;
-        }
-    }
-
-    /* Larger touch targets for mobile */
     .ff-dropdown-item {
-        padding: 12px 20px;
-        font-size: 1.1em;
+      min-height: var(--ff-touch-min);
+      font-size: 1rem;
     }
+
+    @keyframes ff-sheet-up {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+  }
 }

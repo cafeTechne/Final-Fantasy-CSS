@@ -1,0 +1,82 @@
+/* Final Fantasy CSS — RPG Dialogue Box (Portrait, Nameplate & Continue Arrow) */
+
+@layer ff.components {
+  .ff-dialogue {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--ff-space-4);
+    align-items: start;
+    position: relative;
+  }
+
+  .ff-dialogue-portrait {
+    width: 68px;
+    height: 68px;
+    border-radius: var(--ff-radius-xs);
+    border: 2px solid var(--ff-border-color);
+    background: var(--ff-surface-active);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    font-size: 1.45rem;
+    color: var(--ff-text-heading);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .ff-dialogue-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ff-dialogue-body {
+    min-width: 0;
+  }
+
+  .ff-dialogue-speaker {
+    display: inline-block;
+    font-family: var(--ff-font-display);
+    font-weight: 700;
+    font-size: var(--ff-font-size-md);
+    color: var(--ff-accent);
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.04em;
+  }
+
+  .ff-dialogue-text {
+    margin: 0;
+    color: var(--ff-text);
+    line-height: 1.6;
+  }
+
+  .ff-dialogue-next {
+    position: absolute;
+    right: 0.35rem;
+    bottom: 0;
+    font-size: 0.85rem;
+    color: var(--ff-accent);
+    animation: ff-dialogue-bounce 0.85s ease-in-out infinite alternate;
+    user-select: none;
+  }
+
+  @keyframes ff-dialogue-bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(4px); }
+  }
+
+  @media (max-width: 480px) {
+    .ff-dialogue {
+      grid-template-columns: 1fr;
+      gap: var(--ff-space-2);
+    }
+
+    .ff-dialogue-portrait {
+      width: 52px;
+      height: 52px;
+      font-size: 1.1rem;
+    }
+  }
+}

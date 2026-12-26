@@ -1,181 +1,214 @@
-/* Form Inputs - Mobile First */
+/* Final Fantasy CSS — Forms & Cross-Browser Range Sliders */
 
-/* Text inputs, selects, textareas */
-.ff-input,
-.ff-select,
-.ff-textarea {
+@layer ff.components {
+  .ff-form-group {
+    margin-bottom: var(--ff-space-4);
+  }
+
+  .ff-form-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: var(--ff-font-display);
+    font-weight: 600;
+    color: var(--ff-text-heading);
+    font-size: var(--ff-font-size-sm);
+  }
+
+  .ff-input,
+  .ff-select,
+  .ff-textarea {
+    display: block;
     width: 100%;
     max-width: 100%;
-    padding: 12px;
-    font-size: 16px;
-    /* Prevents iOS zoom */
+    min-height: var(--ff-touch-min);
+    padding: 0.6rem 0.75rem;
+    font-size: 1rem;
     font-family: inherit;
-    color: inherit;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 4px;
-    min-height: 44px;
-    /* Touch target */
-}
+    color: var(--ff-input-text);
+    background: var(--ff-input-bg);
+    border: 1px solid var(--ff-input-border);
+    border-radius: var(--ff-radius-sm);
+    transition: border-color var(--ff-transition-fast), box-shadow var(--ff-transition-fast);
+  }
 
-@media (min-width: 768px) {
+  .ff-textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
 
-    .ff-input,
-    .ff-select {
-        max-width: 400px;
-        /* Constrain on desktop */
-    }
+  .ff-select option {
+    background: var(--ff-surface-elevated);
+    color: var(--ff-text);
+  }
 
-    .ff-input,
-    .ff-select,
-    .ff-textarea {
-        font-size: 1rem;
-        /* Can be smaller on desktop */
-    }
-}
+  .ff-input::placeholder,
+  .ff-textarea::placeholder {
+    color: var(--ff-text-muted);
+    opacity: 0.75;
+  }
 
-.ff-input:focus,
-.ff-select:focus,
-.ff-textarea:focus {
-    outline: 2px solid var(--highlight-color, #fff);
-    outline-offset: 2px;
-    border-color: var(--highlight-color, #fff);
-}
+  .ff-input:focus,
+  .ff-select:focus,
+  .ff-textarea:focus {
+    border-color: var(--ff-accent);
+    outline: 2px solid var(--ff-focus-ring);
+    outline-offset: 1px;
+  }
 
-.ff-input:disabled,
-.ff-select:disabled,
-.ff-textarea:disabled {
-    opacity: 0.5;
+  .ff-input:disabled,
+  .ff-select:disabled,
+  .ff-textarea:disabled {
+    opacity: 0.45;
     cursor: not-allowed;
-}
+  }
 
-/* Checkboxes and Radios - Touch Friendly */
-.ff-form-check {
+  /* Validation States */
+  .ff-input.is-invalid,
+  .ff-select.is-invalid,
+  .ff-textarea.is-invalid {
+    border-color: var(--ff-danger);
+  }
+
+  .ff-input.is-valid,
+  .ff-select.is-valid,
+  .ff-textarea.is-valid {
+    border-color: var(--ff-success);
+  }
+
+  .ff-form-text {
+    display: block;
+    font-size: var(--ff-font-size-xs);
+    color: var(--ff-text-muted);
+    margin-top: 0.3rem;
+  }
+
+  .ff-invalid-feedback {
+    color: var(--ff-danger);
+    font-size: var(--ff-font-size-xs);
+    margin-top: 0.3rem;
+  }
+
+  .ff-valid-feedback {
+    color: var(--ff-success);
+    font-size: var(--ff-font-size-xs);
+    margin-top: 0.3rem;
+  }
+
+  /* Checkboxes & Radios */
+  .ff-form-check {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
-    min-height: 44px;
-    /* Touch target */
-}
+    gap: 0.65rem;
+    margin-bottom: 0.55rem;
+    min-height: 36px;
+  }
 
-.ff-form-check-input {
+  .ff-form-check-input {
     width: 20px;
     height: 20px;
     margin: 0;
     cursor: pointer;
     flex-shrink: 0;
-    /* Prevent squishing */
-}
-
-.ff-form-check-label {
-    cursor: pointer;
-    user-select: none;
-    line-height: 1.5;
-    display: flex;
-    align-items: center;
-}
-
-/* Custom checkbox styling */
-input[type="checkbox"].ff-form-check-input {
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
-    background: rgba(0, 0, 0, 0.3);
-    border: 2px solid rgba(255, 255, 255, 0.5);
-    border-radius: 3px;
+    background: var(--ff-input-bg);
+    border: 2px solid var(--ff-input-border);
     position: relative;
-}
+    transition: background var(--ff-transition-fast), border-color var(--ff-transition-fast);
+  }
 
-input[type="checkbox"].ff-form-check-input:checked {
-    background: var(--highlight-color, #fff);
-    border-color: var(--highlight-color, #fff);
-}
+  input[type="checkbox"].ff-form-check-input {
+    border-radius: var(--ff-radius-xs);
+  }
 
-input[type="checkbox"].ff-form-check-input:checked::after {
-    content: "✓";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: #000;
-    font-size: 14px;
-    font-weight: bold;
-}
+  input[type="checkbox"].ff-form-check-input:checked {
+    background: var(--ff-accent);
+    border-color: var(--ff-accent);
+  }
 
-/* Custom radio styling */
-input[type="radio"].ff-form-check-input {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    background: rgba(0, 0, 0, 0.3);
-    border: 2px solid rgba(255, 255, 255, 0.5);
-    border-radius: 50%;
-    position: relative;
-}
-
-input[type="radio"].ff-form-check-input:checked {
-    border-color: var(--highlight-color, #fff);
-}
-
-input[type="radio"].ff-form-check-input:checked::after {
+  input[type="checkbox"].ff-form-check-input:checked::after {
     content: "";
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 10px;
-    height: 10px;
-    background: var(--highlight-color, #fff);
+    left: 5px;
+    top: 1px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--ff-accent-contrast);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+  }
+
+  input[type="radio"].ff-form-check-input {
     border-radius: 50%;
-}
+  }
 
-/* Focus states for accessibility */
-input[type="checkbox"].ff-form-check-input:focus,
-input[type="radio"].ff-form-check-input:focus {
-    outline: 2px solid var(--highlight-color, #fff);
-    outline-offset: 2px;
-}
+  input[type="radio"].ff-form-check-input:checked {
+    border-color: var(--ff-accent);
+  }
 
-/* Form groups */
-.ff-form-group {
-    margin-bottom: 20px;
-}
+  input[type="radio"].ff-form-check-input:checked::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    background: var(--ff-accent);
+    border-radius: 50%;
+  }
 
-.ff-form-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-}
+  .ff-form-check-label {
+    cursor: pointer;
+    user-select: none;
+    color: var(--ff-text);
+  }
 
-/* Helper text */
-.ff-form-text {
-    font-size: 0.875em;
-    opacity: 0.7;
-    margin-top: 4px;
-}
+  /* Cross-Browser Range Sliders (Chromium, Safari, Firefox) */
+  input[type="range"].ff-range {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    background: transparent;
+    cursor: pointer;
+    margin: 0;
+  }
 
-/* Validation states */
-.ff-input.is-invalid,
-.ff-select.is-invalid,
-.ff-textarea.is-invalid {
-    border-color: #ff4444;
-}
+  input[type="range"].ff-range::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 7px;
+    background: var(--ff-slider-track);
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-xs);
+  }
 
-.ff-input.is-valid,
-.ff-select.is-valid,
-.ff-textarea.is-valid {
-    border-color: #44ff44;
-}
+  input[type="range"].ff-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -5.5px;
+    background: var(--ff-slider-thumb);
+    border: 2px solid var(--ff-slider-thumb-border);
+    border-radius: var(--ff-radius-xs);
+    box-shadow: var(--ff-shadow-sm);
+    cursor: pointer;
+  }
 
-.ff-invalid-feedback {
-    color: #ff4444;
-    font-size: 0.875em;
-    margin-top: 4px;
-}
+  input[type="range"].ff-range::-moz-range-track {
+    width: 100%;
+    height: 7px;
+    background: var(--ff-slider-track);
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-xs);
+  }
 
-.ff-valid-feedback {
-    color: #44ff44;
-    font-size: 0.875em;
-    margin-top: 4px;
+  input[type="range"].ff-range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: var(--ff-slider-thumb);
+    border: 2px solid var(--ff-slider-thumb-border);
+    border-radius: var(--ff-radius-xs);
+    box-shadow: var(--ff-shadow-sm);
+    cursor: pointer;
+  }
 }
