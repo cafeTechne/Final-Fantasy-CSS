@@ -524,14 +524,6 @@
     border-color: var(--ff-danger);
     color: var(--ff-danger);
   }
-
-  /* FF13 Paradigm Role Badges */
-  .ff-badge-com { background: rgba(220, 48, 48, 0.22); border-color: #f05050; color: #ff8a8a; }
-  .ff-badge-rav { background: rgba(42, 130, 240, 0.22); border-color: #4ea0ff; color: #8ac6ff; }
-  .ff-badge-sen { background: rgba(235, 185, 30, 0.22); border-color: #f0c238; color: #ffe078; }
-  .ff-badge-sab { background: rgba(155, 72, 235, 0.22); border-color: #b46eff; color: #d6adff; }
-  .ff-badge-syn { background: rgba(230, 72, 165, 0.22); border-color: #f472c0; color: #ffaae0; }
-  .ff-badge-med { background: rgba(42, 196, 108, 0.22); border-color: #46dc88; color: #86f2b4; }
 }
 
 
@@ -2118,7 +2110,7 @@
 
 
 
-/* Game-Specific RPG Components */
+/* Shared RPG Components */
 /* === css/components/ff-battle-menu.css === */
 /* Final Fantasy CSS — Battle Command Menu & Controllable ATB Gauge */
 
@@ -2169,184 +2161,6 @@
     0% { width: 0%; }
     85% { width: 100%; }
     100% { width: 100%; }
-  }
-}
-
-
-/* === css/components/ff-materia.css === */
-/* Final Fantasy CSS — FF7 Materia Slots (Linked Pairs + Mastery Stars) */
-
-@layer ff.components {
-  .ff-materia-container {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .ff-materia-slots {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.35rem 0.5rem;
-    border-radius: 999px;
-    background: #1a1d26;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
-    position: relative;
-  }
-
-  .ff-materia-slots.linked {
-    gap: 1.05rem;
-  }
-
-  .ff-materia-slots.linked::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 1.15rem;
-    height: 5px;
-    background: linear-gradient(180deg, #b8c0ce 0%, #5c6472 55%, #30343c 100%);
-    border-top: 1px solid rgba(255, 255, 255, 0.35);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.75);
-    z-index: 0;
-  }
-
-  .ff-materia-slot {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 40% 40%, #242834 0%, #090b10 100%);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    position: relative;
-    z-index: 1;
-    transition: transform var(--ff-transition-fast), box-shadow var(--ff-transition-fast);
-  }
-
-  .ff-materia-slot:hover {
-    transform: scale(1.12);
-  }
-
-  /* Authentic 5 FF7 Materia Orbs: Magic (Green), Support (Blue), Command (Yellow), Independent (Purple), Summon (Red) */
-  .ff-materia-slot.filled-green,
-  .ff-materia-slot.ff-materia-magic {
-    background: radial-gradient(circle at 32% 28%, #c6ffce 0%, #28cc50 48%, #044a18 100%);
-    border-color: #7eff9a;
-    box-shadow: 0 0 8px rgba(48, 224, 96, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
-  }
-
-  .ff-materia-slot.filled-blue,
-  .ff-materia-slot.ff-materia-support {
-    background: radial-gradient(circle at 32% 28%, #cce8ff 0%, #2b82ff 48%, #072268 100%);
-    border-color: #82c4ff;
-    box-shadow: 0 0 8px rgba(64, 152, 255, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
-  }
-
-  .ff-materia-slot.filled-yellow,
-  .ff-materia-slot.ff-materia-command {
-    background: radial-gradient(circle at 32% 28%, #fff8c2 0%, #f0c218 48%, #6e4e04 100%);
-    border-color: #ffe878;
-    box-shadow: 0 0 8px rgba(245, 206, 48, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
-  }
-
-  .ff-materia-slot.filled-purple,
-  .ff-materia-slot.ff-materia-independent {
-    background: radial-gradient(circle at 32% 28%, #f4c8ff 0%, #a842e8 48%, #3c0a68 100%);
-    border-color: #df9eff;
-    box-shadow: 0 0 8px rgba(186, 86, 245, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
-  }
-
-  .ff-materia-slot.filled-red,
-  .ff-materia-slot.ff-materia-summon {
-    background: radial-gradient(circle at 32% 28%, #ffc8c8 0%, #e83232 48%, #5e0808 100%);
-    border-color: #ff8a8a;
-    box-shadow: 0 0 8px rgba(242, 62, 62, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
-  }
-
-  /* Mastery Star Pips */
-  .ff-materia-detail {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--ff-space-3);
-    padding: 0.45rem 0.65rem;
-    background: var(--ff-surface);
-    border: 1px solid var(--ff-border-subtle);
-    border-radius: var(--ff-radius-xs);
-    font-size: var(--ff-font-size-sm);
-  }
-
-  .ff-materia-stars {
-    display: inline-flex;
-    gap: 2px;
-    color: #ffd84a;
-    letter-spacing: 1px;
-    font-size: 0.9rem;
-  }
-
-  .ff-materia-stars .is-empty {
-    opacity: 0.28;
-  }
-}
-
-
-/* === css/components/ff-junction.css === */
-/* Final Fantasy CSS — FF8 Junction Panel (Stock Counts & Stat Deltas) */
-
-@layer ff.components {
-  .ff-junction-display {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--ff-border-color);
-    border-radius: var(--ff-radius-xs);
-    background: var(--ff-surface);
-    font-family: var(--ff-font-mono);
-    font-variant-numeric: tabular-nums;
-    overflow: hidden;
-  }
-
-  .ff-junction-row {
-    display: grid;
-    grid-template-columns: 3.5rem 1fr auto auto;
-    align-items: center;
-    gap: var(--ff-space-2);
-    padding: 0.45rem 0.75rem;
-    border-bottom: 1px solid var(--ff-border-subtle);
-    font-size: var(--ff-font-size-sm);
-  }
-
-  .ff-junction-row:last-child {
-    border-bottom: none;
-  }
-
-  .ff-junction-stat {
-    color: var(--ff-text-heading);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .ff-junction-spell {
-    color: var(--ff-text);
-    font-weight: 600;
-  }
-
-  .ff-junction-stock {
-    color: var(--ff-text-muted);
-    font-size: var(--ff-font-size-xs);
-  }
-
-  .ff-junction-delta {
-    font-size: var(--ff-font-size-xs);
-    font-weight: 700;
-    color: var(--ff-success);
-  }
-
-  .ff-junction-delta.is-down {
-    color: var(--ff-danger);
   }
 }
 
@@ -2590,9 +2404,9 @@
 
 /* 3. Themes (also available individually in dist/themes/) */
 /* === css/themes/ff1.css === */
-/* Final Fantasy I Theme — Authentic 8-Bit NES & Pixel Remaster Style
-   Default: Classic NES Pure Black (#000000) with crisp white stepped pixel frame.
-   Optional Variant: add `.theme-ff1-blue` or `data-ff-variant="blue"` for GBA/Pixel Remaster Blue (#0000BC). */
+/* Final Fantasy I Theme — Authentic 8-Bit NES Blue Window Style
+   Classic solid NES royal blue (#0000BC) windows, crisp stepped white pixel border,
+   and white pixel typography. */
 
 @layer ff.themes {
   .theme-ff1,
@@ -2605,15 +2419,15 @@
     --ff-letter-spacing: 0.03em;
 
     --ff-canvas-bg: #000000;
-    --ff-window-bg: #000000;
-    --ff-window-frame-bg: #000000;
-    --ff-surface: #0a0a14;
-    --ff-surface-elevated: #000000;
-    --ff-surface-hover: rgba(252, 252, 48, 0.16);
-    --ff-surface-active: rgba(252, 252, 48, 0.25);
+    --ff-window-bg: #0000bc;
+    --ff-window-frame-bg: #0000bc;
+    --ff-surface: #00008c;
+    --ff-surface-elevated: #0000bc;
+    --ff-surface-hover: rgba(255, 255, 255, 0.18);
+    --ff-surface-active: rgba(255, 255, 255, 0.28);
 
     --ff-border-color: #ffffff;
-    --ff-border-subtle: rgba(255, 255, 255, 0.45);
+    --ff-border-subtle: rgba(255, 255, 255, 0.55);
     --ff-border-outer: #000000;
     --ff-border-inner: #ffffff;
     --ff-radius-xs: 0px;
@@ -2621,7 +2435,7 @@
     --ff-radius-md: 0px;
     --ff-radius-window: 0px;
 
-    /* Stepped 8-bit double pixel border */
+    /* Stepped 8-bit white pixel border over black outer outline */
     --ff-window-shadow:
       0 -3px 0 0 #ffffff,
       0 3px 0 0 #ffffff,
@@ -2637,8 +2451,8 @@
     --ff-shadow-lg: 6px 6px 0 #000000;
 
     --ff-text: #ffffff;
-    --ff-text-muted: #c8c8d8;
-    --ff-text-heading: #fcfc30;
+    --ff-text-muted: #d8dcff;
+    --ff-text-heading: #ffffff;
     --ff-text-shadow: none;
     --ff-accent: #fcfc30;
     --ff-accent-contrast: #000000;
@@ -2646,28 +2460,18 @@
     --ff-focus-ring: #fcfc30;
 
     --ff-hp-fill: #f83800;
-    --ff-mp-fill: #00a844;
+    --ff-mp-fill: #00d848;
     --ff-atb-fill: #fcfc30;
     --ff-limit-fill: linear-gradient(90deg, #f83800, #fcfc30, #3cbcfc);
 
-    --ff-input-bg: #000000;
+    --ff-input-bg: #000078;
     --ff-input-border: #ffffff;
-    --ff-slider-track: #000000;
-    --ff-slider-thumb: #fcfc30;
-    --ff-slider-thumb-border: #ffffff;
+    --ff-slider-track: #000078;
+    --ff-slider-thumb: #ffffff;
+    --ff-slider-thumb-border: #000000;
 
     --ff-cursor-icon: var(--ff-cursor-pixel);
     --ff-cursor-size: 18px;
-  }
-
-  /* Optional Classic Blue (GBA / Pixel Remaster) Variant */
-  .theme-ff1.theme-ff1-blue,
-  [data-ff-theme="ff1"][data-ff-variant="blue"] {
-    --ff-window-bg: #0000bc;
-    --ff-window-frame-bg: #0000bc;
-    --ff-surface: #00008c;
-    --ff-surface-elevated: #0000bc;
-    --ff-input-bg: #000078;
   }
 
   :is(.theme-ff1, [data-ff-theme="ff1"]) .ff-window {
@@ -2689,8 +2493,8 @@
   }
 
   :is(.theme-ff1, [data-ff-theme="ff1"]) .ff-navbar .ff-nav-link.active {
-    background: var(--ff-accent);
-    color: #000000;
+    background: #ffffff;
+    color: #0000bc;
     border-color: #ffffff;
   }
 }
@@ -2886,7 +2690,129 @@
 /* === css/themes/ff7.css === */
 /* Final Fantasy VII Theme — Authentic PS1 Gouraud 4-Corner Gradient & Metallic Bevel
    Signature feature: customize all 4 window corners independently via
-   --ff7-tl, --ff7-tr, --ff7-bl, --ff7-br (matching FF7's Config Window Color menu!). */
+   --ff7-tl, --ff7-tr, --ff7-bl, --ff7-br (matching FF7's Config Window Color menu!).
+   Includes FF7-exclusive Materia Slot component styles. */
+
+/* === css/components/ff-materia.css === */
+/* Final Fantasy CSS — FF7 Materia Slots (Linked Pairs + Mastery Stars) */
+
+@layer ff.components {
+  .ff-materia-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .ff-materia-slots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 999px;
+    background: #1a1d26;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
+    position: relative;
+  }
+
+  .ff-materia-slots.linked {
+    gap: 1.05rem;
+  }
+
+  .ff-materia-slots.linked::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 1.15rem;
+    height: 5px;
+    background: linear-gradient(180deg, #b8c0ce 0%, #5c6472 55%, #30343c 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.75);
+    z-index: 0;
+  }
+
+  .ff-materia-slot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #242834 0%, #090b10 100%);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    position: relative;
+    z-index: 1;
+    transition: transform var(--ff-transition-fast), box-shadow var(--ff-transition-fast);
+  }
+
+  .ff-materia-slot:hover {
+    transform: scale(1.12);
+  }
+
+  /* Authentic 5 FF7 Materia Orbs: Magic (Green), Support (Blue), Command (Yellow), Independent (Purple), Summon (Red) */
+  .ff-materia-slot.filled-green,
+  .ff-materia-slot.ff-materia-magic {
+    background: radial-gradient(circle at 32% 28%, #c6ffce 0%, #28cc50 48%, #044a18 100%);
+    border-color: #7eff9a;
+    box-shadow: 0 0 8px rgba(48, 224, 96, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .ff-materia-slot.filled-blue,
+  .ff-materia-slot.ff-materia-support {
+    background: radial-gradient(circle at 32% 28%, #cce8ff 0%, #2b82ff 48%, #072268 100%);
+    border-color: #82c4ff;
+    box-shadow: 0 0 8px rgba(64, 152, 255, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .ff-materia-slot.filled-yellow,
+  .ff-materia-slot.ff-materia-command {
+    background: radial-gradient(circle at 32% 28%, #fff8c2 0%, #f0c218 48%, #6e4e04 100%);
+    border-color: #ffe878;
+    box-shadow: 0 0 8px rgba(245, 206, 48, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .ff-materia-slot.filled-purple,
+  .ff-materia-slot.ff-materia-independent {
+    background: radial-gradient(circle at 32% 28%, #f4c8ff 0%, #a842e8 48%, #3c0a68 100%);
+    border-color: #df9eff;
+    box-shadow: 0 0 8px rgba(186, 86, 245, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .ff-materia-slot.filled-red,
+  .ff-materia-slot.ff-materia-summon {
+    background: radial-gradient(circle at 32% 28%, #ffc8c8 0%, #e83232 48%, #5e0808 100%);
+    border-color: #ff8a8a;
+    box-shadow: 0 0 8px rgba(242, 62, 62, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Mastery Star Pips */
+  .ff-materia-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ff-space-3);
+    padding: 0.45rem 0.65rem;
+    background: var(--ff-surface);
+    border: 1px solid var(--ff-border-subtle);
+    border-radius: var(--ff-radius-xs);
+    font-size: var(--ff-font-size-sm);
+  }
+
+  .ff-materia-stars {
+    display: inline-flex;
+    gap: 2px;
+    color: #ffd84a;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+  }
+
+  .ff-materia-stars .is-empty {
+    opacity: 0.28;
+  }
+}
+
+
 
 @layer ff.themes {
   .theme-ff7,
@@ -2990,7 +2916,67 @@
 /* === css/themes/ff8.css === */
 /* Final Fantasy VIII Theme — Authentic SeeD Brushed Gunmetal & Silver Tactical UI
    Faithful to PS1 FF8: cool steel-grey metallic panels, razor-thin bevels,
-   subtle scanline texture, crisp white text with drop shadow, and pale gold/amber highlights. */
+   subtle scanline texture, crisp white text with drop shadow, and pale gold/amber highlights.
+   Includes FF8-exclusive Junction Display component styles. */
+
+/* === css/components/ff-junction.css === */
+/* Final Fantasy CSS — FF8 Junction Panel (Stock Counts & Stat Deltas) */
+
+@layer ff.components {
+  .ff-junction-display {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--ff-border-color);
+    border-radius: var(--ff-radius-xs);
+    background: var(--ff-surface);
+    font-family: var(--ff-font-mono);
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+  }
+
+  .ff-junction-row {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto auto;
+    align-items: center;
+    gap: var(--ff-space-2);
+    padding: 0.45rem 0.75rem;
+    border-bottom: 1px solid var(--ff-border-subtle);
+    font-size: var(--ff-font-size-sm);
+  }
+
+  .ff-junction-row:last-child {
+    border-bottom: none;
+  }
+
+  .ff-junction-stat {
+    color: var(--ff-text-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .ff-junction-spell {
+    color: var(--ff-text);
+    font-weight: 600;
+  }
+
+  .ff-junction-stock {
+    color: var(--ff-text-muted);
+    font-size: var(--ff-font-size-xs);
+  }
+
+  .ff-junction-delta {
+    font-size: var(--ff-font-size-xs);
+    font-weight: 700;
+    color: var(--ff-success);
+  }
+
+  .ff-junction-delta.is-down {
+    color: var(--ff-danger);
+  }
+}
+
+
 
 @layer ff.themes {
   .theme-ff8,

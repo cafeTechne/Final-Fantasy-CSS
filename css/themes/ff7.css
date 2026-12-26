@@ -1,6 +1,9 @@
 /* Final Fantasy VII Theme — Authentic PS1 Gouraud 4-Corner Gradient & Metallic Bevel
    Signature feature: customize all 4 window corners independently via
-   --ff7-tl, --ff7-tr, --ff7-bl, --ff7-br (matching FF7's Config Window Color menu!). */
+   --ff7-tl, --ff7-tr, --ff7-bl, --ff7-br (matching FF7's Config Window Color menu!).
+   Includes FF7-exclusive Materia Slot component styles. */
+
+@import url("../components/ff-materia.css");
 
 @layer ff.themes {
   .theme-ff7,

@@ -1,6 +1,9 @@
 /* Final Fantasy VIII Theme — Authentic SeeD Brushed Gunmetal & Silver Tactical UI
    Faithful to PS1 FF8: cool steel-grey metallic panels, razor-thin bevels,
-   subtle scanline texture, crisp white text with drop shadow, and pale gold/amber highlights. */
+   subtle scanline texture, crisp white text with drop shadow, and pale gold/amber highlights.
+   Includes FF8-exclusive Junction Display component styles. */
+
+@import url("../components/ff-junction.css");
 
 @layer ff.themes {
   .theme-ff8,

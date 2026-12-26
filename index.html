@@ -115,7 +115,7 @@
                   </div>
                 </div>
 
-                <div class="ff-card">
+                <div class="ff-card" id="demo-special-gauge-card">
                   <div class="ff-card-header">
                     <span id="demo-limit-label">Limit Break</span>
                     <span class="ff-badge ff-badge-accent" id="demo-limit-val">READY!</span>
@@ -141,25 +141,30 @@
         </div>
       </section>
 
-      <!-- 2. Game-Specific RPG Components -->
+      <!-- 2. Game-Specific RPG Components (Strictly Scoped to Active Game) -->
       <section class="demo-section" id="sec-rpg">
-        <div class="demo-section-label">02 / Signature RPG Components</div>
+        <div class="demo-section-label" id="demo-rpg-section-label">02 / Game-Specific RPG Components — FF VII</div>
         <div class="ff-window">
           <div class="ff-window-content">
-            <div class="ff-grid ff-grid-3">
-              <!-- Battle Menu -->
+            <div class="ff-grid ff-grid-2">
+              <!-- Battle Command Menu (adapts per game: Turn-Based in FF1, ATB in FF4-13, Real-Time in FF15) -->
               <div class="ff-card">
-                <div class="ff-card-header">Battle Menu (ATB)</div>
+                <div class="ff-card-header">
+                  <span id="demo-battle-title">Battle Menu (ATB)</span>
+                  <span class="ff-badge" id="demo-battle-mode-badge">ATB</span>
+                </div>
                 <div class="ff-battle-menu">
-                  <div class="ff-atb-header">
-                    <span>ATB Gauge</span>
-                    <span id="demo-atb-val">100%</span>
+                  <div id="demo-atb-controls">
+                    <div class="ff-atb-header">
+                      <span id="demo-atb-label">ATB Gauge</span>
+                      <span id="demo-atb-val">100%</span>
+                    </div>
+                    <div class="ff-atb-gauge is-ready ff-mb-2" id="demo-atb-gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                      <div class="ff-atb-bar" style="--ff-atb: 100%;"></div>
+                    </div>
+                    <input type="range" class="ff-range ff-mb-2" id="demo-atb-slider" min="0" max="100" value="100" aria-label="Control ATB gauge">
                   </div>
-                  <div class="ff-atb-gauge is-ready" id="demo-atb-gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
-                    <div class="ff-atb-bar" style="--ff-atb: 100%;"></div>
-                  </div>
-                  <input type="range" class="ff-range ff-mb-2" id="demo-atb-slider" min="0" max="100" value="100" aria-label="Control ATB gauge">
-                  <ul class="ff-list-group" role="listbox" aria-label="Battle Commands">
+                  <ul class="ff-list-group" id="demo-battle-commands" role="listbox" aria-label="Battle Commands">
                     <li class="ff-list-group-item active" role="option" aria-selected="true" tabindex="0">Attack</li>
                     <li class="ff-list-group-item" role="option" aria-selected="false" tabindex="0">Magic <span class="ff-badge">MP</span></li>
                     <li class="ff-list-group-item" role="option" aria-selected="false" tabindex="0">Summon</li>
@@ -168,9 +173,58 @@
                 </div>
               </div>
 
-              <!-- FF7 Materia -->
-              <div class="ff-card">
-                <div class="ff-card-header">Materia Slots (FF VII)</div>
+              <!-- FF1 Exclusive: Classic NES Spell Charges -->
+              <div class="ff-card ff-hidden" data-game-only="ff1">
+                <div class="ff-card-header">
+                  <span>Spell Charges (FF I)</span>
+                  <span class="ff-badge">LV 1–8</span>
+                </div>
+                <div class="ff-stack">
+                  <div class="ff-between"><span>LV 1 · CURE / HARM / FOG</span><span class="ff-badge">9 / 9</span></div>
+                  <div class="ff-between"><span>LV 2 · INVS / MUTE / ALIT</span><span class="ff-badge">8 / 9</span></div>
+                  <div class="ff-between"><span>LV 3 · CUR2 / HRM2 / AFIR</span><span class="ff-badge">7 / 8</span></div>
+                  <div class="ff-between"><span>LV 4 · PURE / FEAR / AICE</span><span class="ff-badge">5 / 6</span></div>
+                  <p class="ff-form-text ff-m-0">Original NES FF I used per-level spell charges rather than a pooled MP bar or ATB gauge.</p>
+                </div>
+              </div>
+
+              <!-- FF4 Exclusive: Row Formation & Dual-Hand Equip -->
+              <div class="ff-card ff-hidden" data-game-only="ff4">
+                <div class="ff-card-header">
+                  <span>Row &amp; Equipment (FF IV)</span>
+                  <span class="ff-badge">SNES</span>
+                </div>
+                <div class="ff-stack">
+                  <div class="ff-between"><span>Cecil · Excalibur / Aegis</span><span class="ff-badge ff-badge-accent">FRONT</span></div>
+                  <div class="ff-between"><span>Kain · Holy Lance</span><span class="ff-badge ff-badge-accent">FRONT</span></div>
+                  <div class="ff-between"><span>Rosa · Artemis Bow</span><span class="ff-badge ff-badge-info">BACK</span></div>
+                  <p class="ff-form-text ff-m-0">FF IV introduced the Active Time Battle (ATB) system and 5-member Front/Back row formations.</p>
+                </div>
+              </div>
+
+              <!-- FF6 Exclusive: Esper Magicite & Relics -->
+              <div class="ff-card ff-hidden" data-game-only="ff6">
+                <div class="ff-card-header">
+                  <span>Esper &amp; Relics (FF VI)</span>
+                  <span class="ff-badge">MAGICITE</span>
+                </div>
+                <div class="ff-stack">
+                  <div class="ff-between"><span>Equipped Esper</span><strong>Bahamut (HP +50%)</strong></div>
+                  <div>
+                    <div class="ff-vital-label"><span class="ff-vital-key">Learning: Flare</span><span>78%</span></div>
+                    <div class="ff-progress mp"><div class="ff-progress-bar" style="--ff-progress: 78%;"></div></div>
+                  </div>
+                  <div class="ff-between"><span>Relic 1</span><span class="ff-badge ff-badge-accent">Ribbon</span></div>
+                  <div class="ff-between"><span>Relic 2</span><span class="ff-badge ff-badge-info">Economizer</span></div>
+                </div>
+              </div>
+
+              <!-- FF7 Exclusive: Materia Slots -->
+              <div class="ff-card" data-game-only="ff7">
+                <div class="ff-card-header">
+                  <span>Materia Slots (FF VII Only)</span>
+                  <span class="ff-badge ff-badge-accent">ff7.min.css</span>
+                </div>
                 <div class="ff-stack">
                   <div class="ff-materia-container">
                     <div class="ff-materia-slots linked" aria-label="Linked Materia pair">
@@ -202,10 +256,13 @@
                 </div>
               </div>
 
-              <!-- FF8 Junction & FF13 Paradigms -->
-              <div class="ff-card">
-                <div class="ff-card-header">Junction &amp; Paradigm Roles</div>
-                <div class="ff-junction-display ff-mb-3">
+              <!-- FF8 Exclusive: Junction System -->
+              <div class="ff-card ff-hidden" data-game-only="ff8">
+                <div class="ff-card-header">
+                  <span>Junction System (FF VIII Only)</span>
+                  <span class="ff-badge ff-badge-accent">ff8.min.css</span>
+                </div>
+                <div class="ff-junction-display">
                   <div class="ff-junction-row">
                     <span class="ff-junction-stat">HP</span>
                     <span class="ff-junction-spell">Full-Life</span>
@@ -231,34 +288,85 @@
                     <span class="ff-junction-delta is-down">-4</span>
                   </div>
                 </div>
-                <div class="ff-flex ff-wrap ff-gap-1">
-                  <span class="ff-badge ff-badge-com">COM</span>
-                  <span class="ff-badge ff-badge-rav">RAV</span>
-                  <span class="ff-badge ff-badge-sen">SEN</span>
-                  <span class="ff-badge ff-badge-sab">SAB</span>
-                  <span class="ff-badge ff-badge-syn">SYN</span>
-                  <span class="ff-badge ff-badge-med">MED</span>
+              </div>
+
+              <!-- FF9 Exclusive: Ability Stones & AP Mastery -->
+              <div class="ff-card ff-hidden" data-game-only="ff9">
+                <div class="ff-card-header">
+                  <span>Ability Stones (FF IX)</span>
+                  <span class="ff-badge ff-badge-accent">42 / 50 STONES</span>
+                </div>
+                <div class="ff-stack">
+                  <div class="ff-between"><span>Auto-Haste (9 Stones)</span><span class="ff-badge ff-badge-accent">&#9733; MASTER</span></div>
+                  <div class="ff-between"><span>Bandit (5 Stones)</span><span class="ff-badge ff-badge-accent">&#9733; MASTER</span></div>
+                  <div>
+                    <div class="ff-vital-label"><span class="ff-vital-key">MP Attack</span><span>80 / 100 AP</span></div>
+                    <div class="ff-progress mp"><div class="ff-progress-bar" style="--ff-progress: 80%;"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FF13 Exclusive: Paradigm Deck -->
+              <div class="ff-card ff-hidden" data-game-only="ff13">
+                <div class="ff-card-header">
+                  <span>Paradigm Deck (FF XIII Only)</span>
+                  <span class="ff-badge ff-badge-accent">ff13.min.css</span>
+                </div>
+                <div class="ff-stack">
+                  <div class="ff-between">
+                    <strong>Relentless Assault</strong>
+                    <div class="ff-flex ff-gap-1">
+                      <span class="ff-badge ff-badge-com">COM</span>
+                      <span class="ff-badge ff-badge-rav">RAV</span>
+                      <span class="ff-badge ff-badge-rav">RAV</span>
+                    </div>
+                  </div>
+                  <div class="ff-between">
+                    <strong>Delta Attack</strong>
+                    <div class="ff-flex ff-gap-1">
+                      <span class="ff-badge ff-badge-com">COM</span>
+                      <span class="ff-badge ff-badge-rav">RAV</span>
+                      <span class="ff-badge ff-badge-sen">SEN</span>
+                    </div>
+                  </div>
+                  <div class="ff-between">
+                    <strong>Combat Clinic</strong>
+                    <div class="ff-flex ff-gap-1">
+                      <span class="ff-badge ff-badge-sen">SEN</span>
+                      <span class="ff-badge ff-badge-med">MED</span>
+                      <span class="ff-badge ff-badge-med">MED</span>
+                    </div>
+                  </div>
+                  <div class="ff-flex ff-wrap ff-gap-1">
+                    <span class="ff-badge ff-badge-sab">SAB</span>
+                    <span class="ff-badge ff-badge-syn">SYN</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FF15 Exclusive: Royal Arms Weapon Wheel -->
+              <div class="ff-card ff-hidden" data-game-only="ff15">
+                <div class="ff-card-header">
+                  <span>Weapon Wheel &amp; Royal Arms (FF XV)</span>
+                  <span class="ff-badge ff-badge-accent">EQUIPPED</span>
+                </div>
+                <div class="ff-stack">
+                  <div class="ff-between"><span>&#9650; Ultima Blade</span><span class="ff-badge ff-badge-info">ATK 364</span></div>
+                  <div class="ff-between"><span>&#9654; Sword of the Wise</span><span class="ff-badge ff-badge-accent">ROYAL ARM</span></div>
+                  <div class="ff-between"><span>&#9660; Axe of the Conqueror</span><span class="ff-badge ff-badge-accent">ROYAL ARM</span></div>
+                  <div class="ff-between"><span>&#9664; Tricast Firaga</span><span class="ff-badge">ELEMANCY</span></div>
                 </div>
               </div>
             </div>
 
             <details class="demo-code">
               <summary>
-                <span>View HTML — RPG Components</span>
+                <span>View HTML — Game-Specific Import</span>
                 <button type="button" class="ff-btn ff-btn-sm demo-copy-btn" data-copy-target="code-rpg">Copy</button>
               </summary>
-              <pre><code id="code-rpg">&lt;div class="ff-window"&gt;
-  &lt;div class="ff-window-content"&gt;
-    &lt;div class="ff-dialogue"&gt;
-      &lt;div class="ff-dialogue-portrait"&gt;CL&lt;/div&gt;
-      &lt;div class="ff-dialogue-body"&gt;
-        &lt;div class="ff-dialogue-speaker"&gt;Cloud&lt;/div&gt;
-        &lt;p class="ff-dialogue-text"&gt;Let's mosey.&lt;/p&gt;
-      &lt;/div&gt;
-      &lt;span class="ff-dialogue-next"&gt;▼&lt;/span&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+              <pre><code id="code-rpg">&lt;!-- Load core + only the game theme you want (Materia ships only in ff7.min.css!) --&gt;
+&lt;link rel="stylesheet" href="dist/core.min.css"&gt;
+&lt;link rel="stylesheet" href="dist/themes/ff7.min.css"&gt;</code></pre>
             </details>
           </div>
         </div>

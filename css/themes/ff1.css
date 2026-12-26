@@ -1,6 +1,6 @@
-/* Final Fantasy I Theme — Authentic 8-Bit NES & Pixel Remaster Style
-   Default: Classic NES Pure Black (#000000) with crisp white stepped pixel frame.
-   Optional Variant: add `.theme-ff1-blue` or `data-ff-variant="blue"` for GBA/Pixel Remaster Blue (#0000BC). */
+/* Final Fantasy I Theme — Authentic 8-Bit NES Blue Window Style
+   Classic solid NES royal blue (#0000BC) windows, crisp stepped white pixel border,
+   and white pixel typography. */
 
 @layer ff.themes {
   .theme-ff1,
@@ -13,15 +13,15 @@
     --ff-letter-spacing: 0.03em;
 
     --ff-canvas-bg: #000000;
-    --ff-window-bg: #000000;
-    --ff-window-frame-bg: #000000;
-    --ff-surface: #0a0a14;
-    --ff-surface-elevated: #000000;
-    --ff-surface-hover: rgba(252, 252, 48, 0.16);
-    --ff-surface-active: rgba(252, 252, 48, 0.25);
+    --ff-window-bg: #0000bc;
+    --ff-window-frame-bg: #0000bc;
+    --ff-surface: #00008c;
+    --ff-surface-elevated: #0000bc;
+    --ff-surface-hover: rgba(255, 255, 255, 0.18);
+    --ff-surface-active: rgba(255, 255, 255, 0.28);
 
     --ff-border-color: #ffffff;
-    --ff-border-subtle: rgba(255, 255, 255, 0.45);
+    --ff-border-subtle: rgba(255, 255, 255, 0.55);
     --ff-border-outer: #000000;
     --ff-border-inner: #ffffff;
     --ff-radius-xs: 0px;
@@ -29,7 +29,7 @@
     --ff-radius-md: 0px;
     --ff-radius-window: 0px;
 
-    /* Stepped 8-bit double pixel border */
+    /* Stepped 8-bit white pixel border over black outer outline */
     --ff-window-shadow:
       0 -3px 0 0 #ffffff,
       0 3px 0 0 #ffffff,
@@ -45,8 +45,8 @@
     --ff-shadow-lg: 6px 6px 0 #000000;
 
     --ff-text: #ffffff;
-    --ff-text-muted: #c8c8d8;
-    --ff-text-heading: #fcfc30;
+    --ff-text-muted: #d8dcff;
+    --ff-text-heading: #ffffff;
     --ff-text-shadow: none;
     --ff-accent: #fcfc30;
     --ff-accent-contrast: #000000;
@@ -54,28 +54,18 @@
     --ff-focus-ring: #fcfc30;
 
     --ff-hp-fill: #f83800;
-    --ff-mp-fill: #00a844;
+    --ff-mp-fill: #00d848;
     --ff-atb-fill: #fcfc30;
     --ff-limit-fill: linear-gradient(90deg, #f83800, #fcfc30, #3cbcfc);
 
-    --ff-input-bg: #000000;
+    --ff-input-bg: #000078;
     --ff-input-border: #ffffff;
-    --ff-slider-track: #000000;
-    --ff-slider-thumb: #fcfc30;
-    --ff-slider-thumb-border: #ffffff;
+    --ff-slider-track: #000078;
+    --ff-slider-thumb: #ffffff;
+    --ff-slider-thumb-border: #000000;
 
     --ff-cursor-icon: var(--ff-cursor-pixel);
     --ff-cursor-size: 18px;
-  }
-
-  /* Optional Classic Blue (GBA / Pixel Remaster) Variant */
-  .theme-ff1.theme-ff1-blue,
-  [data-ff-theme="ff1"][data-ff-variant="blue"] {
-    --ff-window-bg: #0000bc;
-    --ff-window-frame-bg: #0000bc;
-    --ff-surface: #00008c;
-    --ff-surface-elevated: #0000bc;
-    --ff-input-bg: #000078;
   }
 
   :is(.theme-ff1, [data-ff-theme="ff1"]) .ff-window {
@@ -97,8 +87,8 @@
   }
 
   :is(.theme-ff1, [data-ff-theme="ff1"]) .ff-navbar .ff-nav-link.active {
-    background: var(--ff-accent);
-    color: #000000;
+    background: #ffffff;
+    color: #0000bc;
     border-color: #ffffff;
   }
 }

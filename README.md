@@ -13,14 +13,14 @@ Built with modern CSS `@layer` cascade control, semantic `--ff-*` design tokens,
 
 ## Highlights (v2.0)
 
-- **8 Authentic Eras + Classic Config Variants**:
-  - **FF I**: 8-bit stepped pixel borders, NES black default + `.theme-ff1-blue` (GBA / Pixel Remaster) variant.
+- **8 Authentic Eras + Game-Specific Mechanics**:
+  - **FF I**: Classic solid NES royal blue (`#0000BC`) windows, stepped 8-bit white pixel borders, white pixel typography, and turn-based commands.
   - **FF IV**: 16-bit SNES double silver bevel over cobalt-to-midnight gradient, customizable RGB tint.
   - **FF VI**: Metallic chamfered border + Config window pattern presets (`.ff-pattern-marble`, `.ff-pattern-wood`, `.ff-pattern-slate`).
-  - **FF VII**: Authentic **4-corner customizable PS1 RGB gradient** (`--ff7-tl`, `--ff7-tr`, `--ff7-bl`, `--ff7-br`), metallic bevel, condensed PS1 typography, zero-shift inline SVG gloved hand cursor, `.ff-cursor-memory` ghost cursor, and authentic blue HP / teal MP / rainbow Limit bars.
-  - **FF VIII**: Authentic SeeD brushed gunmetal & silver-grey panels, subtle scanline overlay, pale gold highlights, and amber gauges.
+  - **FF VII**: Authentic **4-corner customizable PS1 RGB gradient** (`--ff7-tl`, `--ff7-tr`, `--ff7-bl`, `--ff7-br`), metallic bevel, condensed PS1 typography, zero-shift inline SVG gloved hand cursor, `.ff-cursor-memory` ghost cursor, blue HP / teal MP / rainbow Limit bars, and **FF7-exclusive Materia Slots** bundled in `ff7.min.css`.
+  - **FF VIII**: Authentic SeeD brushed gunmetal & silver-grey panels, subtle scanline overlay, pale gold highlights, amber gauges, and **FF8-exclusive Junction Display** bundled in `ff8.min.css`.
   - **FF IX**: Ornate SVG gold corner rivets, Stone Grey default + `.theme-ff9-blue` Classic Blue variant, `Cinzel` + `Crimson Pro` typography.
-  - **FF XIII**: Luminous Cocoon frosted-glass light theme with WCAG AA contrast across every component, Paradigm Role badges, and Chain/Stagger gauge.
+  - **FF XIII**: Luminous Cocoon frosted-glass light theme with WCAG AA contrast across every component, Chain/Stagger gauge, and **FF13-exclusive Paradigm Role badges** bundled in `ff13.min.css`.
   - **FF XV**: Minimalist Lucian obsidian glass (`backdrop-filter: blur`), fine 1px silver hairlines, and royal ice-blue accents.
 - **28 Accessible Components**: Standard UI (Windows, Navbar, Buttons, Cards, Tabs, Accordions, Modals via native `<dialog>`, Dropdowns, Popovers, Tooltips, Toasts, Alerts, Responsive Tables, Forms, Badges, Chips, Avatars, Pagination, Spinners) + signature RPG UI (**Battle Menu & Controllable ATB**, **Dialogue Box**, **Party Status Roster**, **Materia Slots with Mastery Stars**, **Junction Panel**, **Limit Break / Trance / Stagger Gauge**).
 - **Host-App Safe**: Scoped inside `@layer ff.tokens, ff.base, ff.components, ff.themes, ff.utilities;`. All utilities are prefixed with `ff-`.
@@ -53,9 +53,9 @@ Built with modern CSS `@layer` cascade control, semantic `--ff-*` design tokens,
 ### Signature RPG Components, Core UI & Mobile
 
 <details open>
-<summary><strong>Signature RPG Components (Battle Menu &amp; Gloved Cursor, Materia Slots, Junction &amp; Paradigms)</strong></summary>
+<summary><strong>FF VII Signature RPG Components (Battle Menu &amp; Gloved Cursor, Materia Slots)</strong></summary>
 
-![Signature RPG Components](screenshots/ff7_rpg.png)
+![FF VII Signature RPG Components](screenshots/ff7_rpg.png)
 
 </details>
 
@@ -125,16 +125,16 @@ Apply `data-ff-theme` (or `.theme-ff*`) to any container — host page styles re
 
 ## Theming & Customization
 
-| Theme | Attribute | Legacy Class | Optional Variants / Patterns |
+| Theme | Attribute | Legacy Class | Game-Specific Features &amp; Variants |
 | :--- | :--- | :--- | :--- |
-| Final Fantasy I | `data-ff-theme="ff1"` | `.theme-ff1` | `data-ff-variant="blue"` / `.theme-ff1-blue` |
-| Final Fantasy IV | `data-ff-theme="ff4"` | `.theme-ff4` | `--ff4-bg-top`, `--ff4-bg-bot` |
+| Final Fantasy I | `data-ff-theme="ff1"` | `.theme-ff1` | Solid NES blue (`#0000BC`), stepped white pixel borders |
+| Final Fantasy IV | `data-ff-theme="ff4"` | `.theme-ff4` | Customizable gradient: `--ff4-bg-top`, `--ff4-bg-bot` |
 | Final Fantasy VI | `data-ff-theme="ff6"` | `.theme-ff6` | `.ff-pattern-marble`, `.ff-pattern-wood`, `.ff-pattern-slate` |
-| Final Fantasy VII | `data-ff-theme="ff7"` | `.theme-ff7` | 4-corner gradient: `--ff7-tl`, `--ff7-tr`, `--ff7-bl`, `--ff7-br` |
-| Final Fantasy VIII | `data-ff-theme="ff8"` | `.theme-ff8` | — |
+| Final Fantasy VII | `data-ff-theme="ff7"` | `.theme-ff7` | 4-corner `--ff7-tl/tr/bl/br`, **Materia Slots** (`ff-materia-*`) |
+| Final Fantasy VIII | `data-ff-theme="ff8"` | `.theme-ff8` | **Junction Display** (`ff-junction-*`) |
 | Final Fantasy IX | `data-ff-theme="ff9"` | `.theme-ff9` | `data-ff-variant="blue"` / `.theme-ff9-blue` |
-| Final Fantasy XIII | `data-ff-theme="ff13"` | `.theme-ff13` | Paradigm role badges: `.ff-badge-com` … `.ff-badge-med` |
-| Final Fantasy XV | `data-ff-theme="ff15"` | `.theme-ff15` | — |
+| Final Fantasy XIII | `data-ff-theme="ff13"` | `.theme-ff13` | **Paradigm Role badges** (`.ff-badge-com` … `.ff-badge-med`) |
+| Final Fantasy XV | `data-ff-theme="ff15"` | `.theme-ff15` | Minimalist obsidian glass + royal ice-blue accents |
 
 ---
 

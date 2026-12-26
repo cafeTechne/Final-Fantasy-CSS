@@ -46,9 +46,13 @@ describe('Final Fantasy CSS v2.0 — Build Outputs', () => {
     assert.ok(!minCss.includes('fonts.googleapis.com'), 'Must not embed remote Google Fonts @import in main bundle');
   });
 
-  it('defines all documented button variants and new RPG components', () => {
+  it('defines shared RPG components in core.css and scopes game-specific features to their own themes', () => {
     const coreCss = fs.readFileSync(path.join(distDir, 'core.css'), 'utf8');
-    const requiredClasses = [
+    const ff7Css = fs.readFileSync(path.join(distDir, 'themes', 'ff7.css'), 'utf8');
+    const ff8Css = fs.readFileSync(path.join(distDir, 'themes', 'ff8.css'), 'utf8');
+    const ff13Css = fs.readFileSync(path.join(distDir, 'themes', 'ff13.css'), 'utf8');
+
+    const sharedClasses = [
       '.ff-btn-primary',
       '.ff-btn-secondary',
       '.ff-btn-danger',
@@ -56,13 +60,20 @@ describe('Final Fantasy CSS v2.0 — Build Outputs', () => {
       '.ff-dialogue',
       '.ff-party-member',
       '.ff-limit-gauge',
-      '.ff-materia-stars',
-      '.ff-junction-delta',
       '.ff-cursor-memory'
     ];
-    for (const cls of requiredClasses) {
+    for (const cls of sharedClasses) {
       assert.ok(coreCss.includes(cls), `Expected ${cls} in dist/core.css`);
     }
+
+    // Game-specific mechanics must live in their own theme bundles, not core.css
+    assert.ok(!coreCss.includes('.ff-materia-slot'), 'Materia must not be in generic core.css');
+    assert.ok(!coreCss.includes('.ff-junction-row'), 'Junction must not be in generic core.css');
+    assert.ok(!coreCss.includes('.ff-badge-com'), 'Paradigm badges must not be in generic core.css');
+
+    assert.ok(ff7Css.includes('.ff-materia-slot') && ff7Css.includes('.ff-materia-stars'), 'Materia belongs in ff7.css');
+    assert.ok(ff8Css.includes('.ff-junction-row') && ff8Css.includes('.ff-junction-delta'), 'Junction belongs in ff8.css');
+    assert.ok(ff13Css.includes('.ff-badge-com') && ff13Css.includes('.ff-badge-rav'), 'Paradigm badges belong in ff13.css');
   });
 
   it('supports both .theme-ff* and [data-ff-theme="ff*"] for all 8 themes', () => {

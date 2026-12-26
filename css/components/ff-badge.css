@@ -48,12 +48,4 @@
     border-color: var(--ff-danger);
     color: var(--ff-danger);
   }
-
-  /* FF13 Paradigm Role Badges */
-  .ff-badge-com { background: rgba(220, 48, 48, 0.22); border-color: #f05050; color: #ff8a8a; }
-  .ff-badge-rav { background: rgba(42, 130, 240, 0.22); border-color: #4ea0ff; color: #8ac6ff; }
-  .ff-badge-sen { background: rgba(235, 185, 30, 0.22); border-color: #f0c238; color: #ffe078; }
-  .ff-badge-sab { background: rgba(155, 72, 235, 0.22); border-color: #b46eff; color: #d6adff; }
-  .ff-badge-syn { background: rgba(230, 72, 165, 0.22); border-color: #f472c0; color: #ffaae0; }
-  .ff-badge-med { background: rgba(42, 196, 108, 0.22); border-color: #46dc88; color: #86f2b4; }
 }

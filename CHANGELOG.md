@@ -15,7 +15,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Unified semantic `--ff-*` design token system across all 28 components and 8 themes.
 - Modular per-theme builds (`dist/core.min.css` + `dist/themes/ff*.min.css`) alongside `dist/final-fantasy.min.css`.
 - Authentic theme upgrades across all 8 eras:
-  - **FF I**: Stepped pixel borders, NES black default + `.theme-ff1-blue` variant, inline SVG 8-bit glove cursor.
+  - **FF I**: Classic solid NES royal blue (`#0000BC`) windows, stepped 8-bit white pixel borders, white pixel typography, and inline SVG pixel glove cursor.
   - **FF IV**: Beveled SNES silver frame, cobalt-to-midnight blue gradient, customizable RGB tint.
   - **FF VI**: Chamfered metallic frame + Config window pattern presets (`.ff-pattern-marble`, `.ff-pattern-wood`, `.ff-pattern-slate`).
   - **FF VII**: Authentic 4-corner customizable RGB gradient (`--ff7-tl/tr/bl/br`), silver double-bevel frame, condensed PS1 typography, zero-shift inline SVG gloved hand cursor, `.ff-cursor-memory` ghost cursor, authentic blue HP / teal MP / rainbow Limit bars.

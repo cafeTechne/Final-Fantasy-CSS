@@ -11,44 +11,59 @@
 
   const THEME_DATA = {
     ff1: {
-      title: 'Final Fantasy I (NES / Pixel Remaster)',
+      code: 'FF I',
+      title: 'Final Fantasy I (NES Blue Window)',
       lead: 'Warrior of Light',
       initials: 'WL',
+      hasATB: false,
+      hasSpecialGauge: false,
+      battleTitle: 'Battle Commands (Turn-Based)',
+      battleMode: 'TURN-BASED',
+      commands: ['Fight', 'Magic', 'Drink', 'Item', 'Run'],
       party: [
-        { name: 'Warrior of Light', initials: 'WL', lv: 50, hp: '999/999', hpPct: 100, mp: '9/9', mpPct: 100, status: 'Protect', critical: false, ko: false },
-        { name: 'Thief', initials: 'TH', lv: 48, hp: '142/680', hpPct: 21, mp: '4/6', mpPct: 66, status: 'Haste', critical: true, ko: false },
+        { name: 'Warrior of Light', initials: 'WL', lv: 50, hp: '999/999', hpPct: 100, mp: '9/9', mpPct: 100, status: 'Knight', critical: false, ko: false },
+        { name: 'Thief', initials: 'TH', lv: 48, hp: '142/680', hpPct: 21, mp: '4/6', mpPct: 66, status: 'Ninja', critical: true, ko: false },
         { name: 'White Mage', initials: 'WM', lv: 49, hp: '0/540', hpPct: 0, mp: '8/9', mpPct: 88, status: 'KO', critical: false, ko: true }
       ],
       dialogue: [
-        'The world is veiled in darkness. The wind stops, the sea is wild, and the earth begins to rot.',
-        'Yet the people believe a prophecy: four Warriors of Light shall restore the shine of the Crystals.'
+        'The world is veiled in darkness. Classic NES FF I windows use solid royal blue (#0000BC) with crisp white borders and white text.',
+        'Four Warriors of Light shall restore the shine of the Crystals!'
       ],
-      limitLabel: 'Class Change Aura',
-      variants: [
-        { id: '', label: 'NES Black' },
-        { id: 'blue', label: 'Classic Blue' }
-      ]
+      snippet: `<!-- FF I: Core + NES Blue Theme -->\n<link rel="stylesheet" href="dist/core.min.css">\n<link rel="stylesheet" href="dist/themes/ff1.min.css">`,
+      variants: []
     },
     ff4: {
+      code: 'FF IV',
       title: 'Final Fantasy IV (SNES 16-Bit)',
       lead: 'Cecil',
       initials: 'CE',
+      hasATB: true,
+      hasSpecialGauge: false,
+      battleTitle: 'Battle Menu (ATB)',
+      battleMode: 'ATB',
+      commands: ['Fight', 'White', 'Cover', 'Item'],
       party: [
-        { name: 'Cecil', initials: 'CE', lv: 72, hp: '5840/5840', hpPct: 100, mp: '420/420', mpPct: 100, status: 'Cover', critical: false, ko: false },
-        { name: 'Kain', initials: 'KA', lv: 71, hp: '980/5120', hpPct: 19, mp: '0/0', mpPct: 0, status: 'Jump', critical: true, ko: false },
+        { name: 'Cecil', initials: 'CE', lv: 72, hp: '5840/5840', hpPct: 100, mp: '420/420', mpPct: 100, status: 'Paladin', critical: false, ko: false },
+        { name: 'Kain', initials: 'KA', lv: 71, hp: '980/5120', hpPct: 19, mp: '0/0', mpPct: 0, status: 'Dragoon', critical: true, ko: false },
         { name: 'Rosa', initials: 'RO', lv: 70, hp: '3910/3910', hpPct: 100, mp: '610/640', mpPct: 95, status: 'Regen', critical: false, ko: false }
       ],
       dialogue: [
         'We cannot let Golbez seize the remaining Crystals. Mount the Enterprise — we fly to Baron at dawn.',
-        'Paladin light shines brightest when the shadow grows deepest.'
+        'FF IV pioneered the Active Time Battle (ATB) system and 5-character Front/Back row formations.'
       ],
-      limitLabel: 'ATB Burst',
+      snippet: `<!-- FF IV: Core + SNES Beveled Theme -->\n<link rel="stylesheet" href="dist/core.min.css">\n<link rel="stylesheet" href="dist/themes/ff4.min.css">`,
       variants: []
     },
     ff6: {
+      code: 'FF VI',
       title: 'Final Fantasy VI (SNES Metallic Chamfer)',
       lead: 'Terra',
       initials: 'TE',
+      hasATB: true,
+      hasSpecialGauge: true,
+      battleTitle: 'Battle Menu (ATB)',
+      battleMode: 'ATB',
+      commands: ['Fight', 'Magic', 'Morph', 'Item'],
       party: [
         { name: 'Terra', initials: 'TE', lv: 84, hp: '7420/7420', hpPct: 100, mp: '880/920', mpPct: 96, status: 'Trance', critical: false, ko: false },
         { name: 'Locke', initials: 'LO', lv: 82, hp: '1240/6800', hpPct: 18, mp: '410/520', mpPct: 79, status: 'Haste', critical: true, ko: false },
@@ -58,7 +73,8 @@
         'Try changing the Config Window Pattern above — FF VI famously let players pick Marble, Wood, or Slate frames!',
         'Magicite resonance detected. Esper abilities are ready to learn.'
       ],
-      limitLabel: 'Desperation Gauge',
+      limitLabel: 'Morph / Trance',
+      snippet: `<!-- FF VI: Core + SNES Metallic Chamfer & Config Patterns -->\n<link rel="stylesheet" href="dist/core.min.css">\n<link rel="stylesheet" href="dist/themes/ff6.min.css">`,
       patterns: [
         { id: '', label: 'Classic Blue' },
         { id: 'ff-pattern-marble', label: 'Marble' },
@@ -67,9 +83,15 @@
       ]
     },
     ff7: {
+      code: 'FF VII',
       title: 'Final Fantasy VII (PS1 4-Corner Gradient)',
       lead: 'Cloud',
       initials: 'CL',
+      hasATB: true,
+      hasSpecialGauge: true,
+      battleTitle: 'Battle Menu (ATB)',
+      battleMode: 'ATB',
+      commands: ['Attack', 'Magic', 'Summon', 'Item'],
       party: [
         { name: 'Cloud', initials: 'CL', lv: 99, hp: '9999/9999', hpPct: 100, mp: '999/999', mpPct: 100, status: 'Haste', critical: false, ko: false },
         { name: 'Tifa', initials: 'TI', lv: 94, hp: '1620/8450', hpPct: 19, mp: '640/780', mpPct: 82, status: 'Fury', critical: true, ko: false },
@@ -77,15 +99,22 @@
       ],
       dialogue: [
         'Customize all four corners of this PS1 window gradient in the toolbar above — just like the original FF VII Config menu!',
-        'Use Arrow Up/Down inside the Battle Menu to move the gloved cursor with keyboard focus.'
+        'Materia Slot styles are packaged exclusively inside dist/themes/ff7.min.css.'
       ],
       limitLabel: 'Limit Break',
+      snippet: `<!-- FF VII: Core + FF7 Theme (includes Materia Slots) -->\n<link rel="stylesheet" href="dist/core.min.css">\n<link rel="stylesheet" href="dist/themes/ff7.min.css">`,
       variants: []
     },
     ff8: {
+      code: 'FF VIII',
       title: 'Final Fantasy VIII (SeeD Brushed Gunmetal)',
       lead: 'Squall',
       initials: 'SQ',
+      hasATB: true,
+      hasSpecialGauge: true,
+      battleTitle: 'Battle Menu (ATB)',
+      battleMode: 'ATB',
+      commands: ['Attack', 'GF', 'Draw', 'Item'],
       party: [
         { name: 'Squall', initials: 'SQ', lv: 88, hp: '9420/9420', hpPct: 100, mp: '100/100', mpPct: 100, status: 'Aura', critical: false, ko: false },
         { name: 'Rinoa', initials: 'RI', lv: 85, hp: '1480/8200', hpPct: 18, mp: '100/100', mpPct: 100, status: 'Regen', critical: true, ko: false },
@@ -93,15 +122,22 @@
       ],
       dialogue: [
         '...Whatever. Junctioning 100 Ultima to STR pushes your attack power to the cap.',
-        'SeeD tactical interface online. Brushed gunmetal chrome and pale amber highlights calibrated.'
+        'Junction Display styles are packaged exclusively inside dist/themes/ff8.min.css.'
       ],
       limitLabel: 'Crisis Level',
+      snippet: `<!-- FF VIII: Core + FF8 Theme (includes Junction Display) -->\n<link rel="stylesheet" href="dist/core.min.css">\n<link rel="stylesheet" href="dist/themes/ff8.min.css">`,
       variants: []
     },
     ff9: {
+      code: 'FF IX',
       title: 'Final Fantasy IX (Ornate Medieval Slate)',
       lead: 'Zidane',
       initials: 'ZI',
+      hasATB: true,
+      hasSpecialGauge: true,
+      battleTitle: 'Battle Menu (ATB)',
+      battleMode: 'ATB',
+      commands: ['Attack', 'Skill', 'Steal', 'Item'],
       party: [
         { name: 'Zidane', initials: 'ZI', lv: 78, hp: '6480/6480', hpPct: 100, mp: '340/340', mpPct: 100, status: 'Auto-Haste', critical: false, ko: false },
         { name: 'Vivi', initials: 'VI', lv: 76, hp: '810/4620', hpPct: 17, mp: '690/740', mpPct: 93, status: 'Reflect', critical: true, ko: false },
@@ -112,31 +148,45 @@
         'Trance gauge nearing maximum — ornate corner rivets rendered cleanly with inline SVG.'
       ],
       limitLabel: 'Trance',
+      snippet: `<!-- FF IX: Core + Ornate Slate / Classic Blue Theme -->\n<link rel="stylesheet" href="dist/core.min.css">\n<link rel="stylesheet" href="dist/themes/ff9.min.css">`,
       variants: [
         { id: '', label: 'Stone Grey' },
         { id: 'blue', label: 'Classic Blue' }
       ]
     },
     ff13: {
+      code: 'FF XIII',
       title: 'Final Fantasy XIII (Cocoon Crystal Glass)',
       lead: 'Lightning',
       initials: 'LI',
+      hasATB: true,
+      hasSpecialGauge: true,
+      battleTitle: 'Command Synergy Battle (ATB)',
+      battleMode: 'CSB',
+      commands: ['Auto-battle', 'Abilities', 'Techniques', 'Paradigm Shift'],
       party: [
         { name: 'Lightning', initials: 'LI', lv: 5, hp: '18500/18500', hpPct: 100, mp: '6/6', mpPct: 100, status: 'COM', role: 'com', critical: false, ko: false },
         { name: 'Hope', initials: 'HO', lv: 5, hp: '3200/14200', hpPct: 22, mp: '6/6', mpPct: 100, status: 'RAV', role: 'rav', critical: true, ko: false },
         { name: 'Snow', initials: 'SN', lv: 5, hp: '24000/24000', hpPct: 100, mp: '5/5', mpPct: 100, status: 'SEN', role: 'sen', critical: false, ko: false }
       ],
       dialogue: [
-        'Paradigm Shift ready! Notice how every alert, table, form, and modal automatically adapts to this luminous light theme with AA contrast.',
+        'Paradigm Shift ready! Paradigm Role badges (.ff-badge-com through .ff-badge-med) ship exclusively inside dist/themes/ff13.min.css.',
         'Build the Chain Gauge above 300% to trigger Stagger.'
       ],
       limitLabel: 'Chain / Stagger (345%)',
+      snippet: `<!-- FF XIII: Core + Crystal Light Theme (includes Paradigm Badges) -->\n<link rel="stylesheet" href="dist/core.min.css">\n<link rel="stylesheet" href="dist/themes/ff13.min.css">`,
       variants: []
     },
     ff15: {
+      code: 'FF XV',
       title: 'Final Fantasy XV (Lucian Obsidian Glass)',
       lead: 'Noctis',
       initials: 'NO',
+      hasATB: false,
+      hasSpecialGauge: true,
+      battleTitle: 'Action Commands (Real-Time)',
+      battleMode: 'ACTIVE',
+      commands: ['Warp-Strike', 'Royal Arms', 'Techniques', 'Items'],
       party: [
         { name: 'Noctis', initials: 'NO', lv: 99, hp: '7820/7820', hpPct: 100, mp: '380/380', mpPct: 100, status: 'Armiger', critical: false, ko: false },
         { name: 'Prompto', initials: 'PR', lv: 96, hp: '1120/5400', hpPct: 21, mp: '180/180', mpPct: 100, status: 'Piercer', critical: true, ko: false },
@@ -147,6 +197,7 @@
         'The Regalia is fueled up and ready for the road ahead.'
       ],
       limitLabel: 'Armiger Gauge',
+      snippet: `<!-- FF XV: Core + Lucian Obsidian Glass Theme -->\n<link rel="stylesheet" href="dist/core.min.css">\n<link rel="stylesheet" href="dist/themes/ff15.min.css">`,
       variants: []
     }
   };
@@ -170,8 +221,46 @@
     const leadEl = document.getElementById('demo-lead-name');
     if (leadEl) leadEl.textContent = info.lead;
 
+    const rpgLabelEl = document.getElementById('demo-rpg-section-label');
+    if (rpgLabelEl) rpgLabelEl.textContent = `02 / Game-Specific RPG Components — ${info.code}`;
+
+    // Show/hide Special Gauge card (FF1 & FF4 didn't have Limit/Trance/Stagger bars)
+    const specialCard = document.getElementById('demo-special-gauge-card');
+    if (specialCard) {
+      specialCard.classList.toggle('ff-hidden', !info.hasSpecialGauge);
+    }
     const limitLabelEl = document.getElementById('demo-limit-label');
-    if (limitLabelEl) limitLabelEl.textContent = info.limitLabel;
+    if (limitLabelEl && info.limitLabel) limitLabelEl.textContent = info.limitLabel;
+
+    // Adapt Battle Menu (Turn-Based vs ATB vs Real-Time + game-specific commands)
+    const battleTitle = document.getElementById('demo-battle-title');
+    const battleBadge = document.getElementById('demo-battle-mode-badge');
+    const atbControls = document.getElementById('demo-atb-controls');
+    const cmdList = document.getElementById('demo-battle-commands');
+    if (battleTitle) battleTitle.textContent = info.battleTitle;
+    if (battleBadge) battleBadge.textContent = info.battleMode;
+    if (atbControls) atbControls.classList.toggle('ff-hidden', !info.hasATB);
+    if (cmdList && info.commands) {
+      cmdList.replaceChildren();
+      info.commands.forEach((cmd, idx) => {
+        const li = document.createElement('li');
+        li.className = 'ff-list-group-item' + (idx === 0 ? ' active' : '');
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+        li.setAttribute('tabindex', '0');
+        li.textContent = cmd;
+        cmdList.append(li);
+      });
+    }
+
+    // Show ONLY the active game's exclusive RPG card (e.g., Materia only in FF7, Junction only in FF8, Paradigms only in FF13)
+    document.querySelectorAll('[data-game-only]').forEach((el) => {
+      el.classList.toggle('ff-hidden', el.dataset.gameOnly !== theme);
+    });
+
+    // Update code snippet for active game
+    const rpgCode = document.getElementById('code-rpg');
+    if (rpgCode && info.snippet) rpgCode.textContent = info.snippet;
 
     // Render Party Roster
     const partyEl = document.getElementById('demo-party-list');
@@ -233,13 +322,13 @@
         hpProg.append(hpBar);
         hpWrap.append(hpLabel, hpProg);
 
-        // MP
+        // MP / Spell Charges / ATB
         const mpWrap = document.createElement('div');
         const mpLabel = document.createElement('div');
         mpLabel.className = 'ff-vital-label';
         const mpKey = document.createElement('span');
         mpKey.className = 'ff-vital-key';
-        mpKey.textContent = theme === 'ff13' ? 'ATB' : 'MP';
+        mpKey.textContent = theme === 'ff13' ? 'ATB' : theme === 'ff1' ? 'SPELL' : 'MP';
         const mpVal = document.createElement('span');
         mpVal.textContent = m.mp;
         mpLabel.append(mpKey, mpVal);
@@ -269,7 +358,7 @@
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
-    // Render variant / pattern controls
+    // Render variant / pattern controls (FF6 patterns, FF9 Stone Grey / Classic Blue)
     const variantSlot = document.getElementById('demo-variant-controls');
     if (variantSlot) {
       variantSlot.replaceChildren();
@@ -320,13 +409,11 @@
   }
 
   function initDemo() {
-    // Support ?theme=ff7&variant=blue&section=sec-rpg URL params (great for deep-links & screenshots)
     const params = new URLSearchParams(window.location.search);
     const paramTheme = params.get('theme');
     const paramVariant = params.get('variant');
     const paramSection = params.get('section');
 
-    // Restore saved theme or default to FF7
     let saved = 'ff7';
     let savedVariant = '';
     try {
